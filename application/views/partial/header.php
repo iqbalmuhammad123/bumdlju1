@@ -84,10 +84,12 @@
 
     .navbar-nav .nav-link {
         color: black !important;
+        position: relative;
     }
 
     .navbar-nav .nav-link:hover {
         color: orange !important;
+        border-bottom: 2px solid orange;
         /* Warna sedikit lebih terang saat hover */
     }
 

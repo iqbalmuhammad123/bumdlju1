@@ -31,9 +31,10 @@
                     </div>
 
                     <div class="col-12 col-md-4 mb-3">
-                        <h6 class="fw-bold">Kontak</h6>
-                        <p class="small mb-1">Email: support@umkmstore.com</p>
-                        <p class="small">Phone: +62 812-3456-7890</p>
+                        <h6 class="fw-bold">Kontak Kami</h6>
+                        <p class="small mb-1">Email: lampungjasautama@lju.com</p>
+                        <p class="small mb-1">Phone: +62 812-3456-7890</p>
+                        <p class="small">Pusat Informasi : 082156784532</p>
                     </div>
                 </div>
             </div>

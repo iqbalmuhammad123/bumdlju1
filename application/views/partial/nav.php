@@ -10,8 +10,8 @@
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-            <ul class="navbar-nav">
+        <div class="collapse navbar-collapse justify-content-end " id="navbarNav" style="font-size: 20px;">
+            <ul class="navbar-nav gap-3">
                 <li class="nav-item"><a class="nav-link" href="<?php echo base_url('dashboard'); ?>">Beranda</a></li>
 
                 <li class="nav-item dropdown">
@@ -51,9 +51,7 @@
                 <li class="nav-item"><a class="nav-link" href="#">Catalog</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Tentang Kami</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Kontak Kami</a></li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#"><i class="bi bi-search"></i></a>
-                </li>
+
             </ul>
         </div>
     </div>
