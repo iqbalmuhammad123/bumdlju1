@@ -12,13 +12,38 @@
 
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
             <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="<?php echo base_url('dashboard'); ?>">Beranda</a></li>
+
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="<?php echo base_url('dashboard'); ?>"
-                        role="button">Beranda</a>
+                    <a class="nav-link dropdown-toggle" href="<?php echo base_url('profilep') ?>"> Profile </a>
+
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Pimpinan Perusahaan</a></li>
-                        <li><a class="dropdown-item" href="#">Visi & Misi</a></li>
-                        <li><a class="dropdown-item" href="#">Dasar Hukum</a></li>
+                        <li>
+                            <a class="dropdown-item" href="<?= base_url('profilep#tentang-kami') ?>">Tentang
+                                Kami</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="<?= base_url('profilep#dasar-pendirian') ?>">Dasar
+                                Pendirian</a>
+
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="<?= base_url('profilep#sejarah') ?>">Sejarah</a>
+
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="<?= base_url('profilep#visi-misi') ?>">Visi & Misi</a>
+
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="<?= base_url('profilep#tujuan') ?>">Tujuan</a>
+
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="<?= base_url('profilep#dewan') ?>">Komisaris &
+                                Direksi</a>
+
+                        </li>
                     </ul>
                 </li>
 
