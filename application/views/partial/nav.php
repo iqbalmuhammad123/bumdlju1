@@ -3,7 +3,7 @@
         <a class="navbar-brand d-flex align-items-center" href="#">
             <img src="assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png" alt="Logo" width="60" height="60"
                 class="me-2">
-            <span>PT Lampung Jasa Utama (Perseroda)</span>
+            <span><strong>PT Lampung Jasa Utama (Perseroda)</strong></span>
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">

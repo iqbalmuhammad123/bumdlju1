@@ -9,7 +9,7 @@
 
 
     <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    <link href=" https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 
     <!-- CSS Bootstrap -->
@@ -21,6 +21,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/js/select2.min.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
 
     <!-- jQuery dan Popper.js -->
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
@@ -104,6 +107,21 @@
         display: block;
     }
 
+    button.custom-prev .carousel-control-prev-icon {
+        background-color: orange;
+        background-size: 100%, 100%;
+        border-radius: 50%;
+        padding: 10px;
+    }
+
+    /* ubah warna tombol next */
+    button.custom-next .carousel-control-next-icon {
+        background-color: orange;
+        background-size: 100%, 100%;
+        border-radius: 50%;
+        padding: 10px;
+    }
+
     /* .container {
             max-width: 800px;
         } */
@@ -149,6 +167,56 @@
     .card-link {
         color: #000;
         text-decoration: none;
+        font-weight: bold;
+    }
+
+    .section-tentang-kami {
+        background-color: orange;
+        background-image: url('<?= base_url("assets/img/b1.jpg") ?>');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 30px 0;
+        margin-top: 50px;
+        border-radius: 100px 0 100px 0;
+        position: relative;
+    }
+
+    /* untuk memberi overlay oranye di atas gambar */
+    .section-tentang-kami::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 165, 0, 0.8);
+        /* oranye transparan */
+        border-radius: 100px 0 100px 0;
+        z-index: 0;
+    }
+
+    .section-tentang-kami>.container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .section-visi-misi {
+        background-color: white;
+        padding: 30px 0;
+        margin-top: 50px;
+        border-radius: 0 100px 0 100px;
+        position: relative;
+    }
+
+    .partner-img {
+        transition: transform 0.3s ease-in-out;
+        cursor: pointer;
+    }
+
+    .partner-img:hover {
+        transform: scale(1.1);
+    }
+
+    .partners h3 {
+        margin-bottom: 30px;
         font-weight: bold;
     }
     </style>
