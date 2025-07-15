@@ -5,28 +5,22 @@ class Dashboard extends CI_Controller {
 
 	public function index()
 	{
+		// Ambil semua setting
+		$data_settings = $this->db->get("setting")->result();
 
-		// load database setting
-		$data_setting = $this->db->get("setting")->row();
-		$nama_universitas = $data_setting->nama_universitas;
-		$logo = $data_setting->logo;
-		$no_hp = $data_setting->no_hp;
-		$alamat = $data_setting->alamat;
-		$map = $data_setting->map;
+		// Bentuk array key => value
+		$settings = [];
+		foreach ($data_settings as $row) {
+			$settings[$row->key] = $row->value;
+		}
 
-		// load database slider
-		$data_slider = $this->db->get("slider")->result();
-		$data_menu = $this->db->get("menu")->result();
-
-		// dikirirm ke view
+		// Isi variabel data untuk dikirim ke view
 		$data = [
-			"nama_universitas" => $nama_universitas, 
-			"logo" => $logo, 
-			"no_hp" => $no_hp, 
-			"alamat" => $alamat, 
-			"map" => $map, 
-			"slider" => $data_slider, 
-			"menu" => $data_menu, 
+			'nama_perusahaan' => $settings['nama_perusahaan'] ?? '',
+			'logo'            => $settings['logo'] ?? '',
+			'no_hp'           => $settings['no_hp'] ?? '',
+			'alamat'          => $settings['alamat'] ?? '',
+			'map'             => $settings['map'] ?? '',
 		];
 
 		$this->load->view('partial/header');
@@ -34,6 +28,5 @@ class Dashboard extends CI_Controller {
 		$this->load->view('dashboard', $data);
 		$this->load->view('partial/footer');
 	}
-
 
 }

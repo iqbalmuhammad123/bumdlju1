@@ -47,7 +47,7 @@
                     </ul>
                 </li>
 
-                <li class="nav-item"><a class="nav-link" href="<?php echo base_url('event'); ?>">Usaha</a></li>
+                <li class="nav-item"><a class="nav-link" href="<?php echo base_url('usaha'); ?>">Usaha</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Catalog</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Tentang Kami</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Kontak Kami</a></li>

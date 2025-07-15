@@ -1,14 +1,14 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Event extends CI_Controller {
+class Usaha extends CI_Controller {
 
 	public function index()
 	{
-		$data['data_event'] = $this->Model_event->get_all(); // Ambil semua data event
+		$data['data_usaha'] = $this->Model_usaha->get_all(); // Ambil semua data usaha
 		$this->load->view('partial/header', $data);
 		$this->load->view('partial/nav', $data);
-        $this->load->view('dashboard/event', $data);
+        $this->load->view('dashboard/usaha', $data);
 		$this->load->view('partial/footer', $data);
 
 
@@ -16,10 +16,10 @@ class Event extends CI_Controller {
 
 
         // load database catalog
-		$data_event = $this->db->get("event")->result();
+		$data_usaha = $this->db->get("usaha")->result();
 
     //     // load database catalog
-	// 	$data_eventdetail = $this->db->get("eventdetail")->result();
+	// 	$data_usahadetail = $this->db->get("usahadetail")->result();
 
 	
 
@@ -45,17 +45,17 @@ class Event extends CI_Controller {
 			$data['user'] = null;  // Jika tidak ada data user, set null
 		}
 	
-		// Ambil data event berdasarkan ID
-		$data['event'] = $this->Model_event->get_event_by_id($id);
+		// Ambil data usaha berdasarkan ID
+		$data['usaha'] = $this->Model_usaha->get_usaha_by_id($id);
 	
-		// Jika event tidak ditemukan, redirect ke halaman utama
-		if (!$data['event']) {
-			redirect('event');
+		// Jika usaha tidak ditemukan, redirect ke halaman utama
+		if (!$data['usaha']) {
+			redirect('usaha');
 		}
 	
 		// Load views dengan data yang telah disiapkan
 		$this->load->view('partial/header', $data);
-		$this->load->view('dashboard/detailevent', $data);
+		$this->load->view('dashboard/detailusaha', $data);
 		$this->load->view('partial/footer', $data);
 	}
 			

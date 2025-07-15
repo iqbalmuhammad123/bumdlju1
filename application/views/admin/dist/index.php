@@ -80,7 +80,7 @@
     <?php if ($this->session->flashdata('success')): ?>
     <script type="text/javascript">
     alert("<?php echo $this->session->flashdata('success'); ?>");
-    window.location.href = "<?php echo base_url('admin/tambah_event'); ?>";
+    window.location.href = "<?php echo base_url('admin/tambah_usaha'); ?>";
     </script>
     <?php endif; ?>
     <div class="container-scroller">
@@ -134,15 +134,14 @@
                     <div class="collapse" id="forms">
                         <ul class="nav flex-column sub-menu">
                             <li class="nav-item"> <a class="nav-link"
-                                    href="<?php echo base_url('admin/tambah_event') ?>">Tambah Data
+                                    href="<?php echo base_url('admin/tambah_usaha') ?>">Tambah
                                     Usaha</a>
                             </li>
                         </ul>
                         <ul class="nav flex-column sub-menu">
                             <li class="nav-item"> <a class="nav-link"
                                     href=" <?php echo base_url('admin/tambah_catalog') ?>">Tambah
-                                    Data
-                                    Katalog</a></li>
+                                    Berita</a></li>
                         </ul>
                     </div>
                 </li>
@@ -160,37 +159,37 @@
             <!-- carousel -->
             <!-- carousel -->
 
-            <!-- event -->
+            <!-- usaha -->
             <section id="card" style="margin: 100px;">
                 <div class="subt">
-                    <h6 class="fw-bold mt-3 ms-2 mb-3">Event terbaru...</h6>
+                    <h6 class="fw-bold mt-3 ms-2 mb-3">usaha terbaru...</h6>
                 </div>
                 <div class="mb-1">
                     <div class="row">
 
                         <!-- Card 1 -->
                         <?php 
-                        foreach ($data_event as $event) { 
+                        foreach ($data_usaha as $usaha) { 
                         ?>
                         <div class="col-md-4 mb-4">
                             <div class="card" style="max-width: 500px;">
                                 <img style="max-width: 500px; height: 250px;"
-                                    src="<?php echo base_url('assets/img/' . $event->gambar); ?>" class=" card-img-top "
+                                    src="<?php echo base_url('assets/img/' . $usaha->gambar); ?>" class=" card-img-top "
                                     alt="...">
                                 <div class="card-body">
-                                    <h6 class="fs-6"><span style="color: blue;"><?php echo ($event->jenis); ?></span>
+                                    <h6 class="fs-6"><span style="color: blue;"><?php echo ($usaha->jenis); ?></span>
                                     </h6>
                                     <h4 class="card-title"><span
-                                            style="color: black;"><?php echo ($event->judul); ?></span>
+                                            style="color: black;"><?php echo ($usaha->judul); ?></span>
                                     </h4>
                                     <i class="bi bi-calendar text-danger" style="font-size: 12px;">
-                                        <span class="text-dark"><?php echo ($event->tanggal); ?></span>
+                                        <span class="text-dark"><?php echo ($usaha->tanggal); ?></span>
                                     </i>
                                     <i class="bi bi-geo-alt-fill ms-3 text-danger" style="font-size: 12px;">
-                                        <span class="text-dark"><?php echo ($event->tempat); ?></span>
+                                        <span class="text-dark"><?php echo ($usaha->tempat); ?></span>
                                     </i>
-                                    <p class="mt-3 mb-1"><?php echo ($event->kategori); ?></p>
-                                    <a href="<?php echo base_url('event/detail/' . $event->id); ?>"
+                                    <p class="mt-3 mb-1"><?php echo ($usaha->kategori); ?></p>
+                                    <a href="<?php echo base_url('usaha/detail/' . $usaha->id); ?>"
                                         class="btn btn-primary" style="font-size: 12px;">Lihat detail
                                     </a>
                                 </div>

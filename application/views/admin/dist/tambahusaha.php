@@ -54,7 +54,7 @@
     <?php if ($this->session->flashdata('success')): ?>
     <script type="text/javascript">
     alert("<?php echo $this->session->flashdata('success'); ?>");
-    window.location.href = "<?php echo base_url('admin/tambah_catalog'); ?>";
+    window.location.href = "<?php echo base_url('admin/tambah_usaha'); ?>";
     </script>
     <?php endif; ?>
     <div class="container-scroller">
@@ -109,8 +109,8 @@
                     <div class="collapse" id="forms">
                         <ul class="nav flex-column sub-menu">
                             <li class="nav-item"> <a class="nav-link"
-                                    href="<?php echo base_url('admin/tambah_event') ?>">Tambah Data
-                                    Event</a>
+                                    href="<?php echo base_url('admin/tambah_usaha') ?>">Tambah Data
+                                    usaha</a>
                             </li>
                         </ul>
                         <ul class="nav flex-column sub-menu">
@@ -135,11 +135,11 @@
         <div class="main-panel">
             <div class="content-wrapper">
                 <div class="page-header">
-                    <h3 class="page-title"> Form Tambah Data Catalog </h3>
+                    <h3 class="page-title"> Form Tambah Data Usaha </h3>
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="#">Forms</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Tambah data Catalog</li>
+                            <li class="breadcrumb-item active" aria-current="page">Tambah data Usaha</li>
                         </ol>
                     </nav>
                 </div>
@@ -147,28 +147,23 @@
                     <div class="col-md-12 grid-margin stretch-card">
                         <div class="card">
                             <div class="card-body">
-                                <h4 class="card-title">Tambah data Catalog</h4>
-                                <form class="forms-sample" action="<?php echo base_url("admin/act_tambah_catalog"); ?>"
+                                <h4 class="card-title">Tambah data Usaha</h4>
+                                <form class="forms-sample" action="<?php echo base_url("admin/act_tambah_usaha") ?>"
                                     method="POST" enctype="multipart/form-data">
-
                                     <div class="form-group row">
                                         <label for="gambar" class="col-sm-3 col-form-label">Gambar</label>
                                         <div class="col-sm-9">
-                                            <input type="file" name="gambar" id="gambar" class="form-control"
-                                                accept="image/*">
-                                            <div class="invalid-feedback">
-                                                <?php echo form_error('gambar'); ?>
-                                            </div>
+                                            <input type="file" name="gambar" id="gambar" class="form-control">
                                         </div>
                                     </div>
 
                                     <div class="form-group row">
-                                        <label for="judul" class="col-sm-3 col-form-label">Nama event</label>
+                                        <label for="judul" class="col-sm-3 col-form-label">Nama Usaha</label>
                                         <div class="col-sm-9">
                                             <input type="text"
                                                 class="form-control <?php echo form_error('judul') ? 'is-invalid' : ''; ?>"
                                                 name="judul" id="judul" value="<?php echo set_value('judul'); ?>"
-                                                placeholder="Nama event">
+                                                placeholder="Nama usaha">
                                             <div class="invalid-feedback">
                                                 <?php echo form_error('judul'); ?>
                                             </div>
@@ -176,75 +171,24 @@
                                     </div>
 
                                     <div class="form-group row">
-                                        <label for="deskripsi" class="col-sm-3 col-form-label">Deskripsi event</label>
+                                        <label for="deskripsi" class="col-sm-3 col-form-label">Deskripsi Usaha</label>
                                         <div class="col-sm-9">
-                                            <textarea
+                                            <input type="text"
                                                 class="form-control <?php echo form_error('deskripsi') ? 'is-invalid' : ''; ?>"
                                                 name="deskripsi" id="deskripsi"
-                                                placeholder="Deskripsi event"><?php echo set_value('deskripsi'); ?></textarea>
+                                                value="<?php echo set_value('deskripsi'); ?>"
+                                                placeholder="Deskripsi usaha">
                                             <div class="invalid-feedback">
                                                 <?php echo form_error('deskripsi'); ?>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div class="form-group row">
-                                        <label for="jenis" class="col-sm-3 col-form-label">Jenis event</label>
-                                        <div class="col-sm-9">
-                                            <input type="text"
-                                                class="form-control <?php echo form_error('jenis') ? 'is-invalid' : ''; ?>"
-                                                name="jenis" id="jenis" value="<?php echo set_value('jenis'); ?>"
-                                                placeholder="Jenis event">
-                                            <div class="invalid-feedback">
-                                                <?php echo form_error('jenis'); ?>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group row">
-                                        <label for="tempat" class="col-sm-3 col-form-label">Tempat</label>
-                                        <div class="col-sm-9">
-                                            <input type="text"
-                                                class="form-control <?php echo form_error('tempat') ? 'is-invalid' : ''; ?>"
-                                                name="tempat" id="tempat" value="<?php echo set_value('tempat'); ?>"
-                                                placeholder="Tempat">
-                                            <div class="invalid-feedback">
-                                                <?php echo form_error('tempat'); ?>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group row">
-                                        <label for="tanggal" class="col-sm-3 col-form-label">Tanggal</label>
-                                        <div class="col-sm-9">
-                                            <input type="date"
-                                                class="form-control <?php echo form_error('tanggal') ? 'is-invalid' : ''; ?>"
-                                                name="tanggal" id="tanggal" value="<?php echo set_value('tanggal'); ?>">
-                                            <div class="invalid-feedback">
-                                                <?php echo form_error('tanggal'); ?>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group row">
-                                        <label for="kategori" class="col-sm-3 col-form-label">Kategori</label>
-                                        <div class="col-sm-9">
-                                            <input type="text"
-                                                class="form-control <?php echo form_error('kategori') ? 'is-invalid' : ''; ?>"
-                                                name="kategori" id="kategori"
-                                                value="<?php echo set_value('kategori'); ?>" placeholder="Kategori">
-                                            <div class="invalid-feedback">
-                                                <?php echo form_error('kategori'); ?>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <button type="submit" class="btn btn-primary">Tambah Catalog</button>
-                                    <button type="reset" class="btn btn-light">Reset</button>
+                                    <button type="submit" class="btn btn-primary">Tambah Usaha</button>
+                                    <button class="btn btn-light">Cancel</button>
                                 </form>
-
                             </div>
-                            <h4 class="card-title ms-2">Table catalog</h4>
+                            <h4 class="card-title ms-2">Table Usaha</h4>
                             <div class="table-responsive">
                                 <table class="table table-striped">
                                     <thead>
@@ -253,35 +197,31 @@
                                             <th>gambar</th>
                                             <th>Judul</th>
                                             <th>Deskripsi</th>
-                                            <th>Jenis</th>
-                                            <th>Tempat</th>
-                                            <th>Tanggal</th>
-                                            <th>Kategori</th>
-                                            <th>Action</th>
+                                            <th>Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <?php
                                         $nomor = 1;
-                                        if (!empty($data_catalog)) {
-                                            foreach ($data_catalog as $catalog) {
+                                        if (!empty($data_usaha)) {
+                                            foreach ($data_usaha as $usaha) {
                                         ?>
                                         <tr>
                                             <td><?php echo $nomor++; ?></td>
                                             <td><img style="width: 50px; height: 50px;"
-                                                    src="<?php echo base_url('assets/img/' . $catalog->gambar); ?>">
+                                                    src="<?php echo base_url('assets/img/' . $usaha->gambar); ?>">
                                             </td>
-                                            <td><?php echo htmlspecialchars($catalog->judul); ?></td>
-                                            <td><?php echo htmlspecialchars($catalog->deskripsi); ?></td>
-                                            <td><?php echo htmlspecialchars($catalog->jenis); ?></td>
-                                            <td><?php echo htmlspecialchars($catalog->tempat); ?></td>
-                                            <td><?php echo htmlspecialchars($catalog->tanggal); ?></td>
-                                            <td><?php echo htmlspecialchars($catalog->kategori); ?></td>
+                                            <td><?php echo htmlspecialchars($usaha->judul); ?></td>
+                                            <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
+                                                <?php echo nl2br(htmlspecialchars($usaha->deskripsi)); ?>
+                                            </td>
+
+
                                             <td>
                                                 <a
-                                                    href="<?php echo base_url() ?>admin/edit_event/<?php echo $catalog->id ?>">Edit</a>
+                                                    href="<?php echo base_url() ?>admin/edit_usaha/<?php echo $usaha->id ?>">Edit</a>
                                                 |
-                                                <a href="<?php echo base_url('admin/hapus_event/' . $catalog->id); ?>"
+                                                <a href="<?php echo base_url('admin/hapus_usaha/' . $usaha->id); ?>"
                                                     onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?');">Hapus</a>
                                             </td>
                                         </tr>

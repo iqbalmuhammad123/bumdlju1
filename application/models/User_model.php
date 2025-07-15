@@ -3,23 +3,29 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class User_model extends CI_Model {
 
-    public function getUserByEmail($email) {
-        return $this->db->where('email', $email)->get('login')->row_array();
+    public function __construct()
+    {
+        parent::__construct();
     }
 
-    // Fungsi untuk mengecek role user
-    public function getRole($email) {
-        $query = $this->db->where('email', $email)->get('login');
-        $user = $query->row_array();
-        return $user ? $user['role'] : null; // Mengembalikan role admin atau user
+    // cek login user
+    public function cek_login($username, $password)
+    {
+        // pastikan kolom username & password di tabel users sesuai
+        $this->db->where('username', $username);
+        $this->db->where('password', md5($password)); // kalau pakai md5
+        $query = $this->db->get('users'); // nama tabel: users
+        return $query->row(); // kembalikan 1 baris
     }
 
-    public function registerUser($data) {
-        return $this->db->insert('login', $data);
+    // fungsi untuk ambil user berdasarkan username
+     public function getUserByUsername($username) {
+        return $this->db->get_where('users', ['username' => $username])->row_array();
     }
 
-    public function insertUser($data) {
-        return $this->db->insert('login', $data);
+    // contoh ambil semua user
+    public function get_all()
+    {
+        return $this->db->get('users')->result();
     }
-
 }

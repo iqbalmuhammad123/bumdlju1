@@ -5,27 +5,26 @@ class Admin extends CI_Controller {
 
 
 	public function index() {
-        $data['data_event'] = $this->Model_event->get_all_events(); // Ambil data dari model
+        $data['data_usaha'] = $this->Model_usaha->get_all_usahas(); // Ambil data dari model
         $this->load->view('admin/dist/index', $data);
     }
     
 
 	public function __construct() {
         parent::__construct();
-        $this->load->model('Model_event'); // Memuat model untuk event
-        $this->load->model('Model_catalog');
+        $this->load->model('Model_usaha'); // Memuat model untuk usaha
         $this->load->library('form_validation'); // Memuat model untuk katalog
     }
 
-    // Fungsi untuk menampilkan halaman tambah event
-    public function tambah_event() {
-        $data['data_event'] = $this->Model_event->get_all(); // Ambil semua data event
-        $this->load->view('admin/dist/tambahdataevent', $data);
+    // Fungsi untuk menampilkan halaman tambah usaha
+    public function tambah_usaha() {
+        $data['data_usaha'] = $this->Model_usaha->get_all(); // Ambil semua data usaha
+        $this->load->view('admin/dist/tambahusaha', $data);
     }
 
 
-    // Fungsi untuk menambahkan data event
-    public function act_tambah_event() {
+    // Fungsi untuk menambahkan data usaha
+    public function act_tambah_usaha() {
         // Load library form validation
         $this->load->library('form_validation');
     
@@ -34,7 +33,7 @@ class Admin extends CI_Controller {
         $this->form_validation->set_rules('deskripsi', 'Deskripsi', 'required');
     
         if ($this->form_validation->run() == FALSE) {
-            $this->tambah_event();
+            $this->tambah_usaha();
         } else {
             // **Konfigurasi Upload Gambar**
             $config['upload_path']   = './assets/img/'; // Folder penyimpanan baru
@@ -48,7 +47,7 @@ class Admin extends CI_Controller {
                 // Jika upload gagal, tampilkan error
                 $error = $this->upload->display_errors();
                 $this->session->set_flashdata('error', 'Upload gagal: ' . $error);
-                redirect('admin/tambah_event');
+                redirect('admin/tambah_usaha');
             } else {
                 // Jika upload berhasil, ambil nama file
                 $data_upload = $this->upload->data();
@@ -62,11 +61,11 @@ class Admin extends CI_Controller {
                 ];
     
                 // Insert ke database
-                $this->Model_event->insert($data);
+                $this->Model_usaha->insert($data);
     
                 // Flash message sukses
                 $this->session->set_flashdata('success', 'Usaha berhasil ditambahkan.');
-                redirect('admin/tambah_event');
+                redirect('admin/tambah_usaha');
             }
         }
     }
@@ -74,18 +73,18 @@ class Admin extends CI_Controller {
     
     
     
- public function edit_event($id = null) {
+ public function edit_usaha($id = null) {
     if ($id === null) {
         show_error('ID tidak ditemukan.', 404);
     }
 
-    $data['event'] = $this->Model_event->get_by_id($id);
+    $data['usaha'] = $this->Model_usaha->get_by_id($id);
 
-    if (!$data['event']) {
-        show_error('Data event tidak ditemukan.', 404);
+    if (!$data['usaha']) {
+        show_error('Data usaha tidak ditemukan.', 404);
     }
 
-    $this->load->view('admin/dist/editevent', $data);
+    $this->load->view('admin/dist/editusaha', $data);
 }
 
 
@@ -104,7 +103,7 @@ public function update_data()
     $this->form_validation->set_rules('deskripsi', 'Deskripsi', 'required');
 
     if ($this->form_validation->run() == FALSE) {
-        $this->edit_event($id);
+        $this->edit_usaha($id);
         return;
     }
 
@@ -128,7 +127,7 @@ public function update_data()
             }
         } else {
             $this->session->set_flashdata('error', $this->upload->display_errors());
-            redirect('admin/edit_event/' . $id);
+            redirect('admin/edit_usaha/' . $id);
             return;
         }
     } else {
@@ -143,22 +142,22 @@ public function update_data()
         'deskripsi' => $this->input->post('deskripsi'),
     ];
 
-    if ($this->Model_event->update($id, $data)) {
+    if ($this->Model_usaha->update($id, $data)) {
         $this->session->set_flashdata('success', 'Data berhasil diubah.');
-        redirect('admin/tambah_event');
+        redirect('admin/tambah_usaha');
     } else {
         $this->session->set_flashdata('error', 'Gagal mengubah data.');
-        redirect('admin/edit_event/' . $id);
+        redirect('admin/edit_usaha/' . $id);
     }
 }
 
-     // Fungsi untuk menghapus event
-    public function hapus_event($id) {
-        // Hapus data event berdasarkan ID
-        $this->Model_event->delete($id);
+     // Fungsi untuk menghapus usaha
+    public function hapus_usaha($id) {
+        // Hapus data usaha berdasarkan ID
+        $this->Model_usaha->delete($id);
 
         // Flash message success
         $this->session->set_flashdata('success', 'Usaha berhasil dihapus.');
-        redirect('admin/tambah_event');
+        redirect('admin/tambah_usaha');
     }
 }
