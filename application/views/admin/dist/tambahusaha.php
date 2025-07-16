@@ -5,8 +5,9 @@
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=dice-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="icon" type="image/x-icon" href="<?php echo base_url('assets/img/logo30.ico'); ?>">
-    <title>Admin | E-vent Mahasiswa</title>
+    <link rel="icon" type="image/x-icon" href="<?php echo base_url('assets/img/logolju.ico'); ?>">
+    <title>Admin | BUMD PT Lampung Jasa Utama (Perseroda)</title>
+
     <!-- plugins:css -->
     <link rel="stylesheet" href="../assets/vendors/mdi/css/materialdesignicons.min.css">
     <link rel="stylesheet" href="../assets/vendors/ti-icons/css/themify-icons.css">
@@ -26,7 +27,7 @@
 
     <style>
     .sidebar {
-        background-color: #22C55E;
+        background-color: orange;
     }
 
     .sidebar .nav-link,
@@ -69,13 +70,17 @@
                 <li class="nav-item nav-profile border-bottom">
                     <a href="#" class="nav-link flex-column">
                         <div class="nav-profile-image">
-                            <img src="../assets/images/faces/face1.jpg" alt="profile">
+                            <img src="../assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png" alt="profile"
+                                style="background-color: #fff;">
                             <!--change to offline or busy as needed-->
                         </div>
-                        <div class="nav-profile-text d-flex ms-0 mb-3 flex-column">
-                            <span class="fw-semibold mb-1 mt-2 text-center">Admin | E-Vent</span>
-
+                        <div style="text-align: right; padding: 20px;">
+                            <div style="font-size: 14px; font-weight: bold; margin-top: 10px; margin-left: -30px;">BUMD
+                                PT
+                                Lampung Jasa
+                                Utama</div>
                         </div>
+
                     </a>
                 </li>
                 <li class="nav-item pt-3">
@@ -109,15 +114,14 @@
                     <div class="collapse" id="forms">
                         <ul class="nav flex-column sub-menu">
                             <li class="nav-item"> <a class="nav-link"
-                                    href="<?php echo base_url('admin/tambah_usaha') ?>">Tambah Data
-                                    usaha</a>
+                                    href="<?php echo base_url('admin/tambah_usaha') ?>">Tambah
+                                    Usaha</a>
                             </li>
                         </ul>
                         <ul class="nav flex-column sub-menu">
                             <li class="nav-item"> <a class="nav-link"
-                                    href=" <?php echo base_url('admin/tambah_catalog') ?>">Tambah
-                                    Data
-                                    Katalog</a></li>
+                                    href=" <?php echo base_url('admin/tambah_berita') ?>">Tambah
+                                    Berita</a></li>
                         </ul>
                     </div>
                 </li>
@@ -230,7 +234,7 @@
                                         } else {
                                             ?>
                                         <tr>
-                                            <td colspan="12" class="text-center">Tidak ada data katalog</td>
+                                            <td colspan="12" class="text-center">Tidak ada usaha</td>
                                         </tr>
                                         <?php } ?>
                                     </tbody>

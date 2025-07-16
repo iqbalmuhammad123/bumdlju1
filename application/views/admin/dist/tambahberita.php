@@ -5,8 +5,8 @@
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=dice-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="icon" type="image/x-icon" href="<?php echo base_url('assets/img/logo30.ico'); ?>">
-    <title>Admin | E-vent Mahasiswa</title>
+    <link rel="icon" type="image/x-icon" href="<?php echo base_url('assets/img/logolju.ico'); ?>">
+    <title>Admin | BUMD PT Lampung Jasa Utama (Perseroda)</title>
     <!-- plugins:css -->
     <link rel="stylesheet" href="../assets/vendors/mdi/css/materialdesignicons.min.css">
     <link rel="stylesheet" href="../assets/vendors/ti-icons/css/themify-icons.css">
@@ -26,7 +26,7 @@
 
     <style>
     .sidebar {
-        background-color: #22C55E;
+        background-color: orange;
     }
 
     .sidebar .nav-link,
@@ -54,7 +54,7 @@
     <?php if ($this->session->flashdata('success')): ?>
     <script type="text/javascript">
     alert("<?php echo $this->session->flashdata('success'); ?>");
-    window.location.href = "<?php echo base_url('admin/tambah_event'); ?>";
+    window.location.href = "<?php echo base_url('admin/tambah_berita'); ?>";
     </script>
     <?php endif; ?>
     <div class="container-scroller">
@@ -69,12 +69,15 @@
                 <li class="nav-item nav-profile border-bottom">
                     <a href="#" class="nav-link flex-column">
                         <div class="nav-profile-image">
-                            <img src="../assets/images/faces/face1.jpg" alt="profile">
+                            <img src="../assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png" alt="profile"
+                                style="background-color: #fff;">
                             <!--change to offline or busy as needed-->
                         </div>
-                        <div class="nav-profile-text d-flex ms-0 mb-3 flex-column">
-                            <span class="fw-semibold mb-1 mt-2 text-center">Admin | E-Vent</span>
-
+                        <div style="text-align: right; padding: 20px;">
+                            <div style="font-size: 14px; font-weight: bold; margin-top: 10px; margin-left: -30px;">BUMD
+                                PT
+                                Lampung Jasa
+                                Utama</div>
                         </div>
                     </a>
                 </li>
@@ -109,15 +112,14 @@
                     <div class="collapse" id="forms">
                         <ul class="nav flex-column sub-menu">
                             <li class="nav-item"> <a class="nav-link"
-                                    href="<?php echo base_url('admin/tambah_event') ?>">Tambah Data
-                                    Event</a>
+                                    href="<?php echo base_url('admin/tambah_usaha') ?>">Tambah
+                                    Usaha</a>
                             </li>
                         </ul>
                         <ul class="nav flex-column sub-menu">
                             <li class="nav-item"> <a class="nav-link"
-                                    href=" <?php echo base_url('admin/tambah_catalog') ?>">Tambah
-                                    Data
-                                    Katalog</a></li>
+                                    href=" <?php echo base_url('admin/tambah_berita') ?>">Tambah
+                                    Berita</a></li>
                         </ul>
                     </div>
                 </li>
@@ -135,11 +137,11 @@
         <div class="main-panel">
             <div class="content-wrapper">
                 <div class="page-header">
-                    <h3 class="page-title"> Form Tambah Data Usaha </h3>
+                    <h3 class="page-title"> Form Tambah Data Berita </h3>
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="#">Forms</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Tambah data Usaha</li>
+                            <li class="breadcrumb-item active" aria-current="page">Tambah data Berita</li>
                         </ol>
                     </nav>
                 </div>
@@ -147,8 +149,8 @@
                     <div class="col-md-12 grid-margin stretch-card">
                         <div class="card">
                             <div class="card-body">
-                                <h4 class="card-title">Tambah data Usaha</h4>
-                                <form class="forms-sample" action="<?php echo base_url("admin/act_tambah_event") ?>"
+                                <h4 class="card-title">Tambah data Berita</h4>
+                                <form class="forms-sample" action="<?php echo base_url("admin/act_tambah_berita") ?>"
                                     method="POST" enctype="multipart/form-data">
                                     <div class="form-group row">
                                         <label for="gambar" class="col-sm-3 col-form-label">Gambar</label>
@@ -158,12 +160,12 @@
                                     </div>
 
                                     <div class="form-group row">
-                                        <label for="judul" class="col-sm-3 col-form-label">Nama Usaha</label>
+                                        <label for="judul" class="col-sm-3 col-form-label">Nama Berita</label>
                                         <div class="col-sm-9">
                                             <input type="text"
                                                 class="form-control <?php echo form_error('judul') ? 'is-invalid' : ''; ?>"
                                                 name="judul" id="judul" value="<?php echo set_value('judul'); ?>"
-                                                placeholder="Nama event">
+                                                placeholder="Nama berita">
                                             <div class="invalid-feedback">
                                                 <?php echo form_error('judul'); ?>
                                             </div>
@@ -171,24 +173,48 @@
                                     </div>
 
                                     <div class="form-group row">
-                                        <label for="deskripsi" class="col-sm-3 col-form-label">Deskripsi Usaha</label>
+                                        <label for="isi" class="col-sm-3 col-form-label">Deskripsi Berita</label>
                                         <div class="col-sm-9">
                                             <input type="text"
-                                                class="form-control <?php echo form_error('deskripsi') ? 'is-invalid' : ''; ?>"
-                                                name="deskripsi" id="deskripsi"
-                                                value="<?php echo set_value('deskripsi'); ?>"
-                                                placeholder="Deskripsi event">
+                                                class="form-control <?php echo form_error('isi') ? 'is-invalid' : ''; ?>"
+                                                name="isi" id="isi" value="<?php echo set_value('isi'); ?>"
+                                                placeholder="Deskripsi Berita">
                                             <div class="invalid-feedback">
-                                                <?php echo form_error('deskripsi'); ?>
+                                                <?php echo form_error('isi'); ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="tanggal" class="col-sm-3 col-form-label">Tanggal Berita</label>
+                                        <div class="col-sm-9">
+                                            <input type="date"
+                                                class="form-control <?php echo form_error('tanggal') ? 'is-invalid' : ''; ?>"
+                                                name="tanggal" id="tanggal" value="<?php echo set_value('tanggal'); ?>"
+                                                placeholder="Tanggal Berita">
+                                            <div class="invalid-feedback">
+                                                <?php echo form_error('tanggal'); ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="tipe_berita" class="col-sm-3 col-form-label">Tipe Berita</label>
+                                        <div class="col-sm-9">
+                                            <input type="text"
+                                                class="form-control <?php echo form_error('tipe_berita') ? 'is-invalid' : ''; ?>"
+                                                name="tipe_berita" id="tipe_berita"
+                                                value="<?php echo set_value('tipe_berita'); ?>"
+                                                placeholder="Tipe Berita">
+                                            <div class="invalid-feedback">
+                                                <?php echo form_error('tipe_berita'); ?>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <button type="submit" class="btn btn-primary">Tambah Usaha</button>
+                                    <button type="submit" class="btn btn-primary">Tambah Berita</button>
                                     <button class="btn btn-light">Cancel</button>
                                 </form>
                             </div>
-                            <h4 class="card-title ms-2">Table Usaha</h4>
+                            <h4 class="card-title ms-2">Table Berita</h4>
                             <div class="table-responsive">
                                 <table class="table table-striped">
                                     <thead>
@@ -197,31 +223,39 @@
                                             <th>gambar</th>
                                             <th>Judul</th>
                                             <th>Deskripsi</th>
+                                            <th>Tanggal</th>
+                                            <th>Tipe Berita</th>
                                             <th>Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <?php
                                         $nomor = 1;
-                                        if (!empty($data_event)) {
-                                            foreach ($data_event as $event) {
+                                        if (!empty($data_berita)) {
+                                            foreach ($data_berita as $berita) {
                                         ?>
                                         <tr>
                                             <td><?php echo $nomor++; ?></td>
                                             <td><img style="width: 50px; height: 50px;"
-                                                    src="<?php echo base_url('assets/img/' . $event->gambar); ?>">
+                                                    src="<?php echo base_url('assets/img/' . $berita->gambar); ?>">
                                             </td>
-                                            <td><?php echo htmlspecialchars($event->judul); ?></td>
+                                            <td><?php echo htmlspecialchars($berita->judul); ?></td>
                                             <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
-                                                <?php echo nl2br(htmlspecialchars($event->deskripsi)); ?>
+                                                <?php echo nl2br(htmlspecialchars($berita->isi)); ?>
+                                            </td>
+                                            <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
+                                                <?php echo nl2br(htmlspecialchars($berita->tanggal)); ?>
+                                            </td>
+                                            <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
+                                                <?php echo nl2br(htmlspecialchars($berita->tipe_berita)); ?>
                                             </td>
 
 
                                             <td>
                                                 <a
-                                                    href="<?php echo base_url() ?>admin/edit_event/<?php echo $event->id ?>">Edit</a>
+                                                    href="<?php echo base_url() ?>admin/edit_berita/<?php echo $berita->id ?>">Edit</a>
                                                 |
-                                                <a href="<?php echo base_url('admin/hapus_event/' . $event->id); ?>"
+                                                <a href="<?php echo base_url('admin/hapus_berita/' . $berita->id); ?>"
                                                     onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?');">Hapus</a>
                                             </td>
                                         </tr>
