@@ -59,8 +59,7 @@
     }
 
     .sidebar .nav-link:hover {
-        background-color: #1EAD53 !important;
-        color: #ffffff !important;
+        color: black !important;
     }
 
     .sidebar .menu-title {
@@ -106,27 +105,34 @@
                         </div>
                     </a>
                 </li>
-                <li class="nav-item pt-3">
-                    <a class="nav-link d-block" href="index.html">
-                        <img class="sidebar-brand-logo" src="../assets/images/logo.svg" alt="">
-                        <img class="sidebar-brand-logomini" src="../assets/images/logo-mini.svg" alt="">
-                        <div class="small fw-light pt-1">Responsive Dashboard </div>
-                    </a>
-                    <form class="d-flex align-items-center" action="#">
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                                <i class="input-group-text border-0 mdi mdi-magnify"></i>
-                            </div>
-                            <input type="text" class="form-control border-0" placeholder="Search">
-                        </div>
-                    </form>
-                </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="<?php echo base_url('admin/index') ?>">
-                        <i class="mdi mdi-compass-outline menu-icon"></i>
+                    <a class="nav-link" data-bs-toggle="collapse" href="#dashboardMenu" aria-expanded="false"
+                        aria-controls="dashboardMenu">
+                        <i class="mdi mdi-view-dashboard menu-icon"></i>
                         <span class="menu-title">Dashboard</span>
+                        <i class="menu-arrow"></i>
                     </a>
+                    <div class="collapse" id="dashboardMenu">
+                        <ul class="nav flex-column sub-menu">
+                            <li class="nav-item">
+                                <a class="nav-link" href="<?= base_url('admin/index') ?>">
+                                    <i class="mdi mdi-home-outline"></i> Beranda
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<?= base_url('admin/statistik') ?>">
+                                    <i class="mdi mdi-chart-bar"></i> Statistik
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<?= base_url('admin/laporan') ?>">
+                                    <i class="mdi mdi-file-document"></i> Laporan
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </li>
+
                 <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="collapse" href="#forms" aria-expanded="false"
                         aria-controls="forms">
@@ -146,6 +152,11 @@
                                     href=" <?php echo base_url('admin/tambah_berita') ?>">Tambah
                                     Berita</a></li>
                         </ul>
+                        <ul class="nav flex-column sub-menu">
+                            <li class="nav-item"> <a class="nav-link"
+                                    href=" <?php echo base_url('admin/tambah_slider') ?>">Tambah
+                                    Slider</a></li>
+                        </ul>
                     </div>
                 </li>
 
@@ -154,6 +165,9 @@
                         <i class="mdi mdi-file-document-box menu-icon"></i>
                         <span class="menu-title">Documentation</span>
                     </a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-danger" href="<?php echo base_url('login/logout') ?>">Logout</a>
                 </li>
             </ul>
         </nav>

@@ -537,6 +537,8 @@ $config['sess_expiration'] = 7200;  // Waktu kedaluwarsa sesi dalam detik (2 jam
 $config['sess_save_path'] = sys_get_temp_dir();  // Penyimpanan sesi menggunakan direktori sementara
 $config['sess_match_ip'] = FALSE;  // Tidak mencocokkan IP dengan sesi
 $config['sess_time_to_update'] = 300;  // Waktu yang diperlukan untuk memperbarui sesi
+$config['sess_expire_on_close'] = TRUE; // sesi hilang saat browser ditutup
+
 
 $config['sess_save_path'] = FCPATH . 'application/cache/sessions'; // Tentukan folder sesi Anda
 

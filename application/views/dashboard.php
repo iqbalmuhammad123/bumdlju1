@@ -2,22 +2,23 @@
     <!-- carousel slider -->
     <div id="carouselExampleControls" class="carousel slide shadow-lg" data-bs-ride="carousel"
         style="border-radius: 10px; overflow: hidden; max-height: 800px;" data-aos="fade-up">
+
         <div class="carousel-inner">
+            <?php if (!empty($data_slider)): ?>
+            <?php foreach ($data_slider as $i => $slider): ?>
+            <div class="carousel-item <?= $i === 0 ? 'active' : '' ?>">
+                <img src="<?= base_url('assets/img/'.$slider->gambar) ?>" alt="Slide <?= $i+1 ?>" class="d-block w-100"
+                    style="height: 500px; object-fit: cover;">
+            </div>
+            <?php endforeach; ?>
+            <?php else: ?>
             <div class="carousel-item active">
-                <img src="assets/img/1.png" alt="Slide 1" class="d-block w-100"
+                <img src="<?= base_url('assets/img/default.jpg') ?>" alt="Default Slide" class="d-block w-100"
                     style="height: 500px; object-fit: cover;">
             </div>
-            <div class="carousel-item">
-                <img src="assets/img/2.png" alt="Slide 2" class="d-block w-100"
-                    style="height: 500px; object-fit: cover;">
-            </div>
-            <div class="carousel-item">
-                <img src="assets/img/3.png" alt="Slide 3" class="d-block w-100"
-                    style="height: 500px; object-fit: cover;">
-            </div>
+            <?php endif; ?>
         </div>
 
-        <!-- Tombol prev -->
         <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
             data-bs-slide="prev">
             <span style="background-color: orange; border-radius: 50%;" class="carousel-control-prev-icon"
@@ -25,7 +26,6 @@
             <span class="visually-hidden">Previous</span>
         </button>
 
-        <!-- Tombol next -->
         <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
             data-bs-slide="next">
             <span style="background-color: orange; border-radius: 50%;" class="carousel-control-next-icon"
@@ -33,6 +33,7 @@
             <span class="visually-hidden">Next</span>
         </button>
     </div>
+
 </div>
 
 <!-- Hero Title -->
@@ -58,8 +59,10 @@
 </div>
 
 <div class="container my-5 px-4 px-md-5 shadow-lg rounded" data-aos="fade-up">
+    <div class="hero-title-wrapper">
+        <h4 class="hero-title" data-aos="fade-down">Berita Terkini</h4>
+    </div>
     <div class="row p-5">
-
         <!-- Berita Utama -->
         <div class="col-md-8 mb-4 mb-md-0" data-aos="fade-right">
             <div class="card border-0 shadow-sm h-100">
@@ -115,7 +118,9 @@
 
 <!-- Mitra Kami -->
 <div class="container my-5 px-4 px-md-5 shadow-lg py-5" style="border-radius: 0 100px 0 100px;" data-aos="zoom-in">
-    <h3 class="text-center mb-4 fw-bold" data-aos="fade-down">Mitra Kami</h3>
+    <div class="hero-title-wrapper">
+        <h4 class="hero-title" data-aos="fade-down">Mitra Kami</h4>
+    </div>
 
     <div class="row justify-content-center align-items-center">
         <div class="col-6 col-sm-4 col-md-3 my-3" data-aos="fade-up" data-aos-delay="100">

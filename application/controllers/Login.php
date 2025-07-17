@@ -6,26 +6,47 @@ class Login extends CI_Controller {
     public function __construct() {
         parent::__construct();
         $this->load->model('User_model');
-        $this->load->library('session');
+        $this->load->library(['session', 'form_validation']);
     }
 
     public function index() {
+        // Kalau sudah login, arahkan ke dashboard sesuai role
+        if ($this->session->userdata('userData')) {
+            $user = $this->session->userdata('userData');
+            if ($user['role'] === 'admin') {
+                redirect('admin/index');
+            } else {
+                redirect('profile');
+            }
+            return;
+        }
+
         $this->load->view('dashboard/login');
     }
 
     public function login() {
-        if ($this->input->post('username') && $this->input->post('password')) {
-            $username = $this->input->post('username');
-            $password = $this->input->post('password');
+        $this->form_validation->set_rules('username', 'Username', 'required|trim');
+        $this->form_validation->set_rules('password', 'Password', 'required');
 
-            $user = $this->User_model->getUserByUsername($username);
+        if ($this->form_validation->run() == FALSE) {
+            $this->session->set_flashdata('error', 'Isi username dan password!');
+            redirect('login');
+            return;
+        }
 
-            if ($user && password_verify($password, $user['password'])) {
+        $username = $this->input->post('username', TRUE);
+        $password = $this->input->post('password', TRUE);
+
+        $user = $this->User_model->getUserByUsername($username);
+
+        if ($user) {
+            // Cek password (support hash & plain text fallback)
+            if (password_verify($password, $user['password']) || $password === $user['password']) {
                 $userData = [
-                    'userId' => $user['id'],
+                    'userId'   => $user['id'],
                     'username' => $user['username'],
-                    'nama' => $user['nama'] ?? '',
-                    'role' => $user['role']
+                    'nama'     => $user['nama'] ?? '',
+                    'role'     => $user['role']
                 ];
                 $this->session->set_userdata('userData', $userData);
 
@@ -34,18 +55,17 @@ class Login extends CI_Controller {
                 } else {
                     redirect('profile');
                 }
-            } else {
-                $this->session->set_flashdata('error', 'Username atau password salah!');
-                redirect('login');
+                return;
             }
-        } else {
-            $this->session->set_flashdata('error', 'Isi username dan password!');
-            redirect('login');
         }
+
+        $this->session->set_flashdata('error', 'Username atau password salah!');
+        redirect('login');
     }
 
     public function logout() {
         $this->session->unset_userdata('userData');
+        $this->session->sess_destroy();
         redirect('login');
     }
 }

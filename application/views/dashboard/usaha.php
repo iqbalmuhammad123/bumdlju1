@@ -17,7 +17,7 @@
 <div class="container dashboard">
     <!-- Judul & deskripsi -->
     <div class="text-center mb-5">
-        <h2 class="fw-bold">Jenis Usaha</h2>
+        <h4 class="fw-bold hero-title" style="margin-top: -1px;">Usaha Kami</h4>
         <p class="text-muted">
             Berbagai usaha menarik untuk UMKM, komunitas, dan masyarakat yang kami selenggarakan untuk mendukung
             pertumbuhan bersama.

@@ -7,6 +7,7 @@ class Dashboard extends CI_Controller {
 	{
 		parent::__construct();
 		$this->load->model('Berita_model');
+		$this->load->model('Slider_model'); // tambahkan ini
 	}
 
 	public function index()
@@ -27,6 +28,8 @@ class Dashboard extends CI_Controller {
 		$data['berita_utama']   = $this->Berita_model->get_by_tipe('utama');
 		$data['berita_lainnya'] = $this->Berita_model->get_by_tipe('lainnya');
 		$data['data_berita']    = $this->Berita_model->get_all();
+
+		$data['data_slider']    = $this->Slider_model->get_all(); // tambahkan ini
 
 		$this->load->view('partial/header');
 		$this->load->view('partial/nav');
