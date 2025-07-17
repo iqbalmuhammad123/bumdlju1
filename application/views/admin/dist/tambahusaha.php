@@ -18,6 +18,26 @@
     <link rel="stylesheet" href="../assets/vendors/jquery-bar-rating/css-stars.css">
     <link rel="stylesheet" href="../assets/vendors/font-awesome/css/font-awesome.min.css">
     <!-- End plugin css for this page -->
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- CSS Bootstrap -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS Select2 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/css/select2.min.css" rel="stylesheet" />
+
+    <!-- JS jQuery dan Select2 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/js/select2.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- jQuery dan Popper.js -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+
+    <!-- JavaScript Bootstrap -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <!-- inject:css -->
     <!-- endinject -->
     <!-- Layout styles -->
@@ -27,27 +47,31 @@
 
     <style>
     .sidebar {
+        height: 100vh;
+        top: 0;
+        left: 0;
         background-color: orange;
+        overflow-y: auto;
     }
 
-    .sidebar .nav-link,
-    .sidebar .sub-menu .nav-link {
-        color: white !important;
+    .sidebar .nav-link {
+        color: #ffffff !important;
+    }
+
+    .sidebar .nav-link:hover {
+        color: black !important;
     }
 
     .sidebar .menu-title {
-        color: white !important;
+        color: #ffffff !important;
     }
 
     .sidebar .menu-icon {
-        color: white !important;
-    }
-
-    .sidebar .nav-link:hover,
-    .sidebar .sub-menu .nav-link:hover {
-        color: rgb(0, 0, 0) !important;
+        color: #ffffff !important;
     }
     </style>
+
+
 </head>
 
 <body>
@@ -61,7 +85,6 @@
     <div class="container-scroller">
         <div class="row p-0 m-0 proBanner" id="proBanner">
             <div class="col-md-12 p-0 m-0">
-
             </div>
         </div>
         <!-- partial:partials/_sidebar.html -->
@@ -80,30 +103,36 @@
                                 Lampung Jasa
                                 Utama</div>
                         </div>
-
                     </a>
-                </li>
-                <li class="nav-item pt-3">
-                    <a class="nav-link d-block" href="index.html">
-                        <img class="sidebar-brand-logo" src="../assets/images/logo.svg" alt="">
-                        <img class="sidebar-brand-logomini" src="../assets/images/logo-mini.svg" alt="">
-                        <div class="small fw-light pt-1">Responsive Dashboard </div>
-                    </a>
-                    <form class="d-flex align-items-center" action="#">
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                                <i class="input-group-text border-0 mdi mdi-magnify"></i>
-                            </div>
-                            <input type="text" class="form-control border-0" placeholder="Search">
-                        </div>
-                    </form>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="<?php echo base_url('admin/index') ?>">
-                        <i class="mdi mdi-compass-outline menu-icon"></i>
+                    <a class="nav-link" data-bs-toggle="collapse" href="#dashboardMenu" aria-expanded="false"
+                        aria-controls="dashboardMenu">
+                        <i class="mdi mdi-view-dashboard menu-icon"></i>
                         <span class="menu-title">Dashboard</span>
+                        <i class="menu-arrow"></i>
                     </a>
+                    <div class="collapse" id="dashboardMenu">
+                        <ul class="nav flex-column sub-menu">
+                            <li class="nav-item">
+                                <a class="nav-link" href="<?= base_url('admin/index') ?>">
+                                    <i class="mdi mdi-home-outline"></i> Beranda
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<?= base_url('admin/statistik') ?>">
+                                    <i class="mdi mdi-chart-bar"></i> Statistik
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<?= base_url('admin/laporan') ?>">
+                                    <i class="mdi mdi-file-document"></i> Laporan
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </li>
+
                 <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="collapse" href="#forms" aria-expanded="false"
                         aria-controls="forms">
@@ -123,6 +152,11 @@
                                     href=" <?php echo base_url('admin/tambah_berita') ?>">Tambah
                                     Berita</a></li>
                         </ul>
+                        <ul class="nav flex-column sub-menu">
+                            <li class="nav-item"> <a class="nav-link"
+                                    href=" <?php echo base_url('admin/tambah_slider') ?>">Tambah
+                                    Slider</a></li>
+                        </ul>
                     </div>
                 </li>
 
@@ -131,6 +165,9 @@
                         <i class="mdi mdi-file-document-box menu-icon"></i>
                         <span class="menu-title">Documentation</span>
                     </a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-danger" href="<?php echo base_url('login/logout') ?>">Logout</a>
                 </li>
             </ul>
         </nav>
@@ -160,6 +197,13 @@
                                             <input type="file" name="gambar" id="gambar" class="form-control">
                                         </div>
                                     </div>
+                                    <div class="form-group row">
+                                        <label for="dokumentasi" class="col-sm-3 col-form-label">Dokumentasi</label>
+                                        <div class="col-sm-9">
+                                            <input type="file" name="dokumentasi[]" id="dokumentasi"
+                                                class="form-control" multiple>
+                                        </div>
+                                    </div>
 
                                     <div class="form-group row">
                                         <label for="judul" class="col-sm-3 col-form-label">Nama Usaha</label>
@@ -187,6 +231,18 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="form-group row">
+                                        <label for="admin" class="col-sm-3 col-form-label">Admin Usaha</label>
+                                        <div class="col-sm-9">
+                                            <input type="text"
+                                                class="form-control <?php echo form_error('deskripsi') ? 'is-invalid' : ''; ?>"
+                                                name="admin" id="admin" value="<?php echo set_value('admin'); ?>"
+                                                placeholder="Admin usaha">
+                                            <div class="invalid-feedback">
+                                                <?php echo form_error('admin'); ?>
+                                            </div>
+                                        </div>
+                                    </div>
 
                                     <button type="submit" class="btn btn-primary">Tambah Usaha</button>
                                     <button class="btn btn-light">Cancel</button>
@@ -198,9 +254,11 @@
                                     <thead>
                                         <tr>
                                             <th>No</th>
-                                            <th>gambar</th>
+                                            <th>Gambar</th>
+                                            <th>Dokumentasi</th>
                                             <th>Judul</th>
                                             <th>Deskripsi</th>
+                                            <th>Admin</th>
                                             <th>Aksi</th>
                                         </tr>
                                     </thead>
@@ -211,28 +269,43 @@
                                             foreach ($data_usaha as $usaha) {
                                         ?>
                                         <tr>
-                                            <td><?php echo $nomor++; ?></td>
-                                            <td><img style="width: 50px; height: 50px;"
-                                                    src="<?php echo base_url('assets/img/' . $usaha->gambar); ?>">
+                                            <td><?= $nomor++; ?></td>
+                                            <td>
+                                                <img style="width: 50px; height: 50px;"
+                                                    src="<?= base_url('assets/img/' . $usaha->gambar); ?>">
                                             </td>
-                                            <td><?php echo htmlspecialchars($usaha->judul); ?></td>
+
+                                            <td>
+                                                <?php
+                                            if (!empty($dokumentasi[$usaha->id])) {
+                                                foreach ($dokumentasi[$usaha->id] as $dok) {
+                                                    echo '<img src="'.base_url('assets/img/'.$dok->filename).'" style="width: 50px; height:50px; margin:2px;">';
+                                                }
+                                            } else {
+                                                echo '<span class="text-muted">-</span>';
+                                            }
+                                            ?>
+                                            </td>
+
+                                            <td><?= htmlspecialchars($usaha->judul); ?></td>
+
                                             <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
-                                                <?php echo nl2br(htmlspecialchars($usaha->deskripsi)); ?>
+                                                <?= nl2br(htmlspecialchars($usaha->deskripsi)); ?>
                                             </td>
+
+                                            <td><?= htmlspecialchars($usaha->admin); ?></td>
 
 
                                             <td>
-                                                <a
-                                                    href="<?php echo base_url() ?>admin/edit_usaha/<?php echo $usaha->id ?>">Edit</a>
-                                                |
-                                                <a href="<?php echo base_url('admin/hapus_usaha/' . $usaha->id); ?>"
+                                                <a href="<?= base_url() ?>admin/edit_usaha/<?= $usaha->id ?>">Edit</a> |
+                                                <a href="<?= base_url('admin/hapus_usaha/' . $usaha->id); ?>"
                                                     onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?');">Hapus</a>
                                             </td>
                                         </tr>
                                         <?php
-                                            }
-                                        } else {
-                                            ?>
+                                        }
+                                    } else {
+                                    ?>
                                         <tr>
                                             <td colspan="12" class="text-center">Tidak ada usaha</td>
                                         </tr>
@@ -245,16 +318,6 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-12 grid-margin stretch-card">
-                    <div class="card">
-                        <div class="card-body">
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <!-- menghilangkan alert session -->
             <script>
             <?php if ($this->session->flashdata('success')): ?>
