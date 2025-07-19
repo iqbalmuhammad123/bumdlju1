@@ -9,6 +9,7 @@ class Admin extends CI_Controller {
 		$this->load->model('Berita_model');
 		$this->load->model('Slider_model');
 		$this->load->library('form_validation');
+        $this->load->library('user_agent');
 	}
 
 	// === DASHBOARD ===
@@ -39,21 +40,25 @@ class Admin extends CI_Controller {
 
 public function act_tambah_usaha()
 {
+    // ✅ Validasi input wajib isi
     $this->form_validation->set_rules('judul', 'Judul', 'required');
     $this->form_validation->set_rules('deskripsi', 'Deskripsi', 'required');
+    $this->form_validation->set_rules('admin', 'Admin', 'required'); // Tambahkan rules validasi admin
 
     if ($this->form_validation->run() == FALSE) {
-        $this->tambah_usaha();
+        // Kalau validasi gagal, balik ke halaman form tambah
+        $this->tambah_usaha(); // Pastikan ini memanggil view form
         return;
     }
 
+    // ✅ Konfigurasi upload gambar utama
     $config['upload_path']   = './assets/img/';
     $config['allowed_types'] = 'jpg|jpeg|png|gif';
     $config['max_size']      = 2048;
 
     $this->load->library('upload', $config);
 
-    // Upload gambar utama
+    // ✅ Upload gambar utama
     if (!$this->upload->do_upload('gambar')) {
         $this->session->set_flashdata('error', $this->upload->display_errors());
         redirect('admin/tambah_usaha');
@@ -63,16 +68,17 @@ public function act_tambah_usaha()
     $data_upload = $this->upload->data();
     $gambar_utama = $data_upload['file_name'];
 
-    // Simpan data usaha
+    // ✅ Simpan data usaha ke tabel usaha
     $data_usaha = [
         'gambar'    => $gambar_utama,
         'judul'     => $this->input->post('judul'),
-        'deskripsi' => $this->input->post('deskripsi')
+        'deskripsi' => $this->input->post('deskripsi'),
+        'admin'     => $this->input->post('admin') // Pastikan di-insert
     ];
     $this->db->insert('usaha', $data_usaha);
     $usaha_id = $this->db->insert_id();
 
-    // Upload dokumentasi (multi) —> ke tabel usaha_dokumentasi
+    // ✅ Upload dokumentasi multiple ke tabel usaha_dokumentasi
     if (!empty($_FILES['dokumentasi']['name'][0])) {
         $files = $_FILES['dokumentasi'];
         $count = count($files['name']);
@@ -99,102 +105,109 @@ public function act_tambah_usaha()
         }
     }
 
+    // ✅ Beri notifikasi sukses & redirect
     $this->session->set_flashdata('success', 'Usaha & dokumentasi berhasil ditambahkan.');
     redirect('admin/tambah_usaha');
 }
 
 
-public function edit_usaha($id) {
-    $data['usaha'] = $this->Model_usaha->get_by_id($id); // Pastikan data diambil dengan benar
-    
+
+public function edit_usaha($id)
+{
+    $data['usaha'] = $this->Model_usaha->get_by_id($id);
+
     if (!$data['usaha']) {
-        show_404(); // Jika data tidak ada, tampilkan 404
+        show_404();
     }
 
-    // Ambil dokumentasi terkait usaha
-    $data['dokumentasi'] = $this->db->get_where('usaha_dokumentasi', ['usaha_id' => $id])->result();
-    
-    $this->load->view('admin/dist/editusaha', $data); // Pastikan view-nya benar
+    // Ambil dokumentasi usaha
+    $this->db->where('usaha_id', $id);
+    $data['dokumentasi'] = $this->db->get('usaha_dokumentasi')->result();
+
+    $this->load->view('admin/dist/editusaha', $data);
 }
 
-
-public function update_data() {
+public function update_data()
+{
     $id = $this->input->post('id');
-    $this->form_validation->set_rules('judul', 'Judul', 'required');
-    $this->form_validation->set_rules('deskripsi', 'Deskripsi', 'required');
+    $judul = $this->input->post('judul');
+    $deskripsi = $this->input->post('deskripsi');
+    $admin = $this->input->post('admin');
+    $gambar_lama = $this->input->post('gambar_lama');
 
-    if ($this->form_validation->run() == FALSE) {
-        redirect('admin/edit_usaha/' . $id);
-    } else {
-        // Handle gambar utama
+    // Upload gambar utama baru jika ada
+    if (!empty($_FILES['gambar']['name'])) {
         $config['upload_path'] = './assets/img/';
-        $config['allowed_types'] = 'jpg|jpeg|png|gif';
+        $config['allowed_types'] = 'jpg|png|jpeg';
         $config['max_size'] = 2048;
+
         $this->load->library('upload', $config);
 
-        // Handle gambar utama (gambar usaha)
-        $gambar_baru = $this->input->post('gambar_lama');
-        if (!empty($_FILES['gambar']['name']) && $this->upload->do_upload('gambar')) {
-            $upload_data = $this->upload->data();
-            $gambar_baru = $upload_data['file_name'];
-            if ($gambar_baru != $this->input->post('gambar_lama') && file_exists('./assets/img/'.$this->input->post('gambar_lama'))) {
-                unlink('./assets/img/'.$this->input->post('gambar_lama'));
+        if ($this->upload->do_upload('gambar')) {
+            $gambar_baru = $this->upload->data('file_name');
+            if ($gambar_lama && file_exists('./assets/img/' . $gambar_lama)) {
+                unlink('./assets/img/' . $gambar_lama);
             }
+        } else {
+            $this->session->set_flashdata('error', $this->upload->display_errors());
+            redirect('admin/edit_usaha/' . $id);
         }
-
-        // Update usaha
-        $data = [
-            'judul' => $this->input->post('judul'),
-            'deskripsi' => $this->input->post('deskripsi'),
-            'gambar' => $gambar_baru,
-        ];
-        $this->Model_usaha->update($id, $data);
-
-        // Handle dokumentasi
-        if (!empty($_FILES['dokumentasi']['name'][0])) {
-            $files = $_FILES['dokumentasi'];
-            $count = count($files['name']);
-            for ($i = 0; $i < $count; $i++) {
-                if ($files['error'][$i] === 0) {
-                    $_FILES['file']['name'] = $files['name'][$i];
-                    $_FILES['file']['type'] = $files['type'][$i];
-                    $_FILES['file']['tmp_name'] = $files['tmp_name'][$i];
-                    $_FILES['file']['error'] = $files['error'][$i];
-                    $_FILES['file']['size'] = $files['size'][$i];
-
-                    $this->upload->initialize($config);
-                    if ($this->upload->do_upload('file')) {
-                        $fileData = $this->upload->data();
-                        // Insert new dokumentasi
-                        $this->db->insert('usaha_dokumentasi', [
-                            'usaha_id' => $id,
-                            'filename' => $fileData['file_name']
-                        ]);
-                    }
-                }
-            }
-        }
-
-        // Handle removal of old dokumentasi
-        if (!empty($this->input->post('remove_dokumentasi'))) {
-            foreach ($this->input->post('remove_dokumentasi') as $dok_id) {
-                // Get the file name to delete it
-                $dokumentasi = $this->db->get_where('usaha_dokumentasi', ['id' => $dok_id])->row();
-                if ($dokumentasi) {
-                    $file_path = './assets/img/' . $dokumentasi->filename;
-                    if (file_exists($file_path)) {
-                        unlink($file_path);
-                    }
-                    // Delete the document entry from the database
-                    $this->db->delete('usaha_dokumentasi', ['id' => $dok_id]);
-                }
-            }
-        }
-
-        // Redirect back with success message
-        $this->session->set_flashdata('success', 'Usaha berhasil diupdate.');
-        redirect('admin/tambah_usaha');
+    } else {
+        $gambar_baru = $gambar_lama;
     }
+
+    // Update data usaha
+    $this->Model_usaha->update_usaha($id, [
+        'judul' => $judul,
+        'deskripsi' => $deskripsi,
+        'admin' => $admin,
+        'gambar' => $gambar_baru
+    ]);
+
+    // Upload dokumentasi baru jika ada
+    if (!empty($_FILES['dokumentasi']['name'][0])) {
+        $count = count($_FILES['dokumentasi']['name']);
+        for ($i = 0; $i < $count; $i++) {
+            $_FILES['file']['name'] = $_FILES['dokumentasi']['name'][$i];
+            $_FILES['file']['type'] = $_FILES['dokumentasi']['type'][$i];
+            $_FILES['file']['tmp_name'] = $_FILES['dokumentasi']['tmp_name'][$i];
+            $_FILES['file']['error'] = $_FILES['dokumentasi']['error'][$i];
+            $_FILES['file']['size'] = $_FILES['dokumentasi']['size'][$i];
+
+            $config['upload_path'] = './assets/img/';
+            $config['allowed_types'] = 'jpg|jpeg|png';
+            $config['max_size'] = 2048;
+
+            $this->upload->initialize($config);
+
+            if ($this->upload->do_upload('file')) {
+                $fileData = $this->upload->data();
+                $this->Model_usaha->insert_dokumentasi([
+                    'usaha_id' => $id,
+                    'filename' => $fileData['file_name']
+                ]);
+            }
+        }
+    }
+
+    $this->session->set_flashdata('success', 'Data usaha berhasil diupdate.');
+    redirect('admin/edit_usaha/' . $id);
+}
+
+public function delete_dokumentasi($id)
+{
+    $dok = $this->Model_usaha->get_dokumentasi_by_id($id);
+
+    if ($dok) {
+        if (file_exists('./assets/img/' . $dok->filename)) {
+            unlink('./assets/img/' . $dok->filename);
+        }
+
+        $this->Model_usaha->delete_dokumentasi($id);
+    }
+
+    $this->session->set_flashdata('success', 'Dokumentasi berhasil dihapus.');
+    redirect($this->agent->referrer());
 }
 
 
