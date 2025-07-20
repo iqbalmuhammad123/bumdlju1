@@ -63,3 +63,5 @@ $route['profile'] = 'profile/index'; // Halaman profil untuk user
 $route['admin/dashboard'] = 'admin/index'; // Halaman dashboard admin
 $route['login/logout'] = 'login/logout'; // Halaman logout
 $route['admin/edit_usaha/(:num)'] = 'admin/edit_usaha/$1';
+$route['admin/tambah_profile'] = 'admin/tambah_profile';
+$route['admin/act_tambah_profile'] = 'admin/act_tambah_profile';

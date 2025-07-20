@@ -8,9 +8,11 @@ class Admin extends CI_Controller {
 		$this->load->model('Model_usaha');
 		$this->load->model('Berita_model');
 		$this->load->model('Slider_model');
+        $this->load->model('Model_profile'); 
 		$this->load->library('form_validation');
         $this->load->library('user_agent');
         $this->load->library('upload');
+        $this->load->helper('text');
 	}
 
 	// === DASHBOARD ===
@@ -382,4 +384,108 @@ public function delete_dokumentasi($id)
 		$this->session->set_flashdata('success', 'Slider berhasil dihapus.');
 		redirect('admin/slider');
 	}
+
+    public function tambah_profile()
+{
+    $this->load->helper('text'); // ✅
+    $data['profile'] = $this->Model_profile->get_all_profile();
+    $this->load->view('admin/dist/tambahprofilep', $data);
+}
+
+
+public function act_tambah_profile()
+{
+    // Cek apakah sudah ada data profile
+    $cek = $this->Model_profile->get_all_profile();
+
+    if (count($cek) >= 1) {
+        // Kalau sudah ada, set flashdata error & redirect
+        $this->session->set_flashdata('error', 'Data profil sudah ada! Tidak bisa menambah lebih dari satu.');
+        redirect('admin/tambah_profile');
+        return; // Penting! Stop eksekusi
+    }
+
+    // Validasi input Wajib
+    $this->form_validation->set_rules('tentang_kami', 'Tentang Kami', 'required|trim');
+    $this->form_validation->set_rules('dasar_pendirian', 'Dasar Pendirian', 'required|trim');
+    $this->form_validation->set_rules('sejarah', 'Sejarah', 'required|trim');
+    $this->form_validation->set_rules('visi', 'Visi', 'required|trim');
+    $this->form_validation->set_rules('misi', 'Misi', 'required|trim');
+    $this->form_validation->set_rules('tujuan', 'Tujuan', 'required|trim');
+    $this->form_validation->set_rules('komisaris', 'Nama Komisaris', 'required|trim');
+    $this->form_validation->set_rules('direksi', 'Nama Direksi', 'required|trim');
+
+    if ($this->form_validation->run() == FALSE) {
+        // Jika validasi gagal, kembali ke form
+        $this->tambah_profile();
+    } else {
+        // Input lolos validasi, siap simpan
+        $data = [
+            'tentang_kami' => $this->input->post('tentang_kami', true),
+            'dasar_pendirian' => $this->input->post('dasar_pendirian', true),
+            'sejarah' => $this->input->post('sejarah', true),
+            'visi' => $this->input->post('visi', true),
+            'misi' => $this->input->post('misi', true),
+            'tujuan' => $this->input->post('tujuan', true),
+            'komisaris' => $this->input->post('komisaris', true),
+            'direksi' => $this->input->post('direksi', true)
+        ];
+
+        // Simpan ke DB
+        $this->Model_profile->insert_profile($data);
+
+        // Set flashdata sukses & redirect
+        $this->session->set_flashdata('success', 'Profil berhasil ditambahkan!');
+        redirect('admin/tambah_profile');
+    }
+}
+
+
+
+public function edit_profile($id)
+{
+    $data['profile'] = $this->Model_profile->get_profile_by_id($id);
+
+    if (!$data['profile']) {
+        show_404();
+    }
+
+    $this->load->view('admin/dist/editprofilep', $data);
+}
+
+public function update_profile()
+{
+    $id = $this->input->post('id');
+
+    $data = [
+        'tentang_kami'     => $this->input->post('tentang_kami'),
+        'dasar_pendirian'  => $this->input->post('dasar_pendirian'),
+        'sejarah'          => $this->input->post('sejarah'),
+        'visi'             => $this->input->post('visi'),
+        'misi'             => $this->input->post('misi'),
+        'tujuan'           => $this->input->post('tujuan'),
+        'komisaris'        => $this->input->post('komisaris'),
+        'direksi'          => $this->input->post('direksi')
+    ];
+
+    $this->Model_profile->update_profile($id, $data);
+
+    $this->session->set_flashdata('success', 'Profil berhasil diupdate!');
+    redirect('admin/tambah_profile');
+}
+
+
+public function hapus_profile($id)
+{
+    // Panggil model untuk hapus
+    $this->Model_profile->delete_profile($id);
+
+    // Set flashdata kalau mau
+    $this->session->set_flashdata('success', 'Data profil berhasil dihapus!');
+
+    // Redirect balik ke halaman profil
+    redirect('admin/tambah_profile');
+}
+
+
 }

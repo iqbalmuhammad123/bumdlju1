@@ -195,6 +195,9 @@
                                         Berita</a></li>
                                 <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_slider') ?>">Tambah
                                         Slider</a></li>
+                                <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_profile') ?>">Tambah
+                                        Profile
+                                    </a></li>
                             </ul>
                         </div>
                     </li>

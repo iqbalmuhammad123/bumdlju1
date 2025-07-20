@@ -1,24 +1,6 @@
-<style>
-/* Hilangkan efek scale hover */
-.card-hover {
-    transition: none;
-}
-
-.card-hover:hover {
-    transform: none;
-}
-
-/* Styling gambar card */
-.card img {
-    border-radius: 10px;
-    border: none;
-    object-fit: cover;
-}
-</style>
-
-<div class="container dashboard">
+<div class="container dashboard pt-3">
     <!-- Judul & deskripsi -->
-    <div class="text-center mb-5">
+    <div class="text-center mb-5" data-aos="fade-down" data-aos-duration="800">
         <h4 class="fw-bold hero-title" style="margin-top: -1px;">Usaha Kami</h4>
         <p class="text-muted">
             Berbagai usaha menarik untuk UMKM, komunitas, dan masyarakat yang kami selenggarakan untuk mendukung
@@ -28,8 +10,8 @@
 
     <div class="row row-cols-1 row-cols-md-4 g-4">
         <?php foreach ($data_usaha as $usaha) { ?>
-        <div class="col d-flex">
-            <div class="card  shadow-lg w-100 card-hover" style="border-radius: 10px;">
+        <div class="col d-flex" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <div class="card shadow-lg w-100 card-hover" style="border-radius: 10px;">
                 <img src="<?= base_url('assets/img/' . $usaha->gambar); ?>"
                     alt="<?= htmlspecialchars($usaha->judul); ?>" class="card-img-top" style="height: 200px;">
                 <div class="card-body">
@@ -43,3 +25,11 @@
         <?php } ?>
     </div>
 </div>
+
+<!-- ✅ Include JS AOS sebelum </body> -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+AOS.init();
+</script>

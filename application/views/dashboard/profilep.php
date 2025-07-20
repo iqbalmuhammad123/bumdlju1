@@ -31,7 +31,6 @@
 
     .card-body {
         font-size: 1.3rem;
-        /* lebih besar sedikit */
     }
 
     li {
@@ -40,34 +39,32 @@
     </style>
 </head>
 
-<body style="background-color: #ffbe46ff;">
-
+<body style="background-color: #fff;">
     <div class="container dashboard">
-        <h1 class="text-center text-light mb-5" data-aos="fade-down">Profile Perusahaan</h1>
+        <div class="text-center mb-5" data-aos="fade-down" data-aos-duration="800">
+            <h4 class="fw-bold hero-title" style="margin-top: -1px;">Profile Perusahaan</h4>
+        </div>
 
         <!-- Tentang Kami -->
-        <section id="tentang-kami" data-aos="fade-up">
+        <section id="tentang-kami" data-aos="fade-up" class="shadow">
             <h4>Tentang Kami</h4>
-            <p>Kami adalah perusahaan yang bergerak di bidang layanan publik dan pembangunan daerah dengan komitmen
-                penuh untuk melayani masyarakat.</p>
+            <p><?= nl2br(htmlspecialchars($profile->tentang_kami ?? 'Belum ada data.')) ?></p>
         </section>
 
         <!-- Dasar Pendirian -->
-        <section id="dasar-pendirian" data-aos="fade-up">
+        <section id="dasar-pendirian" data-aos="fade-up" class="shadow">
             <h4>Dasar Pendirian</h4>
-            <p>Perusahaan ini didirikan berdasarkan Akta Notaris No. 12 Tahun 2005 dengan persetujuan Kementerian Hukum
-                dan HAM.</p>
+            <p><?= nl2br(htmlspecialchars($profile->dasar_pendirian ?? 'Belum ada data.')) ?></p>
         </section>
 
         <!-- Sejarah -->
-        <section id="sejarah" data-aos="fade-up">
+        <section id="sejarah" data-aos="fade-up" class="shadow">
             <h4>Sejarah</h4>
-            <p>Berawal dari inisiatif masyarakat pada tahun 2000, perusahaan berkembang menjadi salah satu pilar
-                pembangunan daerah hingga kini.</p>
+            <p><?= nl2br(htmlspecialchars($profile->sejarah ?? 'Belum ada data.')) ?></p>
         </section>
 
         <!-- Visi & Misi -->
-        <section id="visi-misi" data-aos="fade-up">
+        <section id="visi-misi" data-aos="fade-up" class="shadow">
             <div class="accordion" id="accordionVisiMisi">
                 <div class="accordion-item">
                     <h2 class="accordion-header" id="headingVisi">
@@ -79,7 +76,7 @@
                     <div id="collapseVisi" class="accordion-collapse collapse show" aria-labelledby="headingVisi"
                         data-bs-parent="#accordionVisiMisi">
                         <div class="accordion-body">
-                            <em>Mewujudkan masyarakat yang sejahtera, adil, dan berdaya saing global.</em>
+                            <em><?= nl2br(htmlspecialchars($profile->visi ?? 'Belum ada data.')) ?></em>
                         </div>
                     </div>
                 </div>
@@ -93,12 +90,7 @@
                     <div id="collapseMisi" class="accordion-collapse collapse" aria-labelledby="headingMisi"
                         data-bs-parent="#accordionVisiMisi">
                         <div class="accordion-body">
-                            <ul>
-                                <li>Meningkatkan pelayanan publik yang transparan dan profesional.</li>
-                                <li>Mendorong pertumbuhan ekonomi lokal yang inklusif.</li>
-                                <li>Meningkatkan kualitas pendidikan dan kesehatan masyarakat.</li>
-                                <li>Melestarikan budaya dan lingkungan daerah.</li>
-                            </ul>
+                            <?= nl2br(htmlspecialchars($profile->misi ?? 'Belum ada data.')) ?>
                         </div>
                     </div>
                 </div>
@@ -106,7 +98,7 @@
         </section>
 
         <!-- Tujuan -->
-        <section id="tujuan" data-aos="fade-up">
+        <section id="tujuan" data-aos="fade-up" class="shadow">
             <div class="accordion" id="accordionTujuan">
                 <div class="accordion-item">
                     <h2 class="accordion-header" id="headingTujuan">
@@ -118,8 +110,7 @@
                     <div id="collapseTujuan" class="accordion-collapse collapse show" aria-labelledby="headingTujuan"
                         data-bs-parent="#accordionTujuan">
                         <div class="accordion-body">
-                            <p>Menjadi motor penggerak pembangunan daerah yang berkelanjutan dengan meningkatkan
-                                kesejahteraan masyarakat secara menyeluruh.</p>
+                            <p><?= nl2br(htmlspecialchars($profile->tujuan ?? 'Belum ada data.')) ?></p>
                         </div>
                     </div>
                 </div>
@@ -127,7 +118,7 @@
         </section>
 
         <!-- Dewan Komisaris & Direksi -->
-        <section id="dewan" data-aos="fade-up">
+        <section id="dewan" data-aos="fade-up" class="shadow">
             <div class="row">
                 <h2 class="mb-3">Dewan Komisaris & Direksi</h2>
                 <!-- Komisaris -->
@@ -135,9 +126,7 @@
                     <div class="section-title">Dewan Komisaris</div>
                     <div class="card">
                         <div class="card-body mb-5">
-                            <li><strong>Komisaris Utama:</strong> Ir. Siti Aminah</li>
-                            <li><strong>Komisaris:</strong> Ir. Siti Aminah</li>
-                            <li><strong>Komisaris:</strong> Ir. Siti Aminah</li>
+                            <?= nl2br(htmlspecialchars($profile->komisaris ?? 'Belum ada data.')) ?>
                         </div>
                     </div>
                 </div>
@@ -146,15 +135,7 @@
                     <div class="section-title">Dewan Direksi</div>
                     <div class="card">
                         <div class="card-body mb-5">
-                            <li>
-                                <strong>Direktur Utama:</strong> Ir. Siti Aminah
-                            </li>
-                            <li>
-                                <strong>Direktur:</strong> Ir. Siti Aminah
-                            </li>
-                            <li>
-                                <strong>Direktur:</strong> Ir. Siti Aminah
-                            </li>
+                            <?= nl2br(htmlspecialchars($profile->direksi ?? 'Belum ada data.')) ?>
                         </div>
                     </div>
                 </div>
@@ -174,26 +155,21 @@
     <script>
     document.addEventListener("DOMContentLoaded", function() {
         const links = document.querySelectorAll('a[href*="#"]');
-
         links.forEach(link => {
             link.addEventListener("click", function(e) {
                 const href = this.getAttribute("href");
                 const [urlPath, hash] = href.split("#");
                 const currentPath = window.location.pathname.replace(/^\/+|\/+$/g, "");
-
-                // Pastikan hanya trigger jika hash ada & sudah di halaman yang tepat
                 if (hash) {
                     const target = document.getElementById(hash);
                     if (target) {
                         e.preventDefault();
-
                         const targetRect = target.getBoundingClientRect();
                         const targetY =
                             window.scrollY +
                             targetRect.top -
                             (window.innerHeight / 2) +
                             (target.offsetHeight / 2);
-
                         window.scrollTo({
                             top: targetY,
                             behavior: "smooth"
@@ -204,9 +180,6 @@
         });
     });
     </script>
-
-
-
 
 </body>
 
