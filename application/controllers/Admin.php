@@ -10,6 +10,7 @@ class Admin extends CI_Controller {
 		$this->load->model('Slider_model');
 		$this->load->library('form_validation');
         $this->load->library('user_agent');
+        $this->load->library('upload');
 	}
 
 	// === DASHBOARD ===
@@ -191,7 +192,7 @@ public function update_data()
     }
 
     $this->session->set_flashdata('success', 'Data usaha berhasil diupdate.');
-    redirect('admin/edit_usaha/' . $id);
+    redirect('admin/tambah_usaha/');
 }
 
 public function delete_dokumentasi($id)

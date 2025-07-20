@@ -4,7 +4,7 @@
         <div class="row align-items-start">
             <!-- Logo di kiri -->
             <div class="col-md-3 mb-3 text-center text-md-start">
-                <img src="assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png" alt="Logo"
+                <img src="<?= base_url('assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png') ?>" alt="Logo"
                     style="height: 200px; width: 200px; background-color: white; border-radius: 50px;">
             </div>
 

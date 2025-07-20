@@ -1,18 +1,20 @@
 <style>
+/* Hilangkan efek scale hover */
 .card-hover {
-    transition: transform 0.3s ease;
+    transition: none;
 }
 
 .card-hover:hover {
-    transform: scale(1.05);
+    transform: none;
 }
 
+/* Styling gambar card */
 .card img {
     border-radius: 10px;
     border: none;
+    object-fit: cover;
 }
 </style>
-
 
 <div class="container dashboard">
     <!-- Judul & deskripsi -->
@@ -24,12 +26,12 @@
         </p>
     </div>
 
-    <div class="row justify-content-center">
+    <div class="row row-cols-1 row-cols-md-4 g-4">
         <?php foreach ($data_usaha as $usaha) { ?>
-        <div class="col-md-4 mb-4 d-flex">
-            <div class="card shadow-sm w-100 card-hover" style="border-radius: 10px;">
-                <img src="<?= base_url('assets/img/' . $usaha->gambar); ?>" alt="<?= $usaha->judul; ?>"
-                    class="card-img-top" style="height: 250px;">
+        <div class="col d-flex">
+            <div class="card  shadow-lg w-100 card-hover" style="border-radius: 10px;">
+                <img src="<?= base_url('assets/img/' . $usaha->gambar); ?>"
+                    alt="<?= htmlspecialchars($usaha->judul); ?>" class="card-img-top" style="height: 200px;">
                 <div class="card-body">
                     <h5 class="card-title"><?= htmlspecialchars($usaha->judul); ?></h5>
                     <p class="small text-muted"><?= htmlspecialchars($usaha->deskripsi); ?></p>

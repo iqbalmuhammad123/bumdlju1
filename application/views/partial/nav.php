@@ -1,8 +1,8 @@
 <nav class="navbar navbar-expand-lg fixed-top navbar-light custom-navbar">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center" href="#">
-            <img src="assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png" alt="Logo" width="60" height="60"
-                class="me-2">
+            <img src="<?= base_url('assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png') ?>" alt="Logo" width="60"
+                height="60" class="me-2">
             <span><strong>PT Lampung Jasa Utama (Perseroda)</strong></span>
         </a>
 

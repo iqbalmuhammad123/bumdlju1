@@ -26,6 +26,11 @@ class Model_usaha extends CI_Model {
         return $this->db->update($this->table, $data);
     }
 
+    // ✅ Alias agar bisa dipanggil sebagai update_usaha()
+    public function update_usaha($id, $data) {
+        return $this->update($id, $data);
+    }
+
     // Hapus data usaha berdasarkan ID
     public function delete($id) {
         $this->db->where('id', $id);
@@ -37,24 +42,20 @@ class Model_usaha extends CI_Model {
         return $this->db->get('slider')->result();
     }
 
-    // ✅ Tambahan: Dokumentasi Usaha
+    // Dokumentasi Usaha
 
-    // Ambil dokumentasi berdasarkan ID usaha
     public function get_dokumentasi_by_usaha($usaha_id) {
         return $this->db->get_where('usaha_dokumentasi', ['usaha_id' => $usaha_id])->result();
     }
 
-    // Ambil 1 dokumentasi berdasarkan ID dokumentasi
     public function get_dokumentasi_by_id($id) {
         return $this->db->get_where('usaha_dokumentasi', ['id' => $id])->row();
     }
 
-    // Insert dokumentasi baru
     public function insert_dokumentasi($data) {
         return $this->db->insert('usaha_dokumentasi', $data);
     }
 
-    // Hapus dokumentasi
     public function delete_dokumentasi($id) {
         return $this->db->delete('usaha_dokumentasi', ['id' => $id]);
     }

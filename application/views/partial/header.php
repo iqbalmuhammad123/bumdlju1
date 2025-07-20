@@ -22,6 +22,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/js/select2.min.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
 
 
@@ -31,6 +38,7 @@
 
     <!-- JavaScript Bootstrap -->
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -228,6 +236,35 @@
     .dropdown-menu {
         margin-top: 10px;
         /* atur sesuai selera, misal 10-15px */
+    }
+
+    /* Ukuran tombol Swiper */
+    .swiper-button-next,
+    .swiper-button-prev {
+        width: 30px;
+        height: 30px;
+        background-color: rgba(0, 0, 0, 0.5);
+        /* background semi transparan */
+        border-radius: 50%;
+        /* bulat */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Ganti ikon panah default jadi putih & lebih kecil */
+    .swiper-button-next::after,
+    .swiper-button-prev::after {
+        font-size: 16px;
+        /* perkecil icon */
+        color: #fff;
+        /* warna putih */
+    }
+
+    /* Hover efek biar interaktif */
+    .swiper-button-next:hover,
+    .swiper-button-prev:hover {
+        background-color: rgba(0, 0, 0, 0.8);
     }
     </style>
 </head>
