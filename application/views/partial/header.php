@@ -2,56 +2,45 @@
 <html lang="en">
 
 <head>
-    <!-- Required meta tags -->
+    <!-- Meta -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/x-icon" href="<?php echo base_url('assets/img/logolju.ico'); ?>">
+    <title>BUMD PT Lampung Jasa Utama (Perseroda)</title>
+    <link rel="icon" type="image/x-icon" href="<?= base_url('assets/img/logolju.ico'); ?>">
 
-
-    <!-- Bootstrap CSS -->
-    <link href=" https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-
-    <!-- CSS Bootstrap -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
-    <!-- CSS Select2 -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/css/select2.min.css" rel="stylesheet" />
-
-    <!-- JS jQuery dan Select2 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/js/select2.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-
-
-    <!-- jQuery dan Popper.js -->
-    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
-
-    <!-- JavaScript Bootstrap -->
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
-
+    <!-- Bootstrap CSS (1 versi saja, terbaru) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <!-- Select2 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/css/select2.min.css" rel="stylesheet" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Swiper CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
 
     <!-- AOS CSS -->
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
-    <title>BUMD PT Lampung Jasa Utama (Perseroda)</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- INLINE STYLE -->
     <style>
-    .hero-title {
+    body {
         font-family: 'Poppins', sans-serif;
+        background: #fff;
+    }
+
+    .hero-title {
         font-weight: 700;
         font-size: 2.8rem;
         color: #222;
@@ -81,14 +70,12 @@
     .full-page-shadow {
         width: 90%;
         min-height: 100vh;
-        /* Agar mencapai seluruh tinggi layar */
         margin: auto;
         box-shadow: 0px 10px 30px rgba(187, 187, 187, 0.49);
         background-color: white;
         display: flex;
         flex-direction: column;
     }
-
 
     .navbar-nav .nav-link {
         color: black !important;
@@ -98,10 +85,8 @@
     .navbar-nav .nav-link:hover {
         color: orange !important;
         border-bottom: 2px solid orange;
-        /* Warna sedikit lebih terang saat hover */
     }
 
-    /* transparan + blur */
     .custom-navbar {
         background: rgba(255, 255, 255, 0.8);
         backdrop-filter: blur(8px);
@@ -112,22 +97,29 @@
 
     .dashboard {
         margin-top: 100px;
-
     }
 
-    /* dropdown hover */
+    .tentang-img {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .berita-utama-img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        display: block;
+    }
+
     .nav-item.dropdown:hover .dropdown-menu {
         display: block;
     }
 
-    button.custom-prev .carousel-control-prev-icon {
-        background-color: orange;
-        background-size: 100%, 100%;
-        border-radius: 50%;
-        padding: 10px;
-    }
-
-    /* ubah warna tombol next */
+    button.custom-prev .carousel-control-prev-icon,
     button.custom-next .carousel-control-next-icon {
         background-color: orange;
         background-size: 100%, 100%;
@@ -135,9 +127,6 @@
         padding: 10px;
     }
 
-    /* .container {
-            max-width: 800px;
-        } */
     .my-image {
         transition: filter 0.3s ease;
     }
@@ -195,13 +184,11 @@
         position: relative;
     }
 
-    /* untuk memberi overlay oranye di atas gambar */
     .section-tentang-kami::before {
         content: "";
         position: absolute;
         inset: 0;
         background: rgba(255, 165, 0, 0.8);
-        /* oranye transparan */
         border-radius: 100px 0 100px 0;
         z-index: 0;
     }
@@ -220,12 +207,17 @@
     }
 
     .partner-img {
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+        max-height: 120px;
+        display: block;
+        margin: 0 auto;
         transition: transform 0.3s ease-in-out;
-        cursor: pointer;
     }
 
     .partner-img:hover {
-        transform: scale(1.1);
+        transform: scale(1.05);
     }
 
     .partners h3 {
@@ -235,38 +227,135 @@
 
     .dropdown-menu {
         margin-top: 10px;
-        /* atur sesuai selera, misal 10-15px */
     }
 
-    /* Ukuran tombol Swiper */
+    section {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        background-color: #fff;
+    }
+
+    .section-title {
+        background-color: orange;
+        color: #fff;
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 0 20px 0 0;
+        margin-bottom: 10px;
+        font-size: 1.4rem;
+    }
+
+    .card {
+        margin-top: 0;
+    }
+
+    .card-body {
+        font-size: 1.3rem;
+    }
+
+    li {
+        margin-bottom: 5px;
+    }
+
+    .dashboard .navbar {
+        font-size: 1rem !important;
+    }
+
     .swiper-button-next,
     .swiper-button-prev {
         width: 30px;
         height: 30px;
         background-color: rgba(0, 0, 0, 0.5);
-        /* background semi transparan */
         border-radius: 50%;
-        /* bulat */
         display: flex;
         align-items: center;
         justify-content: center;
     }
 
-    /* Ganti ikon panah default jadi putih & lebih kecil */
     .swiper-button-next::after,
     .swiper-button-prev::after {
         font-size: 16px;
-        /* perkecil icon */
         color: #fff;
-        /* warna putih */
     }
 
-    /* Hover efek biar interaktif */
     .swiper-button-next:hover,
     .swiper-button-prev:hover {
         background-color: rgba(0, 0, 0, 0.8);
     }
+
+    .navbar-nav .nav-link {
+        font-size: 20px;
+    }
+
+    .navbar-nav .dropdown-item {
+        font-size: 18px;
+    }
+
+    #carouselExampleControls .carousel-item img {
+        height: 500px;
+        object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+        #carouselExampleControls .carousel-item img {
+            height: 300px;
+        }
+
+        .tentang-img {
+            height: auto;
+        }
+
+        .berita-utama-img {
+            height: 250px;
+        }
+
+        .partner-img {
+            max-height: 80px;
+        }
+
+        .navbar-brand,
+        .navbar-brand * {
+            font-size: 12px !important;
+            line-height: 20px !important;
+        }
+
+        .hero-title {
+            font-size: 20px;
+        }
+
+        .navbar-nav .nav-link {
+            font-size: 14px;
+            /* atau ukuran lain yang lebih pas */
+        }
+
+        .navbar-nav .dropdown-item {
+            font-size: 12px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        #carouselExampleControls .carousel-item img {
+            height: 250px;
+        }
+
+        .navbar-brand,
+        .navbar-brand * {
+            font-size: 12px !important;
+            line-height: 20px !important;
+        }
+
+        .berita-utama-img {
+            height: 200px;
+        }
+
+        .partner-img {
+            max-height: 60px;
+        }
+    }
     </style>
+
 </head>
 
 <body>

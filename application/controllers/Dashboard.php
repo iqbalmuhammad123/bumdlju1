@@ -33,7 +33,7 @@ class Dashboard extends CI_Controller {
 
 		$this->load->view('partial/header');
 		$this->load->view('partial/nav');
-		$this->load->view('dashboard', $data);
+		$this->load->view('dashboard/dashboard', $data);
 		$this->load->view('partial/footer');
 	}
 }

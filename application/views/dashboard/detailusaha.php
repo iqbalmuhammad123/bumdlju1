@@ -34,11 +34,11 @@
                 <h6 class="mt-3 fw-bold">Deskripsi:</h6>
                 <p><?= nl2br(htmlspecialchars($usaha->deskripsi)) ?></p>
                 <?php
-          $no_wa = $usaha->admin;
-          if (substr($no_wa, 0, 1) === '0') {
-            $no_wa = '62' . substr($no_wa, 1);
-          }
-        ?>
+                $no_wa = $usaha->admin;
+                if (substr($no_wa, 0, 1) === '0') {
+                    $no_wa = '62' . substr($no_wa, 1);
+                }
+                ?>
                 <a href="https://wa.me/<?= htmlspecialchars($no_wa) ?>?text=Halo, saya ingin order untuk pemasangan WIFI <?= urlencode($usaha->judul) ?>"
                     target="_blank" class="btn btn-success mt-3 w-100">
                     <i class="bi bi-whatsapp"></i> Order via WhatsApp
@@ -53,11 +53,27 @@
 var swiper = new Swiper(".mySwiper", {
     slidesPerView: 3,
     spaceBetween: 10,
-    slidesPerGroup: 1,
+    slidesPerGroup: 1, // 🔷 geser 1 per klik
+    loop: true,
+    loopFillGroupWithBlank: true,
     navigation: {
         nextEl: ".swiper-button-next",
         prevEl: ".swiper-button-prev",
     },
+    breakpoints: {
+        0: { // mobile
+            slidesPerView: 1,
+            slidesPerGroup: 1
+        },
+        576: { // tablet
+            slidesPerView: 2,
+            slidesPerGroup: 1
+        },
+        768: { // desktop
+            slidesPerView: 3,
+            slidesPerGroup: 1
+        }
+    }
 });
 </script>
 
