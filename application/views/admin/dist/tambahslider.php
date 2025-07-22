@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=dice-width, initial-scale=1, shrink-to-fit=no">
     <link rel="icon" type="image/x-icon" href="<?php echo base_url('assets/img/logolju.ico'); ?>">
-    <title>Admin | BUMD PT Lampung Jasa Utama (Perseroda)</title>
+    <title>Tambah Slider | BUMD PT Lampung Jasa Utama</title>
 
     <!-- plugins:css -->
     <link rel="stylesheet" href="../assets/vendors/mdi/css/materialdesignicons.min.css">
@@ -46,28 +46,96 @@
     <link rel="shortcut icon" href="../assets/images/favicon.png" />
 
     <style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f0f4f8;
+    }
+
     .sidebar {
+        width: 240px;
+        position: fixed;
         height: 100vh;
-        top: 0;
-        left: 0;
-        background-color: orange;
+        background: #007bff;
+        color: #fff;
         overflow-y: auto;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
     }
 
     .sidebar .nav-link {
-        color: #ffffff !important;
+        color: #f0f0f0;
+        padding: 12px 20px;
+        display: block;
+        transition: background 0.2s, color 0.2s;
     }
 
     .sidebar .nav-link:hover {
-        color: black !important;
+        background: #ffffff20;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .sidebar .nav-profile-image img {
+        max-width: 70%;
+        background: #fff;
+        border-radius: 50%;
+        padding: 10px;
     }
 
     .sidebar .menu-title {
-        color: #ffffff !important;
+        margin-left: 10px;
     }
 
-    .sidebar .menu-icon {
-        color: #ffffff !important;
+    .main-panel {
+        margin-left: 240px;
+        padding: 40px;
+    }
+
+    .card {
+        border: none;
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .btn-primary {
+        background: #007bff;
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background: #0069d9;
+    }
+
+    .btn-light {
+        border: 1px solid #ddd;
+    }
+
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
+    }
+
+    .breadcrumb a {
+        text-decoration: none;
+        color: #007bff;
+    }
+
+    .breadcrumb-item+.breadcrumb-item::before {
+        content: ">";
+    }
+
+    @media (max-width: 768px) {
+        .sidebar {
+            position: relative;
+            width: 100%;
+            height: auto;
+        }
+
+        .main-panel {
+            margin-left: 0;
+            padding: 20px;
+        }
     }
     </style>
 
@@ -88,89 +156,65 @@
             </div>
         </div>
         <!-- partial:partials/_sidebar.html -->
-        <nav class="sidebar sidebar-offcanvas" id="sidebar">
-            <ul class="nav">
-                <li class="nav-item nav-profile border-bottom">
-                    <a href="#" class="nav-link flex-column">
-                        <div class="nav-profile-image">
-                            <img src="../assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png" alt="profile"
-                                style="background-color: #fff;">
-                            <!--change to offline or busy as needed-->
-                        </div>
-                        <div style="text-align: right; padding: 20px;">
-                            <div style="font-size: 14px; font-weight: bold; margin-top: 10px; margin-left: -30px;">BUMD
-                                PT
-                                Lampung Jasa
-                                Utama</div>
-                        </div>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="collapse" href="#dashboardMenu" aria-expanded="false"
-                        aria-controls="dashboardMenu">
-                        <i class="mdi mdi-view-dashboard menu-icon"></i>
-                        <span class="menu-title">Dashboard</span>
-                        <i class="menu-arrow"></i>
-                    </a>
-                    <div class="collapse" id="dashboardMenu">
-                        <ul class="nav flex-column sub-menu">
-                            <li class="nav-item">
-                                <a class="nav-link" href="<?= base_url('admin/index') ?>">
-                                    <i class="mdi mdi-home-outline"></i> Beranda
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="<?= base_url('admin/statistik') ?>">
-                                    <i class="mdi mdi-chart-bar"></i> Statistik
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="<?= base_url('admin/laporan') ?>">
-                                    <i class="mdi mdi-file-document"></i> Laporan
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="collapse" href="#forms" aria-expanded="false"
-                        aria-controls="forms">
-                        <i class="mdi mdi-format-list-bulleted menu-icon"></i>
-                        <span class="menu-title">Tambah Data</span>
-                        <i class="menu-arrow"></i>
-                    </a>
-                    <div class="collapse" id="forms">
-                        <ul class="nav flex-column sub-menu">
-                            <li class="nav-item"> <a class="nav-link"
-                                    href="<?php echo base_url('admin/tambah_usaha') ?>">Tambah
-                                    Usaha</a>
-                            </li>
-                        </ul>
-                        <ul class="nav flex-column sub-menu">
-                            <li class="nav-item"> <a class="nav-link"
-                                    href=" <?php echo base_url('admin/tambah_berita') ?>">Tambah
-                                    Berita</a></li>
-                        </ul>
-                        <ul class="nav flex-column sub-menu">
-                            <li class="nav-item"> <a class="nav-link"
-                                    href=" <?php echo base_url('admin/tambah_slider') ?>">Tambah
-                                    Slider</a></li>
-                        </ul>
-                    </div>
-                </li>
-
-                <li class="nav-item pt-3">
-                    <a class="nav-link" href="docs/documentation.html" target="_blank">
-                        <i class="mdi mdi-file-document-box menu-icon"></i>
-                        <span class="menu-title">Documentation</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="btn btn-danger" href="<?php echo base_url('login/logout') ?>">Logout</a>
-                </li>
-            </ul>
+        <!-- ===== HAMBURGER (MOBILE) ===== -->
+        <nav class="navbar navbar-light d-md-none" style="background:#007bff; padding:10px;">
+            <button class="navbar-toggler ms-auto text-white" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mobileSidebar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
         </nav>
+
+        <!-- ===== SIDEBAR ===== -->
+        <div class="collapse d-md-block sidebar" id="mobileSidebar">
+            <nav class="d-flex flex-column align-items-center p-3"
+                style="background:#007bff; height:100vh; overflow-y:auto;">
+                <div class="nav-profile-image text-center mb-3">
+                    <img src="../assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png" alt="Logo"
+                        style="max-width: 70%; background: #fff; border-radius: 50%; padding: 10px;">
+                </div>
+                <h6 class="text-center fw-bold text-white">BUMD PT Lampung Jasa Utama</h6>
+
+                <ul class="nav flex-column w-100 mt-4">
+                    <li class="nav-item mt-2">
+                        <a class="nav-link text-white" href="<?= base_url('admin/index') ?>" target="_blank">
+                            <i class="bi bi-house"></i>
+                            <span class="menu-title text-light"> Beranda</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white" data-bs-toggle="collapse" href="#formsMenu">
+                            <i class="bi bi-pencil-square"></i>
+                            <span class="menu-title text-light"> Tambah Data</span>
+                        </a>
+                        <div class="collapse ps-3" id="formsMenu">
+                            <ul class="nav flex-column">
+                                <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_usaha') ?>">Tambah
+                                        Usaha</a></li>
+                                <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_berita') ?>">Tambah
+                                        Berita</a></li>
+                                <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_slider') ?>">Tambah
+                                        Slider</a></li>
+                                <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_profile') ?>">Tambah
+                                        Profile
+                                    </a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="nav-item mt-2">
+                        <a class="nav-link text-white" href="<?= base_url('admin/tambah_kontakk') ?>" target="_blank">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span class="menu-title text-light"> Kritik dan Saran</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item mt-4 w-100 px-3">
+                        <a class="btn btn-light w-100" href="<?= base_url('login/logout') ?>">Logout</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
 
         <div class="main-panel">
             <div class="content-wrapper">

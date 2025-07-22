@@ -9,6 +9,7 @@ class Admin extends CI_Controller {
 		$this->load->model('Berita_model');
 		$this->load->model('Slider_model');
         $this->load->model('Model_profile'); 
+        $this->load->model('Kontak_model'); 
 		$this->load->library('form_validation');
         $this->load->library('user_agent');
         $this->load->library('upload');
@@ -487,5 +488,53 @@ public function hapus_profile($id)
     redirect('admin/tambah_profile');
 }
 
+ // Tambah kontak
+public function tambah_kontakk() {
+    $data['data_kontak'] = $this->Kontak_model->get_all();
+		$this->load->view('admin/dist/tambahkontak', $data);
+}
+ // === KONTAK ===
+public function tambah_kontak() {
+    $data['data_kontak'] = $this->Kontak_model->get_all();
+   $this->load->view('partial/header', $data);
+		$this->load->view('partial/nav', $data);
+		$this->load->view('dashboard/kontak', $data);
+		$this->load->view('partial/footer', $data);
+}
 
+    public function act_tambah_kontak()
+    {
+        $this->form_validation->set_rules('name', 'Nama', 'required');
+        $this->form_validation->set_rules('email', 'Email', 'required|valid_email');
+        $this->form_validation->set_rules('message', 'Pesan', 'required');
+
+        if ($this->form_validation->run() == FALSE) {
+            $this->load->view('admin/tambah_kontak'); // ganti dengan view form kamu
+        } else {
+            $data = [
+                'name' => $this->input->post('name'),
+                'email' => $this->input->post('email'),
+                'message' => $this->input->post('message'),
+                'created_at' => date('Y-m-d H:i:s')
+            ];
+            $this->Kontak_model->insert($data);
+            $this->session->set_flashdata('success', 'Kontak berhasil ditambahkan');
+            redirect('admin/tambah_kontak');
+        }
+    }
+
+
+    // Hapus kontak
+    public function hapus_kontak($id)
+    {
+        $kontak = $this->Kontak_model->get_by_id($id);
+
+        if (!$kontak) {
+            show_404();
+        }
+
+        $this->Kontak_model->delete($id);
+        $this->session->set_flashdata('success', 'Kontak berhasil dihapus');
+        redirect('admin/tambah_kontakk');
+    }
 }

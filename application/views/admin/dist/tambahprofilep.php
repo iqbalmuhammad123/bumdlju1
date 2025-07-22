@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=dice-width, initial-scale=1, shrink-to-fit=no">
     <link rel="icon" type="image/x-icon" href="<?php echo base_url('assets/img/logolju.ico'); ?>">
-    <title>Admin | BUMD PT Lampung Jasa Utama (Perseroda)</title>
+    <title>Tambah Profile | BUMD PT Lampung Jasa Utama</title>
 
     <!-- plugins:css -->
     <link rel="stylesheet" href="../assets/vendors/mdi/css/materialdesignicons.min.css">
@@ -44,7 +44,6 @@
     <link rel="stylesheet" href="../assets/css/style.css">
     <!-- End layout styles -->
     <link rel="shortcut icon" href="../assets/images/favicon.png" />
-
     <style>
     body {
         margin: 0;
@@ -195,14 +194,17 @@
                                         Berita</a></li>
                                 <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_slider') ?>">Tambah
                                         Slider</a></li>
+                                <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_profile') ?>">Tambah
+                                        Profile
+                                    </a></li>
                             </ul>
                         </div>
                     </li>
 
                     <li class="nav-item mt-2">
-                        <a class="nav-link text-white" href="docs/documentation.html" target="_blank">
+                        <a class="nav-link text-white" href="<?= base_url('admin/tambah_kontakk') ?>" target="_blank">
                             <i class="bi bi-file-earmark-text"></i>
-                            <span class="menu-title text-light"> Documentation</span>
+                            <span class="menu-title text-light"> Kritik dan Saran</span>
                         </a>
                     </li>
 

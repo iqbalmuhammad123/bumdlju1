@@ -7,23 +7,39 @@
         <!-- Form Kontak -->
         <div class="col-md-7" data-aos="fade-right">
             <div class="card shadow p-4">
-                <form action="#" method="post">
-                    <div class="mb-3">
-                        <label for="name" class="form-label">Nama</label>
-                        <input type="text" class="form-control" id="name" name="name" required>
+                <form action="<?= base_url("admin/act_tambah_kontak") ?>" method="POST">
+                    <div class="mb-3 row">
+                        <label class="col-sm-3 col-form-label">Nama</label>
+                        <div class="col-sm-9">
+                            <input type="text" name="name"
+                                class="form-control <?= form_error('name') ? 'is-invalid' : ''; ?>"
+                                value="<?= set_value('name'); ?>" placeholder="Nama" required>
+                            <div class="invalid-feedback"><?= form_error('name'); ?></div>
+                        </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" class="form-control" id="email" name="email" required>
+                    <div class="mb-3 row">
+                        <label class="col-sm-3 col-form-label">Email</label>
+                        <div class="col-sm-9">
+                            <input type="email" name="email"
+                                class="form-control <?= form_error('email') ? 'is-invalid' : ''; ?>"
+                                value="<?= set_value('email'); ?>" placeholder="Email" required>
+                            <div class="invalid-feedback"><?= form_error('email'); ?></div>
+                        </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label for="message" class="form-label">Pesan</label>
-                        <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                    <div class="mb-3 row">
+                        <label class="col-sm-3 col-form-label">Pesan</label>
+                        <div class="col-sm-9">
+                            <textarea name="message" rows="3"
+                                class="form-control <?= form_error('message') ? 'is-invalid' : ''; ?>"
+                                placeholder="Pesan" required><?= set_value('message'); ?></textarea>
+                            <div class="invalid-feedback"><?= form_error('message'); ?></div>
+                        </div>
                     </div>
 
-                    <button type="submit" class="btn btn-warning text-white">Kirim Pesan</button>
+                    <button type="submit" class="btn btn-primary">Tambah Kontak</button>
+                    <button class="btn btn-light" type="button" onclick="history.back()">Cancel</button>
                 </form>
             </div>
         </div>
@@ -31,14 +47,39 @@
         <!-- Info Kontak -->
         <div class="col-md-5 mt-4 mt-md-0" data-aos="fade-left">
             <div class="card shadow p-4 bg-light">
-                <h4 class="text-center text-uppercase fw-bold mb-4" style="color:orange" data-aos="fade-up">Informasi
-                    Kontak</h4>
-                <p data-aos="fade-up" data-aos-delay="100"><i class="bi bi-geo-alt-fill text-warning"></i>
-                    <strong>Alamat:</strong><br><?= $alamat ?></p>
-                <p data-aos="fade-up" data-aos-delay="200"><i class="bi bi-telephone-fill text-warning"></i>
-                    <strong>Telepon:</strong><br><?= $no_hp ?></p>
-                <p data-aos="fade-up" data-aos-delay="300"><i class="bi bi-envelope-fill text-warning"></i>
-                    <strong>Email:</strong><br>info@contoh.com</p>
+                <h4 class="text-center text-uppercase fw-bold mb-4" style="color:orange" data-aos="fade-up">
+                    Informasi Kontak
+                </h4>
+
+                <div class="mb-2 d-flex" data-aos="fade-up" data-aos-delay="100">
+                    <div class="fw-bold d-flex align-items-start" style="min-width: 120px;">
+                        <i class="bi bi-geo-alt-fill text-warning me-1"></i> Alamat
+                    </div>
+                    <div class="fw-bold mx-1">:</div>
+                    <div>
+                        Jl. Jend. Sudirman No.81, Tj. Raya, Kec. Kedamaian, Kota Bandar Lampung, Lampung 35213
+                    </div>
+                </div>
+
+                <div class="mb-2 d-flex" data-aos="fade-up" data-aos-delay="200">
+                    <div class="fw-bold d-flex align-items-start" style="min-width: 120px;">
+                        <i class="bi bi-telephone-fill text-warning me-1"></i> Telepon
+                    </div>
+                    <div class="fw-bold mx-1">:</div>
+                    <div>
+                        (0721) 255120
+                    </div>
+                </div>
+
+                <div class="mb-2 d-flex" data-aos="fade-up" data-aos-delay="300">
+                    <div class="fw-bold d-flex align-items-start" style="min-width: 120px;">
+                        <i class="bi bi-envelope-fill text-warning me-1"></i> Email
+                    </div>
+                    <div class="fw-bold mx-1">:</div>
+                    <div>
+                        lampungjasautama@gmail.com
+                    </div>
+                </div>
             </div>
         </div>
     </div>
