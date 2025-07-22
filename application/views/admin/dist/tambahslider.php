@@ -176,7 +176,7 @@
 
                 <ul class="nav flex-column w-100 mt-4">
                     <li class="nav-item mt-2">
-                        <a class="nav-link text-white" href="<?= base_url('admin/index') ?>" target="_blank">
+                        <a class="nav-link text-white" href="<?= base_url('admin/index') ?>">
                             <i class="bi bi-house"></i>
                             <span class="menu-title text-light"> Beranda</span>
                         </a>
@@ -203,7 +203,7 @@
                     </li>
 
                     <li class="nav-item mt-2">
-                        <a class="nav-link text-white" href="<?= base_url('admin/tambah_kontakk') ?>" target="_blank">
+                        <a class="nav-link text-white" href="<?= base_url('admin/tambah_kontakk') ?>">
                             <i class="bi bi-file-earmark-text"></i>
                             <span class="menu-title text-light"> Kritik dan Saran</span>
                         </a>
