@@ -56,24 +56,32 @@
     <div class="hero-title-wrapper text-center mb-4">
         <h4 class="hero-title" data-aos="fade-down">Berita Terkini</h4>
     </div>
+
     <div class="row g-4">
+        <!-- Berita Utama -->
         <div class="col-md-8" data-aos="fade-right">
             <div class="card border-0 shadow-sm h-100">
                 <?php if (!empty($berita_utama)): ?>
                 <?php foreach ($berita_utama as $berita): ?>
                 <div class="position-relative" data-aos="fade-right" data-aos-delay="100">
-                    <img src="uploads/<?= $berita->gambar ?>" class="card-img-top rounded-top berita-utama-img"
-                        alt="Berita Utama">
+                    <img src="<?= base_url('uploads/' . $berita->gambar) ?>"
+                        class="card-img-top rounded-top berita-utama-img" alt="<?= $berita->judul ?>">
                     <div class="position-absolute top-0 start-0 bg-danger text-white px-3 py-1 rounded-end"
                         style="margin-top: 10px; font-size: 14px;" data-aos="fade-down" data-aos-delay="200">
                         Berita Utama
                     </div>
                 </div>
+
                 <div class="card-body" data-aos="fade-up" data-aos-delay="300">
                     <h4 class="card-title fw-bold"><?= $berita->judul ?></h4>
-                    <p class="card-text text-muted mb-1"><small><?= $berita->tanggal ?></small></p>
+                    <p class="card-text text-muted mb-1">
+                        <small><?= $berita->tanggal ?></small>
+                    </p>
                     <p class="card-text"><?= $berita->isi ?></p>
-                    <a href="#" class="btn btn-sm btn-outline-primary">Baca Selengkapnya</a>
+
+                    <a href="<?= base_url('berita/detail/' . $berita->id) ?>" class="btn btn-sm btn-outline-primary">
+                        Baca Selengkapnya
+                    </a>
                 </div>
                 <?php endforeach; ?>
                 <?php else: ?>
@@ -82,15 +90,18 @@
             </div>
         </div>
 
+        <!-- Berita Lainnya -->
         <div class="col-md-4" data-aos="fade-left">
             <h5 class="mb-3 fw-bold text-primary" data-aos="fade-down">Berita Lainnya</h5>
+
             <div class="list-group">
                 <?php if (!empty($berita_lainnya)): ?>
                 <?php foreach ($berita_lainnya as $berita): ?>
-                <a href="#" class="list-group-item list-group-item-action border-0 shadow-sm mb-2 rounded d-flex"
+                <a href="<?= base_url('berita/detail/' . $berita->id) ?>"
+                    class="list-group-item list-group-item-action border-0 shadow-sm mb-2 rounded d-flex"
                     data-aos="fade-left">
-                    <img src="uploads/<?= $berita->gambar ?>" alt="Thumb" class="rounded me-3"
-                        style="width: 60px; height: 60px; object-fit: cover;">
+                    <img src="<?= base_url('uploads/' . $berita->gambar) ?>" alt="<?= $berita->judul ?>"
+                        class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
                     <div>
                         <strong><?= $berita->judul ?></strong><br>
                         <small class="text-muted"><?= $berita->tanggal ?></small>
@@ -104,6 +115,7 @@
         </div>
     </div>
 </div>
+
 
 <div class="container my-5 px-4 px-md-5 shadow-lg" style="border-radius: 0 100px 0 100px;" data-aos="zoom-in">
     <div class="hero-title-wrapper">

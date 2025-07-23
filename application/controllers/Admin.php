@@ -20,7 +20,7 @@ class Admin extends CI_Controller {
 	public function index() {
 		$data['data_usaha'] = $this->Model_usaha->get_all();
 		$data['data_slider'] = $this->Slider_model->get_all();
-		$this->load->view('admin/dist/index', $data);
+		$this->load->view('dashboard/login', $data);
 	}
 
 	// === USAHA ===

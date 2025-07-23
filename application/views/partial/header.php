@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BUMD PT Lampung Jasa Utama (Perseroda)</title>
-    <link rel="icon" type="image/x-icon" href="<?= base_url('assets/img/logolju.ico'); ?>">
+    <link rel="icon" type="image/x-icon" href="<?= base_url('uploads/PT Lampung Jasa Utama (Perseroda) Logo.ico'); ?>">
 
     <!-- Bootstrap CSS (1 versi saja, terbaru) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">

@@ -8,7 +8,7 @@ class Berita_model extends CI_Model
 
     public function get_by_id($id)
     {
-        return $this->db->where('id', $id)->get('berita')->row();
+        return $this->db->get_where('berita', ['id' => $id])->row();
     }
 
     public function get_by_tipe($tipe)
@@ -27,7 +27,6 @@ class Berita_model extends CI_Model
         if ($insert) {
             return true;
         } else {
-            // kalau gagal, cetak error database
             log_message('error', 'Gagal insert berita: ' . print_r($this->db->error(), true));
             return false;
         }

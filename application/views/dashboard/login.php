@@ -5,7 +5,8 @@
     <title>Login - BUMD PT Lampung Jasa Utama</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="icon" type="image/x-icon" href="<?php echo base_url('assets/img/logolju.ico'); ?>">
+    <link rel="icon" type="image/x-icon" href="<?= base_url('uploads/PT Lampung Jasa Utama (Perseroda) Logo.ico'); ?>">
+
 
 
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
