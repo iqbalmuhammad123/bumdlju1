@@ -6,7 +6,7 @@
             <?php if (!empty($data_slider)): ?>
             <?php foreach ($data_slider as $i => $slider): ?>
             <div class="carousel-item <?= $i === 0 ? 'active' : '' ?>">
-                <img src="<?= base_url('assets/img/'.$slider->gambar) ?>" alt="Slide <?= $i+1 ?>" class="d-block w-100"
+                <img src="<?= base_url('uploads/'.$slider->gambar) ?>" alt="Slide <?= $i+1 ?>" class="d-block w-100"
                     style="object-fit: cover;">
             </div>
             <?php endforeach; ?>
@@ -46,7 +46,7 @@
             </p>
         </div>
         <div class="col-12 col-md-6 text-center" data-aos="fade-left" data-aos-delay="200">
-            <img src="assets/img/kampus2.jpg" alt="Tentang Kami" class="img-fluid rounded shadow"
+            <img src="uploads/tentangkami.png" alt="Tentang Kami" class="img-fluid rounded shadow"
                 style="max-width: 90%; width: 400px;">
         </div>
     </div>
@@ -62,7 +62,7 @@
                 <?php if (!empty($berita_utama)): ?>
                 <?php foreach ($berita_utama as $berita): ?>
                 <div class="position-relative" data-aos="fade-right" data-aos-delay="100">
-                    <img src="assets/img/<?= $berita->gambar ?>" class="card-img-top rounded-top berita-utama-img"
+                    <img src="uploads/<?= $berita->gambar ?>" class="card-img-top rounded-top berita-utama-img"
                         alt="Berita Utama">
                     <div class="position-absolute top-0 start-0 bg-danger text-white px-3 py-1 rounded-end"
                         style="margin-top: 10px; font-size: 14px;" data-aos="fade-down" data-aos-delay="200">
@@ -89,7 +89,7 @@
                 <?php foreach ($berita_lainnya as $berita): ?>
                 <a href="#" class="list-group-item list-group-item-action border-0 shadow-sm mb-2 rounded d-flex"
                     data-aos="fade-left">
-                    <img src="assets/img/<?= $berita->gambar ?>" alt="Thumb" class="rounded me-3"
+                    <img src="uploads/<?= $berita->gambar ?>" alt="Thumb" class="rounded me-3"
                         style="width: 60px; height: 60px; object-fit: cover;">
                     <div>
                         <strong><?= $berita->judul ?></strong><br>
@@ -112,22 +112,22 @@
 
     <div class="row justify-content-center align-items-center">
         <div class="col-4 my-3" data-aos="fade-up" data-aos-delay="100">
-            <img src="assets/img/mk1.png" alt="Partner 1" class="img-fluid partner-img">
+            <img src="uploads/mk1.png" alt="Partner 1" class="img-fluid partner-img">
         </div>
         <div class="col-4 my-3" data-aos="fade-up" data-aos-delay="200">
-            <img src="assets/img/mk2.png" alt="Partner 2" class="img-fluid partner-img">
+            <img src="uploads/mk2.png" alt="Partner 2" class="img-fluid partner-img">
         </div>
         <div class="col-4 my-3" data-aos="fade-up" data-aos-delay="300">
-            <img src="assets/img/mk3.png" alt="Partner 3" class="img-fluid partner-img">
+            <img src="uploads/mk3.png" alt="Partner 3" class="img-fluid partner-img">
         </div>
         <div class="col-4 my-3" data-aos="fade-up" data-aos-delay="400">
-            <img src="assets/img/mk4.png" alt="Partner 4" class="img-fluid partner-img">
+            <img src="uploads/mk4.png" alt="Partner 4" class="img-fluid partner-img">
         </div>
         <div class="col-4 my-3" data-aos="fade-up" data-aos-delay="500">
-            <img src="assets/img/mk5.jpg" alt="Partner 5" class="img-fluid partner-img">
+            <img src="uploads/mk5.png" alt="Partner 5" class="img-fluid partner-img">
         </div>
         <div class="col-4 my-3" data-aos="fade-up" data-aos-delay="600">
-            <img src="assets/img/mk6.png" alt="Partner 6" class="img-fluid partner-img">
+            <img src="uploads/mk6.jpg" alt="Partner 6" class="img-fluid partner-img">
         </div>
     </div>
 </div>

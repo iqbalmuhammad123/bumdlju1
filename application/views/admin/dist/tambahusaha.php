@@ -325,14 +325,14 @@
                                             <td><?= $nomor++; ?></td>
                                             <td>
                                                 <img style="width: 50px; height: 50px;"
-                                                    src="<?= base_url('assets/img/' . $usaha->gambar); ?>">
+                                                    src="<?= base_url('uploads/' . $usaha->gambar); ?>">
                                             </td>
 
                                             <td>
                                                 <?php
                                             if (!empty($dokumentasi[$usaha->id])) {
                                                 foreach ($dokumentasi[$usaha->id] as $dok) {
-                                                    echo '<img src="'.base_url('assets/img/'.$dok->filename).'" style="width: 50px; height:50px; margin:2px;">';
+                                                    echo '<img src="'.base_url('uploads/'.$dok->filename).'" style="width: 50px; height:50px; margin:2px;">';
                                                 }
                                             } else {
                                                 echo '<span class="text-muted">-</span>';
@@ -350,8 +350,10 @@
 
 
                                             <td>
-                                                <a href="<?= base_url() ?>admin/edit_usaha/<?= $usaha->id ?>">Edit</a> |
+                                                <a href="<?= base_url() ?>admin/edit_usaha/<?= $usaha->id ?>"
+                                                    class="btn btn-sm btn-warning">Edit</a>
                                                 <a href="<?= base_url('admin/hapus_usaha/' . $usaha->id); ?>"
+                                                    class="btn btn-sm btn-danger"
                                                     onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?');">Hapus</a>
                                             </td>
                                         </tr>

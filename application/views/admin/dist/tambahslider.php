@@ -147,7 +147,7 @@
     <?php if ($this->session->flashdata('success')): ?>
     <script type="text/javascript">
     alert("<?php echo $this->session->flashdata('success'); ?>");
-    window.location.href = "<?php echo base_url('admin/tambah_usaha'); ?>";
+    window.location.href = "<?php echo base_url('admin/tambah_slider'); ?>";
     </script>
     <?php endif; ?>
     <div class="container-scroller">
@@ -234,18 +234,19 @@
                             <div class="card-body">
                                 <h4 class="card-title">Tambah Slider</h4>
 
-                                <form class="forms-sample" action="<?= base_url("admin/tambah_slider") ?>" method="POST"
+                                <form action="<?= base_url("admin/tambah_slider") ?>" method="POST"
                                     enctype="multipart/form-data">
                                     <div class="form-group row">
                                         <label for="gambar" class="col-sm-3 col-form-label">Gambar Slider</label>
                                         <div class="col-sm-9">
-                                            <input type="file" name="gambar" id="gambar" class="form-control">
+                                            <input type="file" name="gambar" id="gambar" class="form-control" required>
                                         </div>
                                     </div>
 
                                     <button type="submit" class="btn btn-primary">Tambah Slider</button>
                                     <a href="<?= base_url("admin/index") ?>" class="btn btn-light">Cancel</a>
                                 </form>
+
                             </div>
 
                             <h4 class="card-title ms-2">Table Slider</h4>
@@ -262,11 +263,17 @@
                                         <?php $nomor=1; if (!empty($data_slider)) { foreach ($data_slider as $slider) { ?>
                                         <tr>
                                             <td><?= $nomor++; ?></td>
-                                            <td><img style="width:100px;height:auto;"
-                                                    src="<?= base_url('assets/img/'.$slider->gambar); ?>"></td>
                                             <td>
-                                                <a href="<?= base_url('admin/edit_slider/'.$slider->id) ?>">Edit</a> |
+                                                <img src="<?= base_url('uploads/'.$slider->gambar); ?>"
+                                                    style="width:100px; height:100px; object-fit:contain; display:block;"
+                                                    alt="slider">
+                                            </td>
+
+                                            <td>
+                                                <a href="<?= base_url('admin/edit_slider/'.$slider->id) ?>"
+                                                    class="btn btn-sm btn-warning">Edit</a>
                                                 <a href="<?= base_url('admin/hapus_slider/'.$slider->id) ?>"
+                                                    class="btn btn-sm btn-danger"
                                                     onclick="return confirm('Apakah Anda yakin ingin menghapus slider ini?');">Hapus</a>
                                             </td>
                                         </tr>

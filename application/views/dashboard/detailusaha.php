@@ -7,7 +7,7 @@
         <!-- Kolom Kiri -->
         <div class="col-md-6">
             <div class="card shadow-sm mb-4" data-aos="fade-up" data-aos-delay="100">
-                <img src="<?= base_url('assets/img/' . $usaha->gambar); ?>" alt="Usaha Image" class="card-img-top"
+                <img src="<?= base_url('uploads/' . $usaha->gambar); ?>" alt="Usaha Image" class="card-img-top"
                     style="height: 400px; object-fit: cover;">
             </div>
 
@@ -16,14 +16,15 @@
                     <?php foreach ($dokumentasi as $dok) : ?>
                     <div class="swiper-slide">
                         <div class="card shadow-sm">
-                            <img src="<?= base_url('assets/img/' . $dok->filename) ?>" class="card-img-top"
+                            <img src="<?= base_url('uploads/' . $dok->filename) ?>" class="card-img-top"
                                 alt="Dokumentasi" style="height: 120px; object-fit: cover;">
                         </div>
                     </div>
                     <?php endforeach; ?>
                 </div>
-                <div class="swiper-button-next"></div>
-                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next mySwiper-next"></div>
+                <div class="swiper-button-prev mySwiper-prev"></div>
+
             </div>
         </div>
 
@@ -57,8 +58,8 @@ var swiper = new Swiper(".mySwiper", {
     loop: true,
     loopFillGroupWithBlank: true,
     navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
+        nextEl: ".mySwiper-next",
+        prevEl: ".mySwiper-prev",
     },
     breakpoints: {
         0: { // mobile

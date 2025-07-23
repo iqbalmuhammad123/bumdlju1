@@ -60,4 +60,13 @@ class Model_usaha extends CI_Model {
         return $this->db->delete('usaha_dokumentasi', ['id' => $id]);
     }
 
+    public function get_dokumentasi_by_usaha_id($usaha_id)
+{
+    return $this->db
+        ->where('usaha_id', $usaha_id)
+        ->get('usaha_dokumentasi')
+        ->result();
+}
+
+
 }

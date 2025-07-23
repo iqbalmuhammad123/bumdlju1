@@ -44,45 +44,50 @@ class Admin extends CI_Controller {
 
 public function act_tambah_usaha()
 {
-    // ✅ Validasi input wajib isi
+    // Validasi input
     $this->form_validation->set_rules('judul', 'Judul', 'required');
     $this->form_validation->set_rules('deskripsi', 'Deskripsi', 'required');
-    $this->form_validation->set_rules('admin', 'Admin', 'required'); // Tambahkan rules validasi admin
+    $this->form_validation->set_rules('admin', 'Admin', 'required');
 
     if ($this->form_validation->run() == FALSE) {
-        // Kalau validasi gagal, balik ke halaman form tambah
-        $this->tambah_usaha(); // Pastikan ini memanggil view form
+        $this->tambah_usaha();
         return;
     }
 
-    // ✅ Konfigurasi upload gambar utama
-    $config['upload_path']   = './assets/img/';
-    $config['allowed_types'] = 'jpg|jpeg|png|gif';
-    $config['max_size']      = 2048;
-
-    $this->load->library('upload', $config);
-
-    // ✅ Upload gambar utama
-    if (!$this->upload->do_upload('gambar')) {
-        $this->session->set_flashdata('error', $this->upload->display_errors());
+    // Pastikan folder upload ada & bisa ditulis
+    $upload_path = FCPATH . 'uploads/';
+    if (!is_dir($upload_path)) mkdir($upload_path, 0777, true);
+    if (!is_writable($upload_path)) {
+        $this->session->set_flashdata('error', 'Folder upload tidak bisa ditulis.');
         redirect('admin/tambah_usaha');
         return;
     }
 
-    $data_upload = $this->upload->data();
-    $gambar_utama = $data_upload['file_name'];
+    // Upload gambar utama
+    $gambar_utama = null;
+    if (!empty($_FILES['gambar']['name'])) {
+        $tmp_name = $_FILES['gambar']['tmp_name'];
+        $ext = pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION);
+        $gambar_utama = uniqid('usaha_', true) . '.' . $ext;
 
-    // ✅ Simpan data usaha ke tabel usaha
+        if (!move_uploaded_file($tmp_name, $upload_path . $gambar_utama)) {
+            $this->session->set_flashdata('error', 'Gagal upload gambar utama.');
+            redirect('admin/tambah_usaha');
+            return;
+        }
+    }
+
+    // Simpan data usaha
     $data_usaha = [
         'gambar'    => $gambar_utama,
         'judul'     => $this->input->post('judul'),
         'deskripsi' => $this->input->post('deskripsi'),
-        'admin'     => $this->input->post('admin') // Pastikan di-insert
+        'admin'     => $this->input->post('admin')
     ];
     $this->db->insert('usaha', $data_usaha);
     $usaha_id = $this->db->insert_id();
 
-    // ✅ Upload dokumentasi multiple ke tabel usaha_dokumentasi
+    // Upload dokumentasi multiple
     if (!empty($_FILES['dokumentasi']['name'][0])) {
         $files = $_FILES['dokumentasi'];
         $count = count($files['name']);
@@ -90,29 +95,23 @@ public function act_tambah_usaha()
         for ($i = 0; $i < $count; $i++) {
             if ($files['error'][$i] !== 0) continue;
 
-            $_FILES['file']['name']     = $files['name'][$i];
-            $_FILES['file']['type']     = $files['type'][$i];
-            $_FILES['file']['tmp_name'] = $files['tmp_name'][$i];
-            $_FILES['file']['error']    = $files['error'][$i];
-            $_FILES['file']['size']     = $files['size'][$i];
+            $tmp_name = $files['tmp_name'][$i];
+            $ext = pathinfo($files['name'][$i], PATHINFO_EXTENSION);
+            $new_name = uniqid('dokumentasi_', true) . '.' . $ext;
 
-            $this->upload->initialize($config);
-
-            if ($this->upload->do_upload('file')) {
-                $fileData = $this->upload->data();
-
+            if (move_uploaded_file($tmp_name, $upload_path . $new_name)) {
                 $this->db->insert('usaha_dokumentasi', [
                     'usaha_id' => $usaha_id,
-                    'filename' => $fileData['file_name']
+                    'filename' => $new_name
                 ]);
             }
         }
     }
 
-    // ✅ Beri notifikasi sukses & redirect
     $this->session->set_flashdata('success', 'Usaha & dokumentasi berhasil ditambahkan.');
     redirect('admin/tambah_usaha');
 }
+
 
 
 
@@ -130,6 +129,7 @@ public function edit_usaha($id)
 
     $this->load->view('admin/dist/editusaha', $data);
 }
+
 
 public function update_data()
 {
@@ -216,11 +216,37 @@ public function delete_dokumentasi($id)
 
 
 
-	public function hapus_usaha($id) {
-		$this->Model_usaha->delete($id);
-		$this->session->set_flashdata('success', 'Usaha berhasil dihapus.');
-		redirect('admin/tambah_usaha');
-	}
+	public function hapus_usaha($id)
+{
+    $usaha = $this->Model_usaha->get_by_id($id);
+    if (!$usaha) {
+        $this->session->set_flashdata('error', 'Usaha tidak ditemukan.');
+        redirect('admin/tambah_usaha');
+        return;
+    }
+
+    $upload_path = FCPATH . 'uploads/';
+
+    // hapus gambar utama
+    if ($usaha->gambar && file_exists($upload_path . $usaha->gambar)) {
+        unlink($upload_path . $usaha->gambar);
+    }
+
+    // hapus semua dokumentasi
+    $doks = $this->Model_usaha->get_dokumentasi_by_usaha_id($id);
+    foreach ($doks as $dok) {
+        if ($dok->filename && file_exists($upload_path . $dok->filename)) {
+            unlink($upload_path . $dok->filename);
+        }
+        $this->Model_usaha->delete_dokumentasi($dok->id);
+    }
+
+    // hapus record usaha
+    $this->Model_usaha->delete($id);
+
+    $this->session->set_flashdata('success', 'Usaha & dokumentasi berhasil dihapus.');
+    redirect('admin/tambah_usaha');
+}
 
 	// === BERITA ===
 	public function tambah_berita() {
@@ -228,39 +254,57 @@ public function delete_dokumentasi($id)
 		$this->load->view('admin/dist/tambahberita', $data);
 	}
 
-	public function act_tambah_berita() {
-		$this->form_validation->set_rules('judul', 'Judul', 'required');
-		$this->form_validation->set_rules('isi', 'Isi', 'required');
-		$this->form_validation->set_rules('tipe_berita', 'Tipe Berita', 'required');
+	public function act_tambah_berita()
+{
+    // ✅ Validasi input
+    $this->form_validation->set_rules('judul', 'Judul', 'required');
+    $this->form_validation->set_rules('isi', 'Isi', 'required');
+    $this->form_validation->set_rules('tipe_berita', 'Tipe Berita', 'required');
 
-		if ($this->form_validation->run() == FALSE) {
-			$this->tambah_berita();
-		} else {
-			$config['upload_path'] = './assets/img/';
-			$config['allowed_types'] = 'jpg|jpeg|png|gif';
-			$config['max_size'] = 2048;
-			$config['file_name'] = time() . '_' . $_FILES['gambar']['name'];
+    if ($this->form_validation->run() == FALSE) {
+        $this->tambah_berita();
+        return;
+    }
 
-			$this->load->library('upload', $config);
+    // ✅ Pastikan folder upload ada & writable
+    $upload_path = FCPATH . 'uploads/';
+    if (!is_dir($upload_path)) mkdir($upload_path, 0777, true);
+    if (!is_writable($upload_path)) {
+        $this->session->set_flashdata('error', 'Folder upload tidak bisa ditulis.');
+        redirect('admin/tambah_berita');
+        return;
+    }
 
-			if (!$this->upload->do_upload('gambar')) {
-				$this->session->set_flashdata('error', $this->upload->display_errors());
-				redirect('admin/tambah_berita');
-			} else {
-				$data_upload = $this->upload->data();
-				$data = [
-					'judul' => $this->input->post('judul'),
-					'isi' => $this->input->post('isi'),
-					'tanggal' => date('Y-m-d'),
-					'tipe_berita' => $this->input->post('tipe_berita'),
-					'gambar' => $data_upload['file_name'],
-				];
-				$this->Berita_model->insert($data);
-				$this->session->set_flashdata('success', 'Berita berhasil ditambahkan.');
-				redirect('admin/tambah_berita');
-			}
-		}
-	}
+    // ✅ Upload gambar utama (manual)
+    $gambar_utama = null;
+    if (!empty($_FILES['gambar']['name'])) {
+        $tmp_name = $_FILES['gambar']['tmp_name'];
+        $ext      = pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION);
+        $gambar_utama = uniqid('berita_', true) . '.' . $ext;
+
+        if (!move_uploaded_file($tmp_name, $upload_path . $gambar_utama)) {
+            $this->session->set_flashdata('error', '❌ Gagal upload gambar berita.');
+            redirect('admin/tambah_berita');
+            return;
+        }
+    }
+
+    // ✅ Simpan ke database
+    $data_berita = [
+        'judul'        => $this->input->post('judul'),
+        'isi'          => $this->input->post('isi'),
+        'tanggal'      => date('Y-m-d'),
+        'tipe_berita'  => $this->input->post('tipe_berita'),
+        'gambar'       => $gambar_utama
+    ];
+
+    $this->Berita_model->insert($data_berita);
+
+    $this->session->set_flashdata('success', '✅ Berita berhasil ditambahkan.');
+    redirect('admin/tambah_berita');
+}
+
+
 
 	public function edit_berita($id) {
 		$data['berita'] = $this->Berita_model->get_by_id($id);
@@ -268,42 +312,63 @@ public function delete_dokumentasi($id)
 		$this->load->view('admin/dist/editberita', $data);
 	}
 
-	public function update_berita() {
-		$id = $this->input->post('id');
-		$this->form_validation->set_rules('judul', 'Judul', 'required');
-		$this->form_validation->set_rules('isi', 'Isi', 'required');
-		$this->form_validation->set_rules('tipe_berita', 'Tipe Berita', 'required');
+	public function update_berita()
+{
+    $id = $this->input->post('id');
 
-		if ($this->form_validation->run() == FALSE) {
-			$this->edit_berita($id);
-		} else {
-			$config['upload_path'] = './assets/img/';
-			$config['allowed_types'] = 'jpg|jpeg|png|gif';
-			$config['max_size'] = 2048;
+    $this->form_validation->set_rules('judul', 'Judul', 'required');
+    $this->form_validation->set_rules('isi', 'Isi', 'required');
+    $this->form_validation->set_rules('tipe_berita', 'Tipe Berita', 'required');
 
-			$this->load->library('upload', $config);
+    if ($this->form_validation->run() == FALSE) {
+        $this->edit_berita($id);
+        return;
+    }
 
-			$gambar_baru = $this->input->post('gambar_lama');
-			if (!empty($_FILES['gambar']['name']) && $this->upload->do_upload('gambar')) {
-				$upload_data = $this->upload->data();
-				$gambar_baru = $upload_data['file_name'];
-				if ($gambar_baru != $this->input->post('gambar_lama') && file_exists('./assets/img/'.$this->input->post('gambar_lama'))) {
-					unlink('./assets/img/'.$this->input->post('gambar_lama'));
-				}
-			}
+    // ✅ Pastikan folder upload ada & writable
+    $upload_path = FCPATH . 'uploads/';
+    if (!is_dir($upload_path)) mkdir($upload_path, 0777, true);
+    if (!is_writable($upload_path)) {
+        $this->session->set_flashdata('error', 'Folder upload tidak bisa ditulis.');
+        redirect('admin/edit_berita/' . $id);
+        return;
+    }
 
-			$data = [
-				'judul' => $this->input->post('judul'),
-				'isi' => $this->input->post('isi'),
-				'tipe_berita' => $this->input->post('tipe_berita'),
-				'gambar' => $gambar_baru,
-			];
+    $gambar_lama = $this->input->post('gambar_lama');
+    $gambar_baru = $gambar_lama;
 
-			$this->Berita_model->update($id, $data);
-			$this->session->set_flashdata('success', 'Berita berhasil diupdate.');
-			redirect('admin/tambah_berita');
-		}
-	}
+    // ✅ Upload gambar baru jika ada
+    if (!empty($_FILES['gambar']['name'])) {
+        $tmp_name = $_FILES['gambar']['tmp_name'];
+        $ext      = pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION);
+        $gambar_baru = uniqid('berita_', true) . '.' . $ext;
+
+        if (move_uploaded_file($tmp_name, $upload_path . $gambar_baru)) {
+            // Hapus gambar lama jika berbeda & ada
+            if ($gambar_lama && file_exists($upload_path . $gambar_lama)) {
+                unlink($upload_path . $gambar_lama);
+            }
+        } else {
+            $this->session->set_flashdata('error', '❌ Gagal upload gambar baru.');
+            redirect('admin/edit_berita/' . $id);
+            return;
+        }
+    }
+
+    // ✅ Simpan data ke DB
+    $data = [
+        'judul'        => $this->input->post('judul'),
+        'isi'          => $this->input->post('isi'),
+        'tipe_berita'  => $this->input->post('tipe_berita'),
+        'gambar'       => $gambar_baru,
+    ];
+
+    $this->Berita_model->update($id, $data);
+
+    $this->session->set_flashdata('success', '✅ Berita berhasil diupdate.');
+    redirect('admin/tambah_berita');
+}
+
 
 	public function hapus_berita($id) {
 		$this->Berita_model->delete($id);
@@ -317,26 +382,47 @@ public function delete_dokumentasi($id)
 		$this->load->view('admin/dist/tambahslider', $data);
 	}
 
-	public function tambah_slider() {
-		if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-			$config['upload_path'] = './assets/img/';
-			$config['allowed_types'] = 'jpg|jpeg|png';
-			$config['max_size'] = 2048;
+	public function tambah_slider()
+{
+    $upload_path = FCPATH . 'uploads/';
+    $upload_path = str_replace('\\', '/', $upload_path);
 
-			$this->load->library('upload', $config);
+    if (!is_dir($upload_path)) {
+        mkdir($upload_path, 0777, true);
+    }
 
-			if ($this->upload->do_upload('gambar')) {
-				$data_upload = $this->upload->data();
-				$this->Slider_model->insert(['gambar' => $data_upload['file_name']]);
-				$this->session->set_flashdata('success', 'Slider berhasil ditambahkan.');
-				redirect('admin/slider');
-			} else {
-				$this->session->set_flashdata('error', $this->upload->display_errors());
-			}
-		}
-		$data['data_slider'] = $this->Slider_model->get_all();
-		$this->load->view('admin/dist/tambahslider', $data);
-	}
+    if (!is_writable($upload_path)) {
+        show_error("❌ Folder upload tidak bisa ditulis: {$upload_path}");
+    }
+
+    if ($this->input->method() === 'post') {
+        if (isset($_FILES['gambar']) && $_FILES['gambar']['error'] === 0) {
+            $tmp_name = $_FILES['gambar']['tmp_name'];
+            $ext = pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION);
+            $new_name = uniqid('slider_', true) . '.' . $ext;
+
+            if (move_uploaded_file($tmp_name, $upload_path . $new_name)) {
+                // Simpan ke DB
+                $this->Slider_model->insert([
+                    'gambar' => $new_name
+                ]);
+
+                $this->session->set_flashdata('success', '✅ Slider berhasil ditambahkan.');
+                redirect('admin/slider');
+            } else {
+                $this->session->set_flashdata('error', '❌ Gagal memindahkan file ke folder tujuan.');
+                redirect('admin/tambah_slider');
+            }
+        } else {
+            $this->session->set_flashdata('error', '❌ Tidak ada file yang diunggah atau ada error saat upload.');
+            redirect('admin/tambah_slider');
+        }
+    }
+
+    $data['data_slider'] = $this->Slider_model->get_all();
+    $this->load->view('admin/dist/tambahslider', $data);
+}
+
 
     public function edit_slider($id) {
     $data['slider'] = $this->Slider_model->get_by_id($id);
@@ -353,38 +439,61 @@ public function delete_dokumentasi($id)
     $slider = $this->Slider_model->get_by_id($id);
     if (!$slider) show_404();
 
+    $upload_path = FCPATH . 'uploads/';
+    $upload_path = str_replace('\\', '/', $upload_path);
+
+    if (!is_dir($upload_path)) {
+        mkdir($upload_path, 0777, true);
+    }
+
+    if (!is_writable($upload_path)) {
+        $this->session->set_flashdata('error', "❌ Folder upload tidak bisa ditulis: {$upload_path}");
+        redirect('admin/edit_slider/' . $id);
+        return;
+    }
+
     $gambar_baru = $slider->gambar;
-            
-    if (!empty($_FILES['gambar']['name'])) {
-        $config['upload_path'] = './assets/img/';
-        $config['allowed_types'] = 'jpg|jpeg|png';
-        $config['max_size'] = 2048;
 
-        $this->load->library('upload', $config);
+    // kalau ada file baru
+    if (isset($_FILES['gambar']) && $_FILES['gambar']['error'] === 0) {
+        $tmp_name = $_FILES['gambar']['tmp_name'];
+        $ext = pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION);
+        $new_name = uniqid('slider_', true) . '.' . $ext;
 
-        if ($this->upload->do_upload('gambar')) {
-            $data_upload = $this->upload->data();
-            $gambar_baru = $data_upload['file_name'];
-            if ($slider->gambar && file_exists('./assets/img/'.$slider->gambar)) {
-                unlink('./assets/img/'.$slider->gambar);
+        if (move_uploaded_file($tmp_name, $upload_path . $new_name)) {
+            // hapus file lama kalau ada
+            if ($slider->gambar && file_exists($upload_path . $slider->gambar)) {
+                unlink($upload_path . $slider->gambar);
             }
+            $gambar_baru = $new_name;
         } else {
-            $this->session->set_flashdata('error', $this->upload->display_errors());
-            redirect('admin/edit_slider/'.$id);
+            $this->session->set_flashdata('error', '❌ Gagal memindahkan file baru ke folder tujuan.');
+            redirect('admin/edit_slider/' . $id);
             return;
         }
     }
 
+    // update ke database
     $this->Slider_model->update($id, ['gambar' => $gambar_baru]);
-    $this->session->set_flashdata('success', 'Slider berhasil diupdate.');
+    $this->session->set_flashdata('success', '✅ Slider berhasil diupdate.');
     redirect('admin/slider');
 }
 
+
 	public function hapus_slider($id) {
-		$this->Slider_model->delete($id);
-		$this->session->set_flashdata('success', 'Slider berhasil dihapus.');
-		redirect('admin/slider');
-	}
+    $slider = $this->Slider_model->get_by_id($id);
+    if (!$slider) show_404();
+
+    // hapus file di server
+    if ($slider->gambar && file_exists(FCPATH . 'assets/img/' . $slider->gambar)) {
+        unlink(FCPATH . 'assets/img/' . $slider->gambar);
+    }
+
+    $this->Slider_model->delete($id);
+    $this->session->set_flashdata('success', 'Slider berhasil dihapus.');
+    redirect('admin/slider');
+}
+
 
     public function tambah_profile()
 {

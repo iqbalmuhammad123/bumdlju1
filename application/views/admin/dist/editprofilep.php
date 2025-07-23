@@ -110,7 +110,7 @@
 </head>
 
 <body>
-    <!-- Hamburger Button -->
+    <!-- ===== HAMBURGER (MOBILE) ===== -->
     <nav class="navbar navbar-light d-md-none" style="background:#007bff; padding:10px;">
         <button class="navbar-toggler ms-auto text-white" type="button" data-bs-toggle="collapse"
             data-bs-target="#mobileSidebar">
@@ -118,35 +118,52 @@
         </button>
     </nav>
 
-    <!-- Sidebar (Collapsible) -->
-    <div class="collapse d-md-block" id="mobileSidebar">
-        <nav class="sidebar d-flex flex-column align-items-center p-3">
+    <!-- ===== SIDEBAR ===== -->
+    <div class="collapse d-md-block sidebar" id="mobileSidebar">
+        <nav class="d-flex flex-column align-items-center p-3"
+            style="background:#007bff; height:100vh; overflow-y:auto;">
             <div class="nav-profile-image text-center mb-3">
-                <img src="../assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png" alt="Logo">
+                <img src="<?= base_url('assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png') ?>" alt="Logo"
+                    style="max-width: 70%; background: #fff; border-radius: 50%; padding: 10px;">
             </div>
-            <h6 class="text-center fw-bold">BUMD PT Lampung Jasa Utama</h6>
+            <h6 class="text-center fw-bold text-white">BUMD PT Lampung Jasa Utama</h6>
 
             <ul class="nav flex-column w-100 mt-4">
-                <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('admin/index') ?>">
+                <li class="nav-item mt-2">
+                    <a class="nav-link text-white" href="<?= base_url('admin/index') ?>">
                         <i class="bi bi-house"></i>
-                        <span class="menu-title"> Beranda</span>
+                        <span class="menu-title text-light"> Beranda</span>
                     </a>
                 </li>
-                <li class="nav-item mt-2">
-                    <a class="nav-link" data-bs-toggle="collapse" href="#formsMenu">
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" data-bs-toggle="collapse" href="#formsMenu">
                         <i class="bi bi-pencil-square"></i>
-                        <span class="menu-title"> Tambah Data</span>
+                        <span class="menu-title text-light"> Tambah Data</span>
                     </a>
-                    <div class="collapse" id="formsMenu">
-                        <ul class="nav flex-column ps-4">
-                            <li><a class="nav-link" href="<?= base_url('admin/tambah_usaha') ?>">Tambah Usaha</a></li>
-                            <li><a class="nav-link" href="<?= base_url('admin/tambah_berita') ?>">Tambah Berita</a></li>
-                            <li><a class="nav-link" href="<?= base_url('admin/tambah_slider') ?>">Tambah Slider</a></li>
+                    <div class="collapse ps-3" id="formsMenu">
+                        <ul class="nav flex-column">
+                            <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_usaha') ?>">Tambah
+                                    Usaha</a></li>
+                            <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_berita') ?>">Tambah
+                                    Berita</a></li>
+                            <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_slider') ?>">Tambah
+                                    Slider</a></li>
+                            <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_profile') ?>">Tambah
+                                    Profile
+                                </a></li>
                         </ul>
                     </div>
                 </li>
-                <li class="nav-item mt-4">
+
+                <li class="nav-item mt-2">
+                    <a class="nav-link text-white" href="<?= base_url('admin/tambah_kontakk') ?>">
+                        <i class="bi bi-file-earmark-text"></i>
+                        <span class="menu-title text-light"> Kritik dan Saran</span>
+                    </a>
+                </li>
+
+                <li class="nav-item mt-4 w-100 px-3">
                     <a class="btn btn-light w-100" href="<?= base_url('login/logout') ?>">Logout</a>
                 </li>
             </ul>

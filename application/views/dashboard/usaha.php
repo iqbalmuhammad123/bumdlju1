@@ -12,8 +12,8 @@
          <?php foreach ($data_usaha as $usaha) { ?>
          <div class="col d-flex" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
              <div class="card shadow-lg w-100 card-hover" style="border-radius: 10px;">
-                 <img src="<?= base_url('assets/img/' . $usaha->gambar); ?>"
-                     alt="<?= htmlspecialchars($usaha->judul); ?>" class="card-img-top" style="height: 200px;">
+                 <img src="<?= base_url('uploads/' . $usaha->gambar); ?>" alt="<?= htmlspecialchars($usaha->judul); ?>"
+                     class="card-img-top" style="height: 200px;">
                  <div class="card-body">
                      <h5 class="card-title"><?= htmlspecialchars($usaha->judul); ?></h5>
                      <p class="small text-muted"><?= htmlspecialchars($usaha->deskripsi); ?></p>

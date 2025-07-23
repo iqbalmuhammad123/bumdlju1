@@ -145,7 +145,7 @@
     <?php if ($this->session->flashdata('success')): ?>
     <script type="text/javascript">
     alert("<?php echo $this->session->flashdata('success'); ?>");
-    window.location.href = "<?php echo base_url('admin/tambah_usaha'); ?>";
+    window.location.href = "<?php echo base_url('admin/tambah_berita'); ?>";
     </script>
     <?php endif; ?>
     <div class="container-scroller">
@@ -318,7 +318,7 @@
                                         <tr>
                                             <td><?php echo $nomor++; ?></td>
                                             <td><img style="width: 50px; height: 50px;"
-                                                    src="<?php echo base_url('assets/img/' . $berita->gambar); ?>">
+                                                    src="<?php echo base_url('uploads/' . $berita->gambar); ?>">
                                             </td>
                                             <td><?php echo htmlspecialchars($berita->judul); ?></td>
                                             <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
@@ -333,10 +333,10 @@
 
 
                                             <td>
-                                                <a
-                                                    href="<?php echo base_url() ?>admin/edit_berita/<?php echo $berita->id ?>">Edit</a>
-                                                |
+                                                <a href="<?php echo base_url() ?>admin/edit_berita/<?php echo $berita->id ?>"
+                                                    class="btn btn-sm btn-warning">Edit</a>
                                                 <a href="<?php echo base_url('admin/hapus_berita/' . $berita->id); ?>"
+                                                    class="btn btn-sm btn-danger"
                                                     onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?');">Hapus</a>
                                             </td>
                                         </tr>

@@ -1,4 +1,6 @@
 <?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
 class Slider_model extends CI_Model {
     public function get_all() {
         return $this->db->get('slider')->result();
@@ -9,23 +11,22 @@ class Slider_model extends CI_Model {
     }
 
     public function insert($data) {
-        $this->db->insert('slider', $data);
+        return $this->db->insert('slider', $data);
     }
 
     public function get_by_id($id) {
-    return $this->db->get_where('slider', ['id' => $id])->row();
+        return $this->db->get_where('slider', ['id' => $id])->row();
     }
 
     public function update($id, $data) {
-    $this->db->where('id', $id);
-    return $this->db->update('slider', $data);
-}
-
+        $this->db->where('id', $id);
+        return $this->db->update('slider', $data);
+    }
 
     public function delete($id) {
         $slider = $this->get($id);
         if ($slider) {
-            unlink('./assets/img/' . $slider->gambar); // hapus file dari folder
+            @unlink(FCPATH . 'assets/img/' . $slider->gambar); // hapus file
             $this->db->where('id', $id)->delete('slider');
         }
     }
