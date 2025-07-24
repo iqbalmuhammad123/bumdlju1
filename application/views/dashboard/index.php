@@ -103,7 +103,7 @@
                     <img src="<?= base_url('uploads/' . $berita->gambar) ?>" alt="<?= $berita->judul ?>"
                         class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
                     <div>
-                        <strong><?= $berita->judul ?></strong><br>
+                        <strong><?= word_limiter($berita->judul, 7) ?></strong><br>
                         <small class="text-muted"><?= $berita->tanggal ?></small>
                     </div>
                 </a>
