@@ -320,9 +320,9 @@
                                             <td><img style="width: 50px; height: 50px;"
                                                     src="<?php echo base_url('uploads/' . $berita->gambar); ?>">
                                             </td>
-                                            <td><?php echo htmlspecialchars($berita->judul); ?></td>
+                                            <td><?= htmlspecialchars(word_limiter($berita->judul, 5, '...')) ?></td>
                                             <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
-                                                <?php echo nl2br(htmlspecialchars($berita->isi)); ?>
+                                                <?= htmlspecialchars(word_limiter($berita->isi, 20, '...')) ?>
                                             </td>
                                             <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
                                                 <?php echo nl2br(htmlspecialchars($berita->tanggal)); ?>

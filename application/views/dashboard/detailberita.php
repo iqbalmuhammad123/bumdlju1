@@ -20,7 +20,7 @@
                 <p class="text-muted mb-2"><small><?= htmlspecialchars($berita->tanggal) ?></small></p>
                 <p><?= nl2br(htmlspecialchars($berita->isi)) ?></p>
             </div>
-            <a href="<?= base_url('berita') ?>" class="btn mt-4 btn-primary" title="Kembali">
+            <a href="<?= base_url('dashboard#berita') ?>" class="btn mt-4 btn-primary" title="Kembali">
                 ←
             </a>
         </div>

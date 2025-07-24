@@ -52,7 +52,7 @@
     </div>
 </div>
 
-<div class="container px-4 px-md-5 shadow-lg rounded" data-aos="fade-up">
+<div id="berita" class="container px-4 px-md-5 shadow-lg rounded" data-aos="fade-up">
     <div class="hero-title-wrapper text-center mb-4">
         <h4 class="hero-title" data-aos="fade-down">Berita Terkini</h4>
     </div>
@@ -77,7 +77,7 @@
                     <p class="card-text text-muted mb-1">
                         <small><?= $berita->tanggal ?></small>
                     </p>
-                    <p class="card-text"><?= $berita->isi ?></p>
+                    <p class="card-text"><?= word_limiter($berita->isi, 20) ?></p>
 
                     <a href="<?= base_url('berita/detail/' . $berita->id) ?>" class="btn btn-sm btn-outline-primary">
                         Baca Selengkapnya

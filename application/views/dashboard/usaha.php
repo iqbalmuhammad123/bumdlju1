@@ -15,8 +15,9 @@
                  <img src="<?= base_url('uploads/' . $usaha->gambar); ?>" alt="<?= htmlspecialchars($usaha->judul); ?>"
                      class="card-img-top" style="height: 200px;">
                  <div class="card-body">
-                     <h5 class="card-title"><?= htmlspecialchars($usaha->judul); ?></h5>
-                     <p class="small text-muted"><?= htmlspecialchars($usaha->deskripsi); ?></p>
+                     <h4 class="card-title"><?= htmlspecialchars($usaha->judul); ?></h4>
+                     <p class="small text-muted"><?= htmlspecialchars(word_limiter($usaha->deskripsi, 15, '...')); ?>
+                     </p>
                      <a href="<?= base_url('usaha/detail/' . $usaha->id); ?>" class="btn btn-sm btn-primary">Lihat
                          Detail</a>
                  </div>
