@@ -532,6 +532,7 @@ $config['rewrite_short_tags'] = FALSE;
 */
 $config['proxy_ips'] = '';
 $config['sess_driver'] = 'files';  // Menggunakan file untuk menyimpan sesi
+$config['sess_save_path'] = sys_get_temp_dir();
 $config['sess_cookie_name'] = 'ci_session';  // Nama cookie untuk sesi
 $config['sess_expiration'] = 7200;  // Waktu kedaluwarsa sesi dalam detik (2 jam)
 $config['sess_save_path'] = sys_get_temp_dir();  // Penyimpanan sesi menggunakan direktori sementara

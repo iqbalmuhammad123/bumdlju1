@@ -3,8 +3,15 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Admin extends CI_Controller {
 
-	public function __construct() {
-		parent::__construct();
+    public function __construct() {
+        parent::__construct(); // WAJIB!
+
+        // Cek apakah user sudah login
+        $user = $this->session->userdata('userData');
+        if (!$user || $user['role'] !== 'admin') {
+            redirect('login');
+        }
+
 		$this->load->model('Model_usaha');
 		$this->load->model('Berita_model');
 		$this->load->model('Slider_model');
@@ -20,7 +27,7 @@ class Admin extends CI_Controller {
 	public function index() {
 		$data['data_usaha'] = $this->Model_usaha->get_all();
 		$data['data_slider'] = $this->Slider_model->get_all();
-		$this->load->view('dashboard/login', $data);
+		$this->load->view('admin/dist/index', $data);
 	}
 
 	// === USAHA ===
