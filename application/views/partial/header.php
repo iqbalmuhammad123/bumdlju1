@@ -2,20 +2,16 @@
 <html lang="en">
 
 <head>
-    <!-- Meta -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BUMD PT Lampung Jasa Utama (Perseroda)</title>
     <link rel="icon" type="image/x-icon" href="<?= base_url('uploads/PT Lampung Jasa Utama (Perseroda) Logo.ico'); ?>">
 
-    <!-- Bootstrap CSS (1 versi saja, terbaru) -->
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Select2 CSS -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/css/select2.min.css" rel="stylesheet" />
-
     <!-- Swiper CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -23,15 +19,12 @@
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
-
-
     <!-- AOS CSS -->
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
 
     <!-- INLINE STYLE -->
     <style>
@@ -39,6 +32,20 @@
         font-family: 'Poppins', sans-serif;
         background: #fff;
     }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-weight: 700;
+    }
+
+    p {
+        font-weight: 400;
+    }
+
 
     .hero-title {
         font-weight: 700;
@@ -263,27 +270,82 @@
         font-size: 1rem !important;
     }
 
-    .swiper-button-next,
-    .swiper-button-prev {
-        width: 30px;
-        height: 30px;
-        background-color: rgba(0, 0, 0, 0.5);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+    .text-collapse {
+        max-height: 200px;
+        overflow: hidden;
+        position: relative;
     }
 
-    .swiper-button-next::after,
-    .swiper-button-prev::after {
-        font-size: 16px;
+    .text-collapse::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 50px;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0), white);
+        pointer-events: none;
+        transition: opacity 0.3s;
+    }
+
+    .text-expand::after {
+        opacity: 0;
+    }
+
+    .text-expand {
+        max-height: none;
+    }
+
+    .read-more-btn {
+        cursor: pointer;
+        color: #007bff;
+        font-weight: bold;
+        display: inline-block;
+        margin-top: 10px;
+    }
+
+    /* Tombol panah kecil putih tanpa background */
+    .swiper-button-prev,
+    .swiper-button-next {
+        width: auto;
+        height: auto;
         color: #fff;
+        font-size: 18px;
+        /* Ukuran kecil */
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.6;
+        transition: opacity 0.3s ease;
     }
 
-    .swiper-button-next:hover,
-    .swiper-button-prev:hover {
-        background-color: rgba(0, 0, 0, 0.8);
+    .swiper-button-prev:hover,
+    .swiper-button-next:hover {
+        opacity: 1;
     }
+
+    .swiper-button-prev::after,
+    .swiper-button-next::after {
+        font-size: 18px;
+        /* Ukuran ikon kecil */
+        color: #fff;
+        font-weight: bold;
+    }
+
+    /* Pagination bulat kecil */
+    .swiper-pagination-bullet {
+        width: 6px;
+        height: 6px;
+        background-color: #999;
+        opacity: 0.5;
+        margin: 0 4px !important;
+        transition: opacity 0.3s ease;
+    }
+
+    .swiper-pagination-bullet-active {
+        background-color: #fff;
+        opacity: 1;
+    }
+
 
     .navbar-nav .nav-link {
         font-size: 20px;

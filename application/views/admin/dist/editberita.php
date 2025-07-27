@@ -6,12 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>Admin | Edit Data Berita</title>
 
+    <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="<?php echo base_url('assets/img/logolju.ico'); ?>">
 
     <!-- Bootstrap & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
+    <!-- Custom Style -->
     <style>
     body {
         margin: 0;
@@ -49,10 +51,6 @@
         padding: 10px;
     }
 
-    .sidebar .menu-title {
-        margin-left: 10px;
-    }
-
     .main-panel {
         margin-left: 240px;
         padding: 40px;
@@ -74,18 +72,9 @@
         background: #0069d9;
     }
 
-    .btn-light {
-        border: 1px solid #ddd;
-    }
-
     .breadcrumb {
         background: transparent;
         padding: 0;
-    }
-
-    .breadcrumb a {
-        text-decoration: none;
-        color: #007bff;
     }
 
     .breadcrumb-item+.breadcrumb-item::before {
@@ -108,7 +97,8 @@
 </head>
 
 <body>
-    <!-- ===== HAMBURGER (MOBILE) ===== -->
+
+    <!-- ===== HAMBURGER NAV (Mobile) ===== -->
     <nav class="navbar navbar-light d-md-none" style="background:#007bff; padding:10px;">
         <button class="navbar-toggler ms-auto text-white" type="button" data-bs-toggle="collapse"
             data-bs-target="#mobileSidebar">
@@ -118,26 +108,25 @@
 
     <!-- ===== SIDEBAR ===== -->
     <div class="collapse d-md-block sidebar" id="mobileSidebar">
-        <nav class="d-flex flex-column align-items-center p-3"
-            style="background:#007bff; height:100vh; overflow-y:auto;">
+        <nav class="d-flex flex-column align-items-center p-3">
+            <!-- Logo Perusahaan -->
             <div class="nav-profile-image text-center mb-3">
-                <img src="<?= base_url('assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png') ?>" alt="Logo"
-                    style="max-width: 70%; background: #fff; border-radius: 50%; padding: 10px;">
+                <img src="<?= base_url('assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png') ?>" alt="Logo">
             </div>
             <h6 class="text-center fw-bold text-white">BUMD PT Lampung Jasa Utama</h6>
 
+            <!-- Navigasi Sidebar -->
             <ul class="nav flex-column w-100 mt-4">
                 <li class="nav-item mt-2">
                     <a class="nav-link text-white" href="<?= base_url('admin/index') ?>">
                         <i class="bi bi-house"></i>
-                        <span class="menu-title text-light"> Beranda</span>
+                        <span class="menu-title">Beranda</span>
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link text-white" data-bs-toggle="collapse" href="#formsMenu">
                         <i class="bi bi-pencil-square"></i>
-                        <span class="menu-title text-light"> Tambah Data</span>
+                        <span class="menu-title">Tambah Data</span>
                     </a>
                     <div class="collapse ps-3" id="formsMenu">
                         <ul class="nav flex-column">
@@ -148,19 +137,16 @@
                             <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_slider') ?>">Tambah
                                     Slider</a></li>
                             <li><a class="nav-link text-white" href="<?= base_url('admin/tambah_profile') ?>">Tambah
-                                    Profile
-                                </a></li>
+                                    Profile</a></li>
                         </ul>
                     </div>
                 </li>
-
                 <li class="nav-item mt-2">
                     <a class="nav-link text-white" href="<?= base_url('admin/tambah_kontakk') ?>">
                         <i class="bi bi-file-earmark-text"></i>
-                        <span class="menu-title text-light"> Kritik dan Saran</span>
+                        <span class="menu-title">Kritik dan Saran</span>
                     </a>
                 </li>
-
                 <li class="nav-item mt-4 w-100 px-3">
                     <a class="btn btn-light w-100" href="<?= base_url('login/logout') ?>">Logout</a>
                 </li>
@@ -168,9 +154,10 @@
         </nav>
     </div>
 
-    <!-- Main Panel -->
+    <!-- ===== MAIN PANEL ===== -->
     <div class="main-panel">
         <div class="container">
+            <!-- Breadcrumb Navigasi -->
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="<?= base_url('admin/index') ?>">Dashboard</a></li>
@@ -180,11 +167,14 @@
 
             <h3 class="fw-bold mb-4">Edit Data Berita</h3>
 
+            <!-- ===== Form Edit ===== -->
             <div class="card p-4">
                 <form action="<?= base_url('admin/update_berita') ?>" method="POST" enctype="multipart/form-data">
+                    <!-- Hidden untuk ID dan gambar lama -->
                     <input type="hidden" name="id" value="<?= $berita->id ?>">
                     <input type="hidden" name="gambar_lama" value="<?= $berita->gambar ?>">
 
+                    <!-- Gambar Lama -->
                     <div class="mb-3">
                         <label class="form-label">Gambar Lama</label><br>
                         <?php if (!empty($berita->gambar)) : ?>
@@ -197,6 +187,35 @@
                         <small class="text-muted">Kosongkan jika tidak ingin mengganti gambar.</small>
                     </div>
 
+                    <!-- Dokumentasi -->
+                    <div class="mb-3">
+                        <label class="form-label">Dokumentasi Berita</label>
+                        <div class="row">
+                            <?php if (!empty($berita->dokumentasi)) : ?>
+                            <?php foreach ($berita->dokumentasi as $dok) : ?>
+                            <?php if (is_object($dok)) : ?>
+                            <div class="col-md-3 mb-3 text-center">
+                                <img src="<?= base_url('uploads/dokumentasi/' . $dok->nama_file); ?>"
+                                    class="img-fluid rounded mb-2"
+                                    style="height: 120px; object-fit: cover; border: 1px solid #ccc; padding: 2px;">
+                                <br>
+                                <a href="<?= base_url('admin/delete_dokumentasi_berita/' . $dok->id); ?>"
+                                    class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Hapus dokumentasi ini?')">Hapus</a>
+                            </div>
+                            <?php endif; ?>
+                            <?php endforeach; ?>
+                            <?php else : ?>
+                            <p class="text-muted">Belum ada dokumentasi.</p>
+                            <?php endif; ?>
+                        </div>
+
+                        <label class="form-label mt-3">Tambah Dokumentasi Baru</label>
+                        <input type="file" name="dokumentasi[]" multiple class="form-control">
+                        <small class="text-muted">Bisa upload lebih dari satu file.</small>
+                    </div>
+
+                    <!-- Judul Berita -->
                     <div class="mb-3">
                         <label for="judul" class="form-label">Judul Berita</label>
                         <input type="text" class="form-control <?= form_error('judul') ? 'is-invalid' : ''; ?>"
@@ -205,29 +224,51 @@
                         <div class="invalid-feedback"><?= form_error('judul'); ?></div>
                     </div>
 
+                    <!-- Isi Berita -->
                     <div class="mb-3">
                         <label for="isi" class="form-label">Isi Berita</label>
                         <textarea name="isi" id="isi" class="form-control <?= form_error('isi') ? 'is-invalid' : ''; ?>"
-                            rows="5"><?= set_value('isi', $berita->isi) ?></textarea>
+                            rows="5" placeholder="Isi lengkap berita"><?= set_value('isi', $berita->isi) ?></textarea>
                         <div class="invalid-feedback"><?= form_error('isi'); ?></div>
                     </div>
 
+                    <!-- Tanggal Berita -->
+                    <div class="mb-3">
+                        <label for="tanggal" class="form-label">Tanggal Berita</label>
+                        <input type="date" class="form-control <?= form_error('tanggal') ? 'is-invalid' : ''; ?>"
+                            name="tanggal" id="tanggal" value="<?= set_value('tanggal', $berita->tanggal) ?>">
+                        <div class="invalid-feedback"><?= form_error('tanggal'); ?></div>
+                    </div>
+
+                    <!-- Tipe Berita -->
                     <div class="mb-3">
                         <label for="tipe_berita" class="form-label">Tipe Berita</label>
-                        <input type="text" class="form-control <?= form_error('tipe_berita') ? 'is-invalid' : ''; ?>"
-                            name="tipe_berita" id="tipe_berita"
-                            value="<?= set_value('tipe_berita', $berita->tipe_berita) ?>" placeholder="Tipe Berita">
+                        <select class="form-control <?= form_error('tipe_berita') ? 'is-invalid' : ''; ?>"
+                            name="tipe_berita" id="tipe_berita">
+                            <option value="">-- Pilih Tipe Berita --</option>
+                            <option value="Utama"
+                                <?= set_value('tipe_berita', $berita->tipe_berita) == 'utama' ? 'selected' : ''; ?>>
+                                Utama</option>
+                            <option value="Lainnya"
+                                <?= set_value('tipe_berita', $berita->tipe_berita) == 'lainnya' ? 'selected' : ''; ?>>
+                                Lainnya</option>
+                        </select>
                         <div class="invalid-feedback"><?= form_error('tipe_berita'); ?></div>
                     </div>
 
+
+
+
+                    <!-- Tombol Simpan dan Batal -->
                     <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
                     <a href="<?= base_url('admin/tambah_berita') ?>" class="btn btn-light ms-2">Batal</a>
                 </form>
+
             </div>
         </div>
     </div>
 
-    <!-- Bootstrap JS -->
+    <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 

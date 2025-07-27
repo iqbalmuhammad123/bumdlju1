@@ -42,4 +42,27 @@ class Berita_model extends CI_Model
     {
         return $this->db->where('id', $id)->delete('berita');
     }
+
+   public function get_dokumentasi_by_berita($berita_id) {
+    return $this->db->get_where('dokumentasi_berita', ['berita_id' => $berita_id])->result();
+}
+
+public function delete_dokumentasi_berita($id)
+{
+    return $this->db->delete('dokumentasi_berita', ['id' => $id]);
+}
+
+public function get_dokumentasi_by_id($id)
+{
+    return $this->db->get_where('dokumentasi_berita', ['id' => $id])->row();
+}
+
+public function insert_dokumentasi($data)
+{
+    return $this->db->insert('dokumentasi_berita', $data);
+}
+
+
+
+
 }

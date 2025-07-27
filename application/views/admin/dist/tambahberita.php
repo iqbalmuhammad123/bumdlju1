@@ -241,6 +241,17 @@
                                     </div>
 
                                     <div class="form-group row">
+                                        <label for="dokumentasi[]" class="col-sm-3 col-form-label">Dokumentasi (bisa
+                                            banyak)</label>
+                                        <div class="col-sm-9">
+                                            <input type="file" name="dokumentasi[]" id="dokumentasi"
+                                                class="form-control" multiple>
+                                            <small class="text-muted">Bisa upload lebih dari satu gambar</small>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group row">
                                         <label for="judul" class="col-sm-3 col-form-label">Nama Berita</label>
                                         <div class="col-sm-9">
                                             <input type="text"
@@ -280,11 +291,16 @@
                                     <div class="form-group row">
                                         <label for="tipe_berita" class="col-sm-3 col-form-label">Tipe Berita</label>
                                         <div class="col-sm-9">
-                                            <input type="text"
-                                                class="form-control <?php echo form_error('tipe_berita') ? 'is-invalid' : ''; ?>"
-                                                name="tipe_berita" id="tipe_berita"
-                                                value="<?php echo set_value('tipe_berita'); ?>"
-                                                placeholder="Tipe Berita">
+                                            <select name="tipe_berita" id="tipe_berita"
+                                                class="form-control <?php echo form_error('tipe_berita') ? 'is-invalid' : ''; ?>">
+                                                <option value="">-- Pilih Tipe Berita --</option>
+                                                <option value="Utama"
+                                                    <?= set_value('tipe_berita') == 'utama' ? 'selected' : ''; ?>>Utama
+                                                </option>
+                                                <option value="Lainnya"
+                                                    <?= set_value('tipe_berita') == 'lainnya' ? 'selected' : ''; ?>>
+                                                    Lainnya</option>
+                                            </select>
                                             <div class="invalid-feedback">
                                                 <?php echo form_error('tipe_berita'); ?>
                                             </div>
@@ -297,71 +313,80 @@
                             </div>
                             <h4 class="card-title ms-2">Table Berita</h4>
                             <div class="table-responsive">
-                                <table class="table table-striped">
+                                <table class="table table-striped align-middle">
                                     <thead>
-                                        <tr>
+                                        <tr class="text-center">
                                             <th>No</th>
-                                            <th>gambar</th>
+                                            <th>Gambar</th>
+                                            <th>Dokumentasi</th>
                                             <th>Judul</th>
                                             <th>Deskripsi</th>
-                                            <th>Tanggal</th>
+                                            <th style="min-width: 130px;">Tanggal</th>
                                             <th>Tipe Berita</th>
                                             <th>Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <?php
-                                        $nomor = 1;
-                                        if (!empty($data_berita)) {
-                                            foreach ($data_berita as $berita) {
-                                        ?>
+                                        <?php $nomor = 1; ?>
+                                        <?php if (!empty($data_berita)) : ?>
+                                        <?php foreach ($data_berita as $berita) : ?>
                                         <tr>
-                                            <td><?php echo $nomor++; ?></td>
-                                            <td><img style="width: 50px; height: 50px;"
-                                                    src="<?php echo base_url('uploads/' . $berita->gambar); ?>">
-                                            </td>
-                                            <td><?= htmlspecialchars(word_limiter($berita->judul, 5, '...')) ?></td>
-                                            <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
-                                                <?= htmlspecialchars(word_limiter($berita->isi, 20, '...')) ?>
-                                            </td>
-                                            <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
-                                                <?php echo nl2br(htmlspecialchars($berita->tanggal)); ?>
-                                            </td>
-                                            <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
-                                                <?php echo nl2br(htmlspecialchars($berita->tipe_berita)); ?>
+                                            <td class="text-center"><?= $nomor++; ?></td>
+
+                                            <td class="text-center">
+                                                <img src="<?= base_url('uploads/' . $berita->gambar); ?>"
+                                                    style="width: 50px; height: 50px; object-fit: cover;" />
                                             </td>
 
+                                            <td class="text-center">
+                                                <?php foreach ($berita->dokumentasi as $dok) : ?>
+                                                <img src="<?= base_url('uploads/dokumentasi/' . $dok->nama_file); ?>"
+                                                    style="width: 50px; height: 50px; object-fit: cover; margin: 2px;" />
+                                                <?php endforeach; ?>
+                                            </td>
 
                                             <td>
-                                                <a href="<?php echo base_url() ?>admin/edit_berita/<?php echo $berita->id ?>"
-                                                    class="btn btn-sm btn-warning">Edit</a>
-                                                <a href="<?php echo base_url('admin/hapus_berita/' . $berita->id); ?>"
+                                                <span data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="<?= htmlspecialchars($berita->judul); ?>">
+                                                    <?= htmlspecialchars(word_limiter($berita->judul, 5, '...')) ?>
+                                                </span>
+                                            </td>
+
+                                            <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
+                                                <span data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="<?= htmlspecialchars($berita->isi); ?>">
+                                                    <?= htmlspecialchars(word_limiter($berita->isi, 20, '...')) ?>
+                                                </span>
+                                            </td>
+
+                                            <td class="text-center text-nowrap" style="min-width: 130px;">
+                                                <?= nl2br(htmlspecialchars($berita->tanggal)); ?>
+                                            </td>
+
+                                            <td style="white-space: normal; max-width: 150px; word-wrap: break-word;">
+                                                <?= nl2br(htmlspecialchars($berita->tipe_berita)); ?>
+                                            </td>
+
+                                            <td class="text-center">
+                                                <a href="<?= base_url('admin/edit_berita/' . $berita->id); ?>"
+                                                    class="btn btn-sm btn-warning mb-1">Edit</a>
+                                                <a href="<?= base_url('admin/hapus_berita/' . $berita->id); ?>"
                                                     class="btn btn-sm btn-danger"
                                                     onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?');">Hapus</a>
                                             </td>
                                         </tr>
-                                        <?php
-                                            }
-                                        } else {
-                                            ?>
+                                        <?php endforeach; ?>
+                                        <?php else : ?>
                                         <tr>
-                                            <td colspan="12" class="text-center">Tidak ada data katalog</td>
+                                            <td colspan="8" class="text-center">Tidak ada data katalog</td>
                                         </tr>
-                                        <?php } ?>
+                                        <?php endif; ?>
                                     </tbody>
                                 </table>
                             </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12 grid-margin stretch-card">
-                    <div class="card">
-                        <div class="card-body">
 
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -378,6 +403,9 @@
             }, 5000);
             <?php endif; ?>
             </script>
+
+
+
             <!-- content-wrapper ends -->
             <!-- partial:partials/_footer.html -->
             <!-- partial -->

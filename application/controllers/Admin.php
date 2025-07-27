@@ -264,15 +264,27 @@ public function delete_dokumentasi($id)
     redirect('admin/tambah_usaha');
 }
 
-	// === BERITA ===
 	public function tambah_berita() {
-		$data['data_berita'] = $this->Berita_model->get_all();
-		$this->load->view('admin/dist/tambahberita', $data);
-	}
+    // Ambil semua berita
+    $berita = $this->Berita_model->get_all();
+
+    // Untuk setiap berita, ambil dokumentasinya
+    foreach ($berita as $b) {
+        $b->dokumentasi = $this->Berita_model->get_dokumentasi_by_berita($b->id);
+    }
+
+    // Kirim ke view
+    $data['data_berita'] = $berita;
+
+    // Tampilkan view form tambah + daftar berita
+    $this->load->view('admin/dist/tambahberita', $data);
+}
+
+
 
 	public function act_tambah_berita()
 {
-    // ✅ Validasi input
+    // Validasi input
     $this->form_validation->set_rules('judul', 'Judul', 'required');
     $this->form_validation->set_rules('isi', 'Isi', 'required');
     $this->form_validation->set_rules('tipe_berita', 'Tipe Berita', 'required');
@@ -282,70 +294,102 @@ public function delete_dokumentasi($id)
         return;
     }
 
-    // ✅ Pastikan folder upload ada & writable
+    // Pastikan folder upload ada
     $upload_path = FCPATH . 'uploads/';
+    $dokumentasi_path = FCPATH . 'uploads/dokumentasi/';
     if (!is_dir($upload_path)) mkdir($upload_path, 0777, true);
-    if (!is_writable($upload_path)) {
-        $this->session->set_flashdata('error', 'Folder upload tidak bisa ditulis.');
-        redirect('admin/tambah_berita');
-        return;
-    }
+    if (!is_dir($dokumentasi_path)) mkdir($dokumentasi_path, 0777, true);
 
-    // ✅ Upload gambar utama (manual)
+    // Upload gambar utama
     $gambar_utama = null;
     if (!empty($_FILES['gambar']['name'])) {
         $tmp_name = $_FILES['gambar']['tmp_name'];
-        $ext      = pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION);
+        $ext = pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION);
         $gambar_utama = uniqid('berita_', true) . '.' . $ext;
 
         if (!move_uploaded_file($tmp_name, $upload_path . $gambar_utama)) {
-            $this->session->set_flashdata('error', '❌ Gagal upload gambar berita.');
+            $this->session->set_flashdata('error', '❌ Gagal upload gambar utama.');
             redirect('admin/tambah_berita');
             return;
         }
     }
 
-    // ✅ Simpan ke database
+    // Simpan data utama berita
     $data_berita = [
         'judul'        => $this->input->post('judul'),
         'isi'          => $this->input->post('isi'),
-        'tanggal'      => date('Y-m-d'),
+        'tanggal' => $this->input->post('tanggal'),
         'tipe_berita'  => $this->input->post('tipe_berita'),
         'gambar'       => $gambar_utama
     ];
 
     $this->Berita_model->insert($data_berita);
+    $id_berita = $this->db->insert_id(); // pastikan ini ID dari berita yang baru ditambahkan
 
-    $this->session->set_flashdata('success', '✅ Berita berhasil ditambahkan.');
+    // Upload dokumentasi multiple
+    if (!empty($_FILES['dokumentasi']['name'][0])) {
+        $count = count($_FILES['dokumentasi']['name']);
+        for ($i = 0; $i < $count; $i++) {
+            if (!empty($_FILES['dokumentasi']['name'][$i])) {
+                $tmp_name = $_FILES['dokumentasi']['tmp_name'][$i];
+                $ext = pathinfo($_FILES['dokumentasi']['name'][$i], PATHINFO_EXTENSION);
+                $nama_file = uniqid('dok_', true) . '.' . $ext;
+
+                if (move_uploaded_file($tmp_name, $dokumentasi_path . $nama_file)) {
+                    $this->db->insert('dokumentasi_berita', [
+                        'berita_id'   => $id_berita, // kolom sudah benar
+                        'nama_file'   => $nama_file
+                    ]);
+                }
+            }
+        }
+    }
+
+    $this->session->set_flashdata('success', '✅ Berita dan dokumentasi berhasil ditambahkan.');
     redirect('admin/tambah_berita');
 }
 
 
 
+
+
 	public function edit_berita($id) {
-		$data['berita'] = $this->Berita_model->get_by_id($id);
-		if (!$data['berita']) show_404();
-		$this->load->view('admin/dist/editberita', $data);
-	}
+    $data['berita'] = $this->Berita_model->get_by_id($id);
+    if (!$data['berita']) show_404();
+
+    // Ambil dokumentasi berita dari model
+    $data['berita']->dokumentasi = $this->Berita_model->get_dokumentasi_by_berita($id);
+
+    $this->load->view('admin/dist/editberita', $data);
+}
+
 
 	public function update_berita()
 {
     $id = $this->input->post('id');
+    if (!$id) {
+        log_message('error', '❌ ID tidak ditemukan di update_berita()');
+        $this->session->set_flashdata('error', 'Terjadi kesalahan: ID tidak ditemukan.');
+        redirect('admin/tambah_berita');
+        return;
+    }
 
+    // Validasi form
     $this->form_validation->set_rules('judul', 'Judul', 'required');
     $this->form_validation->set_rules('isi', 'Isi', 'required');
     $this->form_validation->set_rules('tipe_berita', 'Tipe Berita', 'required');
+    $this->form_validation->set_rules('tanggal', 'Tanggal Berita', 'required');
 
     if ($this->form_validation->run() == FALSE) {
         $this->edit_berita($id);
         return;
     }
 
-    // ✅ Pastikan folder upload ada & writable
+    // Lokasi upload
     $upload_path = FCPATH . 'uploads/';
     if (!is_dir($upload_path)) mkdir($upload_path, 0777, true);
     if (!is_writable($upload_path)) {
-        $this->session->set_flashdata('error', 'Folder upload tidak bisa ditulis.');
+        $this->session->set_flashdata('error', '❌ Folder upload tidak bisa ditulis.');
         redirect('admin/edit_berita/' . $id);
         return;
     }
@@ -353,14 +397,13 @@ public function delete_dokumentasi($id)
     $gambar_lama = $this->input->post('gambar_lama');
     $gambar_baru = $gambar_lama;
 
-    // ✅ Upload gambar baru jika ada
+    // Upload gambar utama jika ada
     if (!empty($_FILES['gambar']['name'])) {
         $tmp_name = $_FILES['gambar']['tmp_name'];
-        $ext      = pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION);
+        $ext = pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION);
         $gambar_baru = uniqid('berita_', true) . '.' . $ext;
 
         if (move_uploaded_file($tmp_name, $upload_path . $gambar_baru)) {
-            // Hapus gambar lama jika berbeda & ada
             if ($gambar_lama && file_exists($upload_path . $gambar_lama)) {
                 unlink($upload_path . $gambar_lama);
             }
@@ -371,19 +414,71 @@ public function delete_dokumentasi($id)
         }
     }
 
-    // ✅ Simpan data ke DB
+    // Simpan data utama ke DB
     $data = [
-        'judul'        => $this->input->post('judul'),
-        'isi'          => $this->input->post('isi'),
-        'tipe_berita'  => $this->input->post('tipe_berita'),
-        'gambar'       => $gambar_baru,
+        'judul'          => $this->input->post('judul'),
+        'isi'            => $this->input->post('isi'),
+        'tipe_berita'    => $this->input->post('tipe_berita'),
+        'tanggal' => $this->input->post('tanggal'),
+        'gambar'         => $gambar_baru,
     ];
 
     $this->Berita_model->update($id, $data);
 
+    // Upload dokumentasi tambahan
+    if (!empty($_FILES['dokumentasi']['name'][0])) {
+        $dokumentasi_path = $upload_path . 'dokumentasi/';
+        if (!is_dir($dokumentasi_path)) mkdir($dokumentasi_path, 0777, true);
+
+        $dokumentasi_files = $_FILES['dokumentasi'];
+        $jumlah_file = count($dokumentasi_files['name']);
+
+        for ($i = 0; $i < $jumlah_file; $i++) {
+            if (!empty($dokumentasi_files['name'][$i])) {
+                $tmp_name = $dokumentasi_files['tmp_name'][$i];
+                $ext = pathinfo($dokumentasi_files['name'][$i], PATHINFO_EXTENSION);
+                $nama_file = uniqid('dokumentasi_', true) . '.' . $ext;
+
+                if (move_uploaded_file($tmp_name, $dokumentasi_path . $nama_file)) {
+                    $this->Berita_model->insert_dokumentasi([
+                        'berita_id' => $id,
+                        'nama_file' => $nama_file
+                    ]);
+                }
+            }
+        }
+    }
+
     $this->session->set_flashdata('success', '✅ Berita berhasil diupdate.');
     redirect('admin/tambah_berita');
 }
+
+
+
+public function delete_dokumentasi_berita($id)
+{
+    $this->load->model('Berita_model');
+
+    $dok = $this->Berita_model->get_dokumentasi_by_id($id);
+    if ($dok) {
+        $file_path = FCPATH . 'uploads/dokumentasi/' . $dok->nama_file;
+
+        // Hapus file dari folder jika ada
+        if (file_exists($file_path)) {
+            unlink($file_path);
+        }
+
+        // Hapus dari database
+        $this->Berita_model->delete_dokumentasi_berita($id);
+
+        // Redirect ke halaman edit berita sesuai ID berita
+       redirect('admin/edit_berita/' . $dok->berita_id);
+    } else {
+        $this->session->set_flashdata('error', '❌ Dokumentasi tidak ditemukan.');
+        redirect('admin/tambah_berita');
+    }
+}
+
 
 
 	public function hapus_berita($id) {

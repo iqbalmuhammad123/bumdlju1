@@ -7,7 +7,8 @@ class Dashboard extends CI_Controller {
 	{
 		parent::__construct();
 		$this->load->model('Berita_model');
-		$this->load->model('Slider_model'); // tambahkan ini
+		$this->load->model('Slider_model'); 
+
 	}
 
 	public function index()

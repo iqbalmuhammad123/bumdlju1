@@ -3,23 +3,54 @@
         <h4 class="fw-bold hero-title" style="margin-top: -1px;">Profile Perusahaan</h4>
     </div>
 
+    <?php
+$tentangKami = $profile->tentang_kami ?? 'Belum ada data.';
+$jumlahKataTentang = str_word_count(strip_tags($tentangKami));
+
+
+$dasarPendirian = $profile->dasar_pendirian ?? 'Belum ada data.';
+$jumlahKataDasar = str_word_count(strip_tags($dasarPendirian));
+
+$sejarah = $profile->sejarah ?? 'Belum ada data.';
+$jumlahKataSejarah = str_word_count(strip_tags($sejarah));
+    ?>
+
     <!-- Tentang Kami -->
     <section id="tentang-kami" data-aos="fade-up" class="shadow">
         <h4>Tentang Kami</h4>
-        <p><?= nl2br(htmlspecialchars($profile->tentang_kami ?? 'Belum ada data.')) ?></p>
+        <div class="text-collapse" id="text-tentang">
+            <p><?= nl2br(htmlspecialchars($tentangKami)) ?></p>
+        </div>
+        <?php if ($jumlahKataTentang > 20): ?>
+        <span class="read-more-btn" onclick="toggleText('text-tentang', this)">Lihat Selengkapnya</span>
+        <?php endif; ?>
     </section>
 
     <!-- Dasar Pendirian -->
     <section id="dasar-pendirian" data-aos="fade-up" class="shadow">
         <h4>Dasar Pendirian</h4>
-        <p><?= nl2br(htmlspecialchars($profile->dasar_pendirian ?? 'Belum ada data.')) ?></p>
+
+        <?php if ($jumlahKataDasar > 20): ?>
+        <div class="text-collapse" id="text-dasar">
+            <p><?= nl2br(htmlspecialchars($dasarPendirian)) ?></p>
+        </div>
+        <span class="read-more-btn" onclick="toggleText('text-dasar', this)">Lihat Selengkapnya</span>
+        <?php else: ?>
+        <p><?= nl2br(htmlspecialchars($dasarPendirian)) ?></p>
+        <?php endif; ?>
     </section>
 
     <!-- Sejarah -->
     <section id="sejarah" data-aos="fade-up" class="shadow">
         <h4>Sejarah</h4>
-        <p><?= nl2br(htmlspecialchars($profile->sejarah ?? 'Belum ada data.')) ?></p>
+        <div class="text-collapse" id="text-sejarah">
+            <p><?= nl2br(htmlspecialchars($sejarah)) ?></p>
+        </div>
+        <?php if ($jumlahKataSejarah > 20): ?>
+        <span class="read-more-btn" onclick="toggleText('text-sejarah', this)">Lihat Selengkapnya</span>
+        <?php endif; ?>
     </section>
+
 
     <!-- Visi & Misi -->
     <section id="visi-misi" data-aos="fade-up" class="shadow">
@@ -149,4 +180,15 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 });
+</script>
+
+<script>
+function toggleText(id, btn) {
+    const content = document.getElementById(id);
+    content.classList.toggle("text-expand");
+
+    btn.textContent = content.classList.contains("text-expand") ?
+        "Tutup" :
+        "Lihat Selengkapnya";
+}
 </script>
