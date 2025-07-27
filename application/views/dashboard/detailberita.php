@@ -102,12 +102,6 @@ document.addEventListener('DOMContentLoaded', function() {
             clickable: true,
         },
         breakpoints: {
-            0: {
-                slidesPerView: 1,
-            },
-            576: {
-                slidesPerView: 2,
-            },
             768: {
                 slidesPerView: 3,
             }

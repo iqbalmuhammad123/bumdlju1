@@ -87,14 +87,6 @@
 </head>
 
 <body>
-    <!-- Hamburger Button -->
-    <nav class="navbar navbar-light d-md-none" style="background:#007bff; padding:10px;">
-        <button class="navbar-toggler ms-auto text-white" type="button" data-bs-toggle="collapse"
-            data-bs-target="#mobileSidebar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-    </nav>
-
     <!-- Sidebar -->
     <div class="container-scroller">
         <div class="row p-0 m-0 proBanner" id="proBanner">

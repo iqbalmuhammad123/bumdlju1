@@ -1,36 +1,40 @@
 <div class="container my-5">
-    <div class="hero-title-wrapper mb-3" data-aos="fade-down">
-        <h4 class="hero-title">Detail Usaha</h4>
+    <div class="hero-title-wrapper mb-4 text-center" data-aos="fade-down">
+        <h4 class="hero-title fw-semibold text-dark">Detail Usaha</h4>
     </div>
 
-    <div class="row g-4">
-        <!-- Kolom Kiri -->
-        <div class="col-md-6">
-            <div class="card shadow-sm mb-4" data-aos="fade-up" data-aos-delay="100">
-                <img src="<?= base_url('uploads/' . $usaha->gambar); ?>" alt="Usaha Image" class="card-img-top"
-                    style="height: 400px; object-fit: cover;">
+    <div class="row g-4 align-items-start">
+        <!-- Gambar -->
+        <div class="col-md-6" data-aos="fade-right" data-aos-delay="100">
+            <div class="card shadow-sm border-0 h-100">
+                <img src="<?= base_url('uploads/' . $usaha->gambar); ?>" alt="Usaha Image" class="card-img-top rounded"
+                    style="max-height: 400px; object-fit: cover;">
             </div>
 
-            <div class="swiper mySwiper shadow-sm" data-aos="fade-up" data-aos-delay="200">
-                <div class="swiper-wrapper">
-                    <?php foreach ($dokumentasi as $dok) : ?>
-                    <div class="swiper-slide">
-                        <div class="card shadow-sm">
-                            <img src="<?= base_url('uploads/' . $dok->filename) ?>" class="card-img-top"
-                                alt="Dokumentasi" style="height: 120px; object-fit: cover;">
+            <?php if (!empty($dokumentasi)): ?>
+            <div class="mt-3" data-aos="fade-up" data-aos-delay="150">
+                <h6 class="text-muted mb-2">Dokumentasi Usaha:</h6>
+
+                <div class="swiper swiper-dokumentasi">
+                    <div class="swiper-wrapper">
+                        <?php foreach ($dokumentasi as $dok): ?>
+                        <div class="swiper-slide">
+                            <div class="border rounded shadow-sm overflow-hidden">
+                                <img src="<?= base_url('uploads/' . $dok->filename) ?>" alt="Dokumentasi"
+                                    class="img-fluid" style="object-fit: cover; height: 100px; width: 100%;">
+                            </div>
                         </div>
+                        <?php endforeach; ?>
                     </div>
-                    <?php endforeach; ?>
+                    <div class="swiper-pagination mt-2"></div>
                 </div>
-                <div class="swiper-button-next mySwiper-next"></div>
-                <div class="swiper-button-prev mySwiper-prev"></div>
-
             </div>
+            <?php endif; ?>
         </div>
 
-        <!-- Kolom Kanan -->
-        <div class="col-md-6">
-            <div class="card shadow-sm p-4" data-aos="fade-up" data-aos-delay="300">
+        <!-- Deskripsi -->
+        <div class="col-md-6" data-aos="fade-left" data-aos-delay="200">
+            <div class="card shadow-sm border-0 p-4 h-100">
                 <h4 class="fw-bold text-dark"><?= htmlspecialchars($usaha->judul) ?></h4>
                 <h6 class="mt-3 fw-bold">Deskripsi:</h6>
                 <p><?= nl2br(htmlspecialchars($usaha->deskripsi)) ?></p>
@@ -48,42 +52,39 @@
         </div>
     </div>
 </div>
-
-<!-- ✅ Swiper Init -->
-<script>
-var swiper = new Swiper(".mySwiper", {
-    slidesPerView: 3,
-    spaceBetween: 10,
-    slidesPerGroup: 1, // 🔷 geser 1 per klik
-    loop: true,
-    loopFillGroupWithBlank: true,
-    navigation: {
-        nextEl: ".mySwiper-next",
-        prevEl: ".mySwiper-prev",
-    },
-    breakpoints: {
-        0: { // mobile
-            slidesPerView: 1,
-            slidesPerGroup: 1
-        },
-        576: { // tablet
-            slidesPerView: 2,
-            slidesPerGroup: 1
-        },
-        768: { // desktop
-            slidesPerView: 3,
-            slidesPerGroup: 1
-        }
-    }
-});
-</script>
-
-<!-- ✅ AOS & Bootstrap JS -->
+<!-- Swiper & AOS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<!-- ✅ Tambahkan ini -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
 <script>
-AOS.init({
-    once: true,
-    duration: 800
+document.addEventListener('DOMContentLoaded', function() {
+    new Swiper('.swiper-dokumentasi', {
+        slidesPerView: 3,
+        spaceBetween: 10,
+        slidesPerGroup: 1,
+        loop: true,
+        autoplay: {
+            delay: 2500,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        breakpoints: {
+            768: {
+                slidesPerView: 3
+            }
+        }
+    });
+
+    AOS.init({
+        once: true,
+        duration: 800
+    });
 });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

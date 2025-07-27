@@ -1,13 +1,25 @@
 <div class="container dashboard">
-    <div id="carouselExampleControls" class="carousel slide shadow-lg" data-bs-ride="carousel"
+    <div id="carouselExample" class="carousel slide shadow-lg" data-bs-ride="carousel" data-bs-interval="5000"
         style="border-radius: 10px; overflow: hidden; max-height: 800px;" data-aos="fade-up">
 
+        <!-- TITIK INDIKATOR -->
+        <?php if (!empty($data_slider)): ?>
+        <div class="carousel-indicators">
+            <?php foreach ($data_slider as $i => $slider): ?>
+            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="<?= $i ?>"
+                class="<?= $i === 0 ? 'active' : '' ?>" aria-current="<?= $i === 0 ? 'true' : 'false' ?>"
+                aria-label="Slide <?= $i + 1 ?>"></button>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+
+        <!-- ISI SLIDE -->
         <div class="carousel-inner">
             <?php if (!empty($data_slider)): ?>
             <?php foreach ($data_slider as $i => $slider): ?>
             <div class="carousel-item <?= $i === 0 ? 'active' : '' ?>">
                 <img src="<?= base_url('uploads/'.$slider->gambar) ?>" alt="Slide <?= $i+1 ?>" class="d-block w-100"
-                    style="object-fit: cover;">
+                    style="height: 500px; object-fit: cover;">
             </div>
             <?php endforeach; ?>
             <?php else: ?>
@@ -17,20 +29,9 @@
             </div>
             <?php endif; ?>
         </div>
-
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
-            data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-        </button>
-
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
-            data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-        </button>
     </div>
 </div>
+
 
 <div class="hero-title-wrapper text-center mt-4" data-aos="fade-down">
     <h1 class="hero-title">BUMD PT Lampung Jasa Utama (Perseroda)</h1>

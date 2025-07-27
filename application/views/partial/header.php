@@ -33,6 +33,12 @@
         background: #fff;
     }
 
+    html,
+    body {
+        font-size: 100%;
+    }
+
+
     h1,
     h2,
     h3,
@@ -152,10 +158,17 @@
         padding: 10px;
     }
 
+    .card-hover {
+        transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
     .card-hover:hover {
-        transform: scale(1.05);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        background-color: #f5f5f5;
+        /* highlight lembut */
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        /* bayangan ringan */
+        transform: translateY(-4px);
+        /* naik sedikit */
     }
 
     .announcement-title {
@@ -346,6 +359,36 @@
         opacity: 1;
     }
 
+    /* Dropdown hover */
+    .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0;
+    }
+
+    .nav-item.dropdown>.nav-link {
+        pointer-events: none;
+    }
+
+    .nav-item.dropdown:hover>.nav-link {
+        pointer-events: auto;
+    }
+
+    .transition-arrow {
+        transition: transform 0.3s ease;
+    }
+
+    .dropdown.show .transition-arrow {
+        transform: rotate(180deg);
+    }
+
+    .dropdown-menu .dropdown-item:hover {
+        color: orange !important;
+    }
+
+    .small-icon {
+        font-size: 0.75rem;
+        /* perkecil ikon */
+    }
 
     .navbar-nav .nav-link {
         font-size: 20px;
@@ -388,12 +431,15 @@
         }
 
         .navbar-nav .nav-link {
-            font-size: 14px;
-            /* atau ukuran lain yang lebih pas */
+            font-size: 14px !important;
         }
 
         .navbar-nav .dropdown-item {
             font-size: 12px;
+        }
+
+        .carousel-inner img {
+            height: 250px !important;
         }
     }
 

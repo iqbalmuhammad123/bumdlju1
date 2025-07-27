@@ -16,10 +16,13 @@
                 <li class="nav-item"><a class="nav-link" href="<?= base_url('dashboard'); ?>">Beranda</a></li>
 
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="<?= base_url('profilep') ?>" id="navbarDropdown"
+                    <a class="nav-link d-flex align-items-center" href="<?= base_url('profilep') ?>" id="navbarDropdown"
                         role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         Profile
+                        <i class="bi bi-chevron-down transition-arrow ms-1 small-icon"></i>
                     </a>
+
+
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                         <li><a class="dropdown-item" href="<?= base_url('profilep#tentang-kami') ?>">Tentang Kami</a>
                         </li>
@@ -32,6 +35,7 @@
                         </li>
                     </ul>
                 </li>
+
 
                 <li class="nav-item"><a class="nav-link" href="<?= base_url('usaha'); ?>">Usaha</a></li>
                 <li class="nav-item"><a class="nav-link" href="<?= base_url('kontak'); ?>">Kontak Kami</a></li>
