@@ -41,14 +41,8 @@
             <div class="card shadow-sm border-0 p-4 h-100">
                 <h4 class="fw-bold text-dark"><?= htmlspecialchars($berita->judul) ?></h4>
                 <p class="text-muted mb-2"><small>📅 <?= htmlspecialchars($berita->tanggal) ?></small></p>
-                <?php
-                $paragraf = explode("\n", $berita->isi);
-                foreach ($paragraf as $p) {
-                    if (trim($p) !== '') {
-                        echo '<p style="text-align: justify;">' . htmlspecialchars($p) . '</p>';
-                    }
-                }
-                ?>
+                <?= strip_tags($berita->isi, '<p><br><strong><em><ul><ol><li><a>') ?>
+
 
 
                 <!-- Tombol Share -->

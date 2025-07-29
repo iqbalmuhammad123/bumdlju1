@@ -26,6 +26,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
 
+
+
     <!-- INLINE STYLE -->
     <style>
     body {
@@ -227,13 +229,15 @@
     }
 
     .partner-img {
-        max-width: 100%;
-        height: auto;
+        height: 150px;
+        /* Atur tinggi sesuai kebutuhan */
         object-fit: contain;
-        max-height: 120px;
-        display: block;
-        margin: 0 auto;
+        width: 100%;
+        background-color: #fff;
+        padding: 10px;
+        border: 1px solid #ddd;
         transition: transform 0.3s ease-in-out;
+
     }
 
     .partner-img:hover {

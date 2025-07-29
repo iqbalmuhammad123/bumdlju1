@@ -252,7 +252,7 @@
 
 
                                     <div class="form-group row">
-                                        <label for="judul" class="col-sm-3 col-form-label">Nama Berita</label>
+                                        <label for="judul" class="col-sm-3 col-form-label">Judul Berita</label>
                                         <div class="col-sm-9">
                                             <input type="text"
                                                 class="form-control <?php echo form_error('judul') ? 'is-invalid' : ''; ?>"
@@ -267,15 +267,16 @@
                                     <div class="form-group row">
                                         <label for="isi" class="col-sm-3 col-form-label">Deskripsi Berita</label>
                                         <div class="col-sm-9">
-                                            <input type="text"
+                                            <textarea
                                                 class="form-control <?php echo form_error('isi') ? 'is-invalid' : ''; ?>"
-                                                name="isi" id="isi" value="<?php echo set_value('isi'); ?>"
-                                                placeholder="Deskripsi Berita">
+                                                name="isi" id="isi" rows="3"
+                                                placeholder="Deskripsi Berita"><?php echo set_value('isi'); ?></textarea>
                                             <div class="invalid-feedback">
                                                 <?php echo form_error('isi'); ?>
                                             </div>
                                         </div>
                                     </div>
+
                                     <div class="form-group row">
                                         <label for="tanggal" class="col-sm-3 col-form-label">Tanggal Berita</label>
                                         <div class="col-sm-9">
@@ -353,10 +354,8 @@
                                             </td>
 
                                             <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
-                                                <span data-bs-toggle="tooltip" data-bs-placement="top"
-                                                    title="<?= htmlspecialchars($berita->isi); ?>">
-                                                    <?= htmlspecialchars(word_limiter($berita->isi, 20, '...')) ?>
-                                                </span>
+                                                <?= word_limiter(strip_tags($berita->isi, '<p><br><strong><em><ul><ol><li><a>'), 20) ?>
+
                                             </td>
 
                                             <td class="text-center text-nowrap" style="min-width: 130px;">
@@ -403,6 +402,27 @@
             }, 5000);
             <?php endif; ?>
             </script>
+
+            <script
+                src="https://cdn.tiny.cloud/1/23h5viswu5un3ynmrns19rpt3k3ri2738xyvuby43iwafhbs/tinymce/6/tinymce.min.js"
+                referrerpolicy="origin">
+            </script>
+
+            <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                tinymce.init({
+                    selector: 'textarea#isi',
+                    menubar: false,
+                    plugins: 'lists link code',
+                    toolbar: 'undo redo | bold italic | bullist numlist | code',
+                    height: 300
+                });
+            });
+            </script>
+
+
+
+
 
 
 

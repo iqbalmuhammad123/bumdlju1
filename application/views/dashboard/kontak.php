@@ -39,7 +39,7 @@
                     </div>
 
                     <button type="submit" class="btn btn-primary">Tambah Kontak</button>
-                    <button class="btn btn-light" type="button" onclick="history.back()">Cancel</button>
+                    <a href="<?= base_url('kontak') ?>" class="btn btn-light">Cancel</a>
                 </form>
             </div>
         </div>

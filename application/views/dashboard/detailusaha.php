@@ -36,8 +36,9 @@
         <div class="col-md-6" data-aos="fade-left" data-aos-delay="200">
             <div class="card shadow-sm border-0 p-4 h-100">
                 <h4 class="fw-bold text-dark"><?= htmlspecialchars($usaha->judul) ?></h4>
-                <h6 class="mt-3 fw-bold">Deskripsi:</h6>
-                <p><?= nl2br(htmlspecialchars($usaha->deskripsi)) ?></p>
+                <?= strip_tags($usaha->deskripsi, '<p><br><strong><em><ul><ol><li><a>') ?>
+
+
                 <?php
                 $no_wa = $usaha->admin;
                 if (substr($no_wa, 0, 1) === '0') {

@@ -16,7 +16,8 @@
                     class="card-img-top" style="height: 200px;">
                 <div class="card-body">
                     <h4 class="card-title"><?= htmlspecialchars($usaha->judul); ?></h4>
-                    <p class="small text-muted"><?= htmlspecialchars(word_limiter($usaha->deskripsi, 15, '...')); ?></p>
+                    <?= word_limiter(strip_tags($usaha->deskripsi, '<p><br><strong><em><ul><ol><li><a>'), 15) ?>
+
                     <div class="d-flex justify-content-between">
                         <a href="<?= base_url('usaha/detail/' . $usaha->id); ?>" class="btn btn-sm btn-primary">Lihat
                             Detail</a>

@@ -78,7 +78,8 @@
                     <p class="card-text text-muted mb-1">
                         <small><?= $berita->tanggal ?></small>
                     </p>
-                    <p class="card-text"><?= word_limiter($berita->isi, 20) ?></p>
+                    <?= word_limiter(strip_tags($berita->isi, '<p><br><strong><em><ul><ol><li><a>'), 15) ?>
+
 
                     <a href="<?= base_url('berita/detail/' . $berita->id) ?>" class="btn btn-sm btn-outline-primary">
                         Baca Selengkapnya

@@ -271,16 +271,16 @@
                                     <div class="form-group row">
                                         <label for="deskripsi" class="col-sm-3 col-form-label">Deskripsi Usaha</label>
                                         <div class="col-sm-9">
-                                            <input type="text"
+                                            <textarea
                                                 class="form-control <?php echo form_error('deskripsi') ? 'is-invalid' : ''; ?>"
-                                                name="deskripsi" id="deskripsi"
-                                                value="<?php echo set_value('deskripsi'); ?>"
-                                                placeholder="Deskripsi usaha">
+                                                name="deskripsi" id="deskripsi" rows="3"
+                                                placeholder="Deskripsi usaha"><?php echo set_value('deskripsi'); ?></textarea>
                                             <div class="invalid-feedback">
                                                 <?php echo form_error('deskripsi'); ?>
                                             </div>
                                         </div>
                                     </div>
+
 
                                     <!-- Admin Usaha -->
                                     <div class="form-group row">
@@ -343,7 +343,7 @@
                                             <td><?= htmlspecialchars($usaha->judul); ?></td>
 
                                             <td style="white-space: normal; max-width: 300px; word-wrap: break-word;">
-                                                <?= nl2br(htmlspecialchars($usaha->deskripsi)); ?>
+                                                <?= word_limiter(strip_tags($usaha->deskripsi, '<p><br><strong><em><ul><ol><li><a>'), 20) ?>
                                             </td>
 
                                             <td><?= htmlspecialchars($usaha->admin); ?></td>
@@ -385,6 +385,24 @@
             }, 5000);
             <?php endif; ?>
             </script>
+
+            <script
+                src="https://cdn.tiny.cloud/1/23h5viswu5un3ynmrns19rpt3k3ri2738xyvuby43iwafhbs/tinymce/6/tinymce.min.js"
+                referrerpolicy="origin">
+            </script>
+
+            <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                tinymce.init({
+                    selector: 'textarea#isi, textarea#deskripsi', // tambahkan selector kedua
+                    menubar: false,
+                    plugins: 'lists link code',
+                    toolbar: 'undo redo | bold italic | bullist numlist | code',
+                    height: 300
+                });
+            });
+            </script>
+
 
 
             <!-- content-wrapper ends -->

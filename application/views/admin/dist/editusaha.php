@@ -274,6 +274,22 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.tiny.cloud/1/23h5viswu5un3ynmrns19rpt3k3ri2738xyvuby43iwafhbs/tinymce/6/tinymce.min.js"
+        referrerpolicy="origin">
+    </script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        tinymce.init({
+            selector: 'textarea#isi, textarea#deskripsi', // tambahkan selector kedua
+            menubar: false,
+            plugins: 'lists link code',
+            toolbar: 'undo redo | bold italic | bullist numlist | code',
+            height: 300
+        });
+    });
+    </script>
 </body>
 
 </html>
