@@ -7,7 +7,7 @@
         <!-- Form Kontak -->
         <div class="col-md-7" data-aos="fade-right">
             <div class="card shadow p-4">
-                <form action="<?= base_url("admin/act_tambah_kontak") ?>" method="POST">
+                <form action="<?= base_url("kontak/act_tambah_kontak") ?>" method="POST">
                     <div class="mb-3 row">
                         <label class="col-sm-3 col-form-label">Nama</label>
                         <div class="col-sm-9">
@@ -38,7 +38,7 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary">Tambah Kontak</button>
+                    <button type="submit" class="btn btn-primary">Kirim</button>
                     <a href="<?= base_url('kontak') ?>" class="btn btn-light">Cancel</a>
                 </form>
             </div>
@@ -120,3 +120,29 @@ AOS.init({
     once: true
 });
 </script>
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<?php if ($this->session->flashdata('success')): ?>
+<script>
+Swal.fire({
+    icon: 'success',
+    title: 'Berhasil!',
+    text: '<?= $this->session->flashdata('success'); ?>',
+    showConfirmButton: false,
+    timer: 2000
+});
+</script>
+<?php endif; ?>
+
+<?php if ($this->session->flashdata('error')): ?>
+<script>
+Swal.fire({
+    icon: 'error',
+    title: 'Gagal!',
+    html: '<ul style="text-align:left"><?= $this->session->flashdata('error'); ?></ul>',
+    showConfirmButton: false,
+    timer: 3000
+});
+</script>
+<?php endif; ?>

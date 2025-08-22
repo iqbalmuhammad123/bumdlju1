@@ -716,34 +716,33 @@ public function tambah_kontakk() {
  // === KONTAK ===
 public function tambah_kontak() {
     $data['data_kontak'] = $this->Kontak_model->get_all();
-   $this->load->view('partial/header', $data);
+        $this->load->view('partial/header', $data);
 		$this->load->view('partial/nav', $data);
 		$this->load->view('dashboard/kontak', $data);
 		$this->load->view('partial/footer', $data);
 }
 
     public function act_tambah_kontak()
-    {
-        $this->form_validation->set_rules('name', 'Nama', 'required');
-        $this->form_validation->set_rules('email', 'Email', 'required|valid_email');
-        $this->form_validation->set_rules('message', 'Pesan', 'required');
+{
+    $this->form_validation->set_rules('name', 'Nama', 'required');
+    $this->form_validation->set_rules('email', 'Email', 'required|valid_email');
+    $this->form_validation->set_rules('message', 'Pesan', 'required');
 
-        if ($this->form_validation->run() == FALSE) {
-            $this->load->view('admin/tambah_kontak'); // ganti dengan view form kamu
-        } else {
-            $data = [
-                'name' => $this->input->post('name'),
-                'email' => $this->input->post('email'),
-                'message' => $this->input->post('message'),
-                'created_at' => date('Y-m-d H:i:s')
-            ];
-            $this->Kontak_model->insert($data);
-            $this->session->set_flashdata('success', 'Kontak berhasil ditambahkan');
-            redirect('admin/tambah_kontak');
-        }
+    if ($this->form_validation->run() == FALSE) {
+        $this->session->set_flashdata('error', validation_errors('<li>', '</li>'));
+        redirect('admin/tambah_kontak');
+    } else {
+        $data = [
+            'name' => $this->input->post('name'),
+            'email' => $this->input->post('email'),
+            'message' => $this->input->post('message'),
+            'created_at' => date('Y-m-d H:i:s')
+        ];
+        $this->Kontak_model->insert($data);
+        $this->session->set_flashdata('success', 'Kritik dan Saran berhasil dikirim');
+        redirect('admin/tambah_kontak');
     }
-
-
+}
     // Hapus kontak
     public function hapus_kontak($id)
     {

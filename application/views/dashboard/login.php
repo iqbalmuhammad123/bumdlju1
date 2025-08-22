@@ -97,7 +97,7 @@
         <!-- LEFT -->
         <div class="card-left">
             <img src="<?= base_url('assets/img/PT Lampung Jasa Utama (Perseroda) Logo.png'); ?>" alt="Logo">
-            <h4>BUMD PT Lampung Jasa Utama</h4>
+            <h4>BUMD PT Lampung Jasa Utama (Perseroda)</h4>
             <p style="font-size: 14px; font-style: italic;">Kami adalah perusahaan yang bergerak di bidang teknologi &
                 inovasi untuk
                 masa

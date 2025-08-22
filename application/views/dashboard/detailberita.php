@@ -40,7 +40,7 @@
         <div class="col-md-6" data-aos="fade-left" data-aos-delay="200">
             <div class="card shadow-sm border-0 p-4 h-100">
                 <h4 class="fw-bold text-dark"><?= htmlspecialchars($berita->judul) ?></h4>
-                <p class="text-muted mb-2"><small>📅 <?= htmlspecialchars($berita->tanggal) ?></small></p>
+                <p class="text-muted mb-2"> <small>📅 <?= date('d-m-Y', strtotime($berita->tanggal)) ?></small></p>
                 <?= strip_tags($berita->isi, '<p><br><strong><em><ul><ol><li><a>') ?>
 
 

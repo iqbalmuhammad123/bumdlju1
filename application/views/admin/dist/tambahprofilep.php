@@ -124,18 +124,31 @@
         content: ">";
     }
 
-    @media (max-width: 768px) {
-        .sidebar {
-            position: relative;
-            width: 100%;
-            height: auto;
-        }
-
-        .main-panel {
-            margin-left: 0;
-            padding: 20px;
-        }
+    .card-body {
+    overflow-x: hidden;
     }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    td {
+        word-wrap: break-word;
+        word-break: break-word;
+        vertical-align: top;
+    }
+
+    .table th, .table td {
+        max-width: 200px;
+        white-space: normal !important;
+    }
+
+    .btn-sm {
+        font-size: 0.75rem;
+        padding: 4px 8px;
+    }
+
     </style>
 
 
@@ -371,46 +384,44 @@
                             </div>
                             <h4 class="card-title ms-2">Table Profile</h4>
                             <div class="table-responsive">
-                                <table class="table table-striped">
-                                    <thead>
-                                        <tr>
-                                            <th>No</th>
-                                            <th>Tentang Kami</th>
-                                            <th>Dasar Pendirian</th>
-                                            <th>Sejarah</th>
-                                            <th>Visi</th>
-                                            <th>Misi</th>
-                                            <th>Tujuan</th>
-                                            <th>Komisaris</th>
-                                            <th>Direksi</th>
-                                            <th>Aksi</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php $no = 1; foreach ($profile as $p): ?>
-                                        <tr>
-                                            <td><?= $no++ ?></td>
-                                            <td><?= word_limiter($p->tentang_kami, 10) ?></td>
-                                            <td><?= word_limiter($p->dasar_pendirian, 10) ?></td>
-                                            <td><?= word_limiter($p->sejarah, 10) ?></td>
-                                            <td><?= word_limiter($p->visi, 10) ?></td>
-                                            <td><?= word_limiter($p->misi, 10) ?></td>
-                                            <td><?= word_limiter($p->tujuan, 10) ?></td>
-                                            <td><?= $p->komisaris ?></td>
-                                            <td><?= $p->direksi ?></td>
-                                            <td>
-                                                <!-- Contoh tombol hapus/edit -->
-                                                <a href="<?= base_url('admin/edit_profile/' . $p->id) ?>"
-                                                    class="btn btn-sm btn-warning">Edit</a>
-                                                <a href="<?= base_url('admin/hapus_profile/' . $p->id) ?>"
-                                                    class="btn btn-sm btn-danger"
-                                                    onclick="return confirm('Yakin hapus?')">Hapus</a>
-                                            </td>
-                                        </tr>
-                                        <?php endforeach ?>
-                                    </tbody>
-                                </table>
-                            </div>
+    <table class="table table-bordered align-middle text-sm">
+        <thead class="table-light text-center">
+            <tr>
+                <th>No</th>
+                <th>Tentang Kami</th>
+                <th>Dasar Pendirian</th>
+                <th>Sejarah</th>
+                <th>Visi</th>
+                <th>Misi</th>
+                <th>Tujuan</th>
+                <th>Komisaris</th>
+                <th>Direksi</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php $no = 1; foreach ($profile as $p): ?>
+            <tr>
+                <td class="text-center"><?= $no++ ?></td>
+                <td style="white-space: normal;"><?= word_limiter($p->tentang_kami, 10) ?></td>
+                <td style="white-space: normal;"><?= word_limiter($p->dasar_pendirian, 10) ?></td>
+                <td style="white-space: normal;"><?= word_limiter($p->sejarah, 10) ?></td>
+                <td style="white-space: normal;"><?= word_limiter($p->visi, 10) ?></td>
+                <td style="white-space: normal;"><?= word_limiter($p->misi, 10) ?></td>
+                <td style="white-space: normal;"><?= word_limiter($p->tujuan, 10) ?></td>
+                <td><?= $p->komisaris ?></td>
+                <td><?= $p->direksi ?></td>
+                <td class="text-center">
+                    <a href="<?= base_url('admin/edit_profile/' . $p->id) ?>" class="btn btn-sm btn-warning mb-1">Edit</a>
+                    <a href="<?= base_url('admin/hapus_profile/' . $p->id) ?>" class="btn btn-sm btn-danger"
+                        onclick="return confirm('Yakin hapus?')">Hapus</a>
+                </td>
+            </tr>
+            <?php endforeach ?>
+        </tbody>
+    </table>
+</div>
+
                         </div>
                     </div>
                 </div>

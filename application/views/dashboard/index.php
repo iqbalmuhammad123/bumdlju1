@@ -40,15 +40,14 @@
 <div class="container my-5 px-4 px-md-5 shadow-lg section-tentang-kami" data-aos="fade-right">
     <div class="row align-items-center">
         <div class="col-12 col-md-6 text-light" data-aos="fade-right" data-aos-delay="100">
-            <h1><strong>Tentang Kami</strong></h1>
+            <h1><strong>Tentang BUMD</strong></h1>
             <p style="font-size: 1.2rem;">
-                PT. Lampung Jasa Utama (Perseroda) merupakan BUMD yang berada di bawah naungan Pemerintah Provinsi
-                Lampung.
+            BUMD seperti PT Lampung Jasa Utama berperan penting dalam mendukung pembangunan daerah, baik dari sisi ekonomi maupun pelayanan publik. Dengan pengelolaan yang profesional dan transparan, BUMD menjadi instrumen strategis pemerintah daerah dalam memperkuat kemandirian fiskal dan kesejahteraan masyarakat.
             </p>
         </div>
         <div class="col-12 col-md-6 text-center" data-aos="fade-left" data-aos-delay="200">
             <img src="uploads/tentangkami.png" alt="Tentang Kami" class="img-fluid rounded shadow"
-                style="max-width: 90%; width: 400px;">
+                style="max-width: 400%; width: 400px; height: 250px;">
         </div>
     </div>
 </div>
@@ -76,9 +75,10 @@
                 <div class="card-body" data-aos="fade-up" data-aos-delay="300">
                     <h4 class="card-title fw-bold"><?= $berita->judul ?></h4>
                     <p class="card-text text-muted mb-1">
-                        <small><?= $berita->tanggal ?></small>
+                        <small>📅 <?= date('d-m-Y', strtotime($berita->tanggal)) ?></small>
                     </p>
-                    <?= word_limiter(strip_tags($berita->isi, '<p><br><strong><em><ul><ol><li><a>'), 15) ?>
+
+                    <?= word_limiter(strip_tags($berita->isi, '<p><br><strong><em><ul><ol><li>'), 15) ?>
 
 
                     <a href="<?= base_url('berita/detail/' . $berita->id) ?>" class="btn btn-sm btn-outline-primary">
@@ -106,7 +106,7 @@
                         class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
                     <div>
                         <strong><?= word_limiter($berita->judul, 7) ?></strong><br>
-                        <small class="text-muted"><?= $berita->tanggal ?></small>
+                        <small>📅 <?= date('d-m-Y', strtotime($berita->tanggal)) ?></small>
                     </div>
                 </a>
                 <?php endforeach; ?>
@@ -124,27 +124,40 @@
         <h4 class="hero-title" data-aos="fade-down">Mitra Kami</h4>
     </div>
 
-    <div class="row justify-content-center align-items-center">
+    <div class="row justify-content-center align-items-center p-3">
         <div class="col-4 my-3" data-aos="fade-up" data-aos-delay="100">
-            <img src="uploads/mk1.png" alt="Partner 1" class="img-fluid partner-img">
+            <div class="p-3">
+                <img src="uploads/mk1.png" alt="Partner 1" class="img-fluid partner-img">
+            </div>
         </div>
         <div class="col-4 my-3" data-aos="fade-up" data-aos-delay="200">
-            <img src="uploads/mk2.png" alt="Partner 2" class="img-fluid partner-img">
+            <div class="p-3">
+                <img src="uploads/mk2.png" alt="Partner 2" class="img-fluid partner-img">
+            </div>
         </div>
         <div class="col-4 my-3" data-aos="fade-up" data-aos-delay="300">
-            <img src="uploads/mk3.png" alt="Partner 3" class="img-fluid partner-img">
+            <div class="p-3">
+                <img src="uploads/mk3.png" alt="Partner 3" class="img-fluid partner-img">
+            </div>
         </div>
         <div class="col-4 my-3" data-aos="fade-up" data-aos-delay="400">
-            <img src="uploads/mk4.png" alt="Partner 4" class="img-fluid partner-img">
+            <div class="p-3">
+                <img src="uploads/mk4.png" alt="Partner 4" class="img-fluid partner-img">
+            </div>
         </div>
         <div class="col-4 my-3" data-aos="fade-up" data-aos-delay="500">
-            <img src="uploads/mk5.png" alt="Partner 5" class="img-fluid partner-img">
+            <div class="p-3">
+                <img src="uploads/mk5.png" alt="Partner 5" class="img-fluid partner-img">
+            </div>
         </div>
         <div class="col-4 my-3" data-aos="fade-up" data-aos-delay="600">
-            <img src="uploads/mk6.jpg" alt="Partner 6" class="img-fluid partner-img">
+            <div class="p-3">
+                <img src="uploads/mk6.jpg" alt="Partner 6" class="img-fluid partner-img">
+            </div>
         </div>
     </div>
 </div>
+
 
 <!-- jQuery -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>

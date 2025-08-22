@@ -4,9 +4,10 @@
     </div>
 
     <?php
-    $tentangKami = $profile->tentang_kami ?? 'Belum ada data.';
-    $dasarPendirian = $profile->dasar_pendirian ?? 'Belum ada data.';
-    $sejarah = $profile->sejarah ?? 'Belum ada data.';
+    $tentangKami = isset($profile->tentang_kami) ? $profile->tentang_kami : 'Belum ada data.';
+    $dasarPendirian = isset($profile->dasar_pendirian) ? $profile->dasar_pendirian : 'Belum ada data.';
+    $sejarah = isset($profile->sejarah) ? $profile->sejarah : 'Belum ada data.';
+
     ?>
 
     <!-- Tentang Kami -->
@@ -78,7 +79,7 @@
                 </h2>
                 <div id="collapseVisi" class="accordion-collapse collapse" aria-labelledby="headingVisi">
                     <div class="accordion-body">
-                        <em><?= nl2br(htmlspecialchars($profile->visi ?? 'Belum ada data.')) ?></em>
+                        <em><?= nl2br(htmlspecialchars(isset($profile->visi) ? $profile->visi : 'Belum ada data.')) ?></em>
                     </div>
                 </div>
             </div>
@@ -92,7 +93,7 @@
                 </h2>
                 <div id="collapseMisi" class="accordion-collapse collapse" aria-labelledby="headingMisi">
                     <div class="accordion-body">
-                        <?= nl2br(htmlspecialchars($profile->misi ?? 'Belum ada data.')) ?>
+                        <?= nl2br(htmlspecialchars(isset($profile->misi) ? $profile->misi : 'Belum ada data.')) ?>
                     </div>
                 </div>
             </div>
@@ -111,7 +112,7 @@
                 </h2>
                 <div id="collapseTujuan" class="accordion-collapse collapse" aria-labelledby="headingTujuan">
                     <div class="accordion-body">
-                        <p><?= nl2br(htmlspecialchars($profile->tujuan ?? 'Belum ada data.')) ?></p>
+                        <p><?= nl2br(htmlspecialchars(isset($profile->tujuan) ? $profile->tujuan : 'Belum ada data.')) ?></p>
                     </div>
                 </div>
             </div>
@@ -126,7 +127,7 @@
                 <div class="section-title">Dewan Komisaris</div>
                 <div class="card">
                     <div class="card-body mb-5">
-                        <?= nl2br(htmlspecialchars($profile->komisaris ?? 'Belum ada data.')) ?>
+                     <?= nl2br(htmlspecialchars(isset($profile->komisaris) ? $profile->komisaris : 'Belum ada data.')) ?>
                     </div>
                 </div>
             </div>
@@ -134,7 +135,7 @@
                 <div class="section-title">Dewan Direksi</div>
                 <div class="card">
                     <div class="card-body mb-5">
-                        <?= nl2br(htmlspecialchars($profile->direksi ?? 'Belum ada data.')) ?>
+                        <?= nl2br(htmlspecialchars(isset($profile->direksi) ? $profile->direksi : 'Belum ada data.')) ?>
                     </div>
                 </div>
             </div>

@@ -20,11 +20,12 @@ class Dashboard extends CI_Controller {
 			$settings[$row->key] = $row->value;
 		}
 
-		$data['nama_perusahaan'] = $settings['nama_perusahaan'] ?? '';
-		$data['logo']            = $settings['logo'] ?? '';
-		$data['no_hp']           = $settings['no_hp'] ?? '';
-		$data['alamat']          = $settings['alamat'] ?? '';
-		$data['map']             = $settings['map'] ?? '';
+		$data['nama_perusahaan'] = isset($settings['nama_perusahaan']) ? $settings['nama_perusahaan'] : '';
+		$data['logo']            = isset($settings['logo']) ? $settings['logo'] : '';
+		$data['no_hp']           = isset($settings['no_hp']) ? $settings['no_hp'] : '';
+		$data['alamat']          = isset($settings['alamat']) ? $settings['alamat'] : '';
+		$data['map']             = isset($settings['map']) ? $settings['map'] : '';
+
 
 		$data['berita_utama']   = $this->Berita_model->get_by_tipe('utama');
 		$data['berita_lainnya'] = $this->Berita_model->get_by_tipe('lainnya');

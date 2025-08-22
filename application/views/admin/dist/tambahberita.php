@@ -359,7 +359,7 @@
                                             </td>
 
                                             <td class="text-center text-nowrap" style="min-width: 130px;">
-                                                <?= nl2br(htmlspecialchars($berita->tanggal)); ?>
+                                                <?= date('d-m-Y', strtotime($berita->tanggal)); ?>
                                             </td>
 
                                             <td style="white-space: normal; max-width: 150px; word-wrap: break-word;">

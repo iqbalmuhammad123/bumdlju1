@@ -45,7 +45,7 @@ class Login extends CI_Controller {
                 $userData = [
                     'userId'   => $user['id'],
                     'username' => $user['username'],
-                    'nama'     => $user['nama'] ?? '',
+                    'nama' => isset($user['nama']) ? $user['nama'] : '',
                     'role'     => $user['role']
                 ];
                 $this->session->set_userdata('userData', $userData);

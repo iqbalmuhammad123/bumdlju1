@@ -208,12 +208,15 @@
                                             <td style="white-space:normal; max-width:300px;">
                                                 <?= nl2br(htmlspecialchars($kontak->message)) ?></td>
                                             <td>
-                                                <a href="<?= base_url('admin/hapus_kontak/'.$kontak->id) ?>"
-                                                    onclick="return confirm('Yakin hapus kontak ini?')">Hapus</a>
+                                                <a href="<?= base_url('admin/hapus_kontak/' . $kontak->id) ?>"
+                                                onclick="return confirm('Yakin hapus kontak ini?')"
+                                                class="btn btn-danger btn-sm">
+                                                Hapus
+                                                </a>
                                             </td>
                                         </tr>
                                         <?php }
-              } else { ?>
+                                            } else { ?>
                                         <tr>
                                             <td colspan="5" class="text-center">Belum ada data kontak</td>
                                         </tr>
